@@ -28,7 +28,7 @@
 <meta name="twitter:description" content="Jogo gratuito para projetar na formação: uma afirmação no ecrã e cada pessoa escolhe um lado da sala. Concordo ou discordo, mito ou facto, eu já ou eu nunca.">
 <meta name="twitter:image" content="https://julianaaraujo.pt/media/og-cartao.jpg">
 <meta name="twitter:image:alt" content="Juliana Araújo, formadora certificada e Learning Designer — cartão com fundo cobalto e o endereço julianaaraujo.pt.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"De que lado estás?","applicationCategory":"EducationalApplication","operatingSystem":"Browser","inLanguage":"pt-PT","url":"https://julianaaraujo.pt/de-que-lado.html","description":"Jogo de posicionamento para a formação e a sala de aula: uma afirmação no ecrã e cada pessoa escolhe um lado da sala. Três jogos (concordo ou discordo, mito ou facto, eu já ou eu nunca) e nove temas, da comunicação à liderança e ao trabalho em equipa.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Juliana Araújo","url":"https://julianaaraujo.pt/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"De que lado estás?","applicationCategory":"EducationalApplication","operatingSystem":"Browser","inLanguage":"pt-PT","url":"https://julianaaraujo.pt/de-que-lado.html","description":"Jogo de posicionamento para a formação e a sala de aula: uma afirmação no ecrã e cada pessoa escolhe um lado da sala. Três jogos (concordo ou discordo, mito ou facto, eu já ou eu nunca) e dez temas, do quebra-gelo à comunicação, à liderança e ao trabalho em equipa.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Juliana Araújo","url":"https://julianaaraujo.pt/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://julianaaraujo.pt/"},{"@type":"ListItem","position":2,"name":"Recursos","item":"https://julianaaraujo.pt/recursos.html"},{"@type":"ListItem","position":3,"name":"De que lado estás?","item":"https://julianaaraujo.pt/de-que-lado.html"}]}</script>
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=2" sizes="any">
@@ -139,6 +139,7 @@ textarea{width:100%;padding:12px 14px;border:1px solid var(--linha-preta);border
       <label class="pil"><input type="radio" name="modo" value="c" checked><span>Concordo ou discordo</span></label>
       <label class="pil"><input type="radio" name="modo" value="m"><span>Mito ou facto?</span></label>
       <label class="pil"><input type="radio" name="modo" value="j"><span>Eu já, eu nunca</span></label>
+      <label class="pil"><input type="radio" name="modo" value="x"><span>Tudo misturado</span></label>
     </div>
   </fieldset>
   <fieldset>
@@ -197,10 +198,72 @@ textarea{width:100%;padding:12px 14px;border:1px solid var(--linha-preta);border
 <script>
 /* Cada tema tem quatro montes:
    c = concordo ou discordo (pares [afirmação, um facto]: opinião, sem resposta certa; o facto dá contexto, não dá razão a um lado)
-   m = mito ou facto? (pares [afirmação, o que se sabe]; a nota vem das notas de tema do cofre Obsidian)
+   m = mito ou facto? (pares [afirmação, o que se sabe]; a nota vem das notas de tema do cofre Obsidian, menos no Quebra-gelo)
    j = eu já, eu nunca (leves) · s = eu já, eu nunca (as mais delicadas, só entram se a formadora quiser)
    f = pergunta de fecho, mostrada no fim da ronda quando só esse tema foi escolhido */
 const TEMAS = [
+  // Quebra-gelo: leve e de cultura geral, para aquecer. As notas deste tema não vêm do cofre.
+  { n: 'Quebra-gelo', f: 'O que descobrimos hoje uns sobre os outros?', c: [
+    ['O ananás fica bem na pizza.', 'A pizza com ananás, a «havaiana», nasceu no Canadá: foi criada em 1962 por Sam Panopoulos, um cozinheiro de origem grega. Desde então divide mesas no mundo inteiro.'],
+    ['A segunda-feira é o pior dia da semana.', 'Num grande inquérito feito nos Estados Unidos, o humor à segunda-feira não foi pior do que à terça, à quarta ou à quinta. A diferença aparece à sexta-feira e ao fim de semana (Stone et al., 2012).'],
+    ['Chegar cinco minutos depois da hora não é chegar atrasado.', 'A pontualidade lê-se de forma diferente consoante a cultura. O antropólogo Edward T. Hall distinguiu as culturas em que o relógio manda daquelas em que a relação pesa mais do que a hora marcada.'],
+    ['Sem café, o dia não começa.', 'A cafeína bloqueia os recetores da adenosina, a substância que nos vai dando sono ao longo do dia. Por isso disfarça o cansaço, mas não o tira.'],
+    ['Os gatos são melhor companhia do que os cães.', 'Os cães vivem connosco há muito mais tempo. Os gatos aproximaram-se das pessoas mais tarde, quando a agricultura encheu os celeiros de cereais e, com eles, de ratos.'],
+    ['Bacalhau com natas é melhor do que bacalhau à Brás.', 'Diz-se que há mil e uma maneiras de cozinhar bacalhau. E o peixe nem sequer vive em águas portuguesas: vem dos mares frios do Atlântico Norte.'],
+    ['O pastel de nata come-se com canela.', 'Os pastéis de Belém vendem-se desde 1837 e a receita continua guardada em segredo. A canela e o açúcar em pó ficam ao gosto de cada um.'],
+    ['Quem acorda cedo rende mais.', 'Ser mais matutino ou mais noturno tem uma parte genética e muda com a idade: os adolescentes tendem a ser mais noturnos e os mais velhos mais matutinos. Chama-se a isso o cronótipo.'],
+    ['As melhores ideias aparecem no duche.', 'Numa experiência, as pessoas resolveram melhor problemas criativos depois de uma pausa com uma tarefa simples, que deixa a mente divagar, do que depois de uma tarefa exigente (Baird et al., 2012).'],
+    ['O papel higiénico põe-se com a ponta para a frente.', 'Na patente do rolo de papel higiénico, registada por Seth Wheeler em 1891, o desenho mostra a ponta virada para a frente.'],
+    ['O verão é melhor do que o inverno.', 'As estações existem por causa da inclinação do eixo da Terra, não da distância ao Sol. No início de janeiro, em pleno inverno do hemisfério norte, a Terra está no ponto mais próximo do Sol.'],
+    ['Dormir a sesta é para preguiçosos.', 'Numa experiência, uma sesta de 10 minutos melhorou a atenção logo a seguir. A de 30 minutos deixou as pessoas ensonadas durante algum tempo depois de acordarem (Brooks & Lack, 2006).'],
+    ['O chocolate preto é melhor do que o chocolate de leite.', 'O chocolate de leite é bem mais recente: surgiu na Suíça, por volta de 1875, quando Daniel Peter juntou leite condensado ao chocolate.'],
+    ['Saber o fim de um filme estraga o filme.', 'Numa experiência com contos, os leitores gostaram mais das histórias quando já sabiam como acabavam (Leavitt & Christenfeld, 2011).'],
+    ['O telemóvel não devia ir para a mesa do jantar.', 'Em experiências, bastou haver um telemóvel em cima da mesa para duas pessoas sentirem menos proximidade na conversa (Przybylski & Weinstein, 2013).'],
+    ['A melhor viagem é a que não se planeia.', 'Num estudo neerlandês, a maior subida de bem-estar ligada às férias aconteceu antes da partida, enquanto as pessoas esperavam por elas (Nawijn et al., 2010).'],
+    ['O dia devia ter 25 horas.', 'Está a caminho, mas devagar: a Lua trava a rotação da Terra e os dias ficam cerca de 2 milésimos de segundo mais longos em cada século.'],
+    ['Quem canta seus males espanta.', 'Cantar em grupo aproxima depressa pessoas que não se conhecem: num estudo, as turmas de canto criaram laços mais cedo do que as de outras atividades (Pearce et al., 2015).'],
+    ['Rir é o melhor remédio.', 'Rir em conjunto aumenta a tolerância à dor, o que os investigadores atribuem à libertação de endorfinas (Dunbar et al., 2012).'],
+    ['Conhece-se uma pessoa pela secretária que tem.', 'Em estudos, desconhecidos avaliaram com algum acerto traços da personalidade de alguém só por verem o seu gabinete ou o seu quarto (Gosling et al., 2002).'],
+    ['Um aperto de mão diz muito sobre uma pessoa.', 'Num estudo, um aperto de mão firme ficou associado a uma primeira impressão mais favorável (Chaplin et al., 2000).'],
+    ['O melhor de uma formação é o intervalo do café.', 'As pausas também ensinam: estudar a mesma matéria em sessões espaçadas leva a recordar mais do que estudá-la toda de seguida (Cepeda et al., 2006).'],
+    ['É possível ser amigo de toda a gente.', 'O antropólogo Robin Dunbar propôs que conseguimos manter cerca de 150 relações estáveis, das quais só umas cinco são muito próximas.'],
+    ['Falar sozinho é sinal de que algo não está bem.', 'Numa experiência, dizer em voz alta o nome do objeto que se procurava ajudou as pessoas a encontrá-lo mais depressa (Lupyan & Swingley, 2012).'],
+    ['Bocejar à frente dos outros é falta de educação.', 'O bocejo é contagioso: ver, ouvir ou até ler sobre bocejos faz muita gente bocejar. É provável que alguém na sala esteja a bocejar agora.'],
+  ], m: [
+    ['Usamos apenas 10 % do cérebro.', 'Usamo-lo todo. As imagens do cérebro mostram atividade em praticamente todas as regiões ao longo de um dia, e não se conhece nenhuma zona sem função.'],
+    ['Os peixes-dourados têm três segundos de memória.', 'Têm bem mais. Em experiências, peixes-dourados aprenderam a carregar numa alavanca para receber comida e continuavam a lembrar-se semanas depois.'],
+    ['A Grande Muralha da China vê-se da Lua a olho nu.', 'Da Lua não se distingue nenhuma construção humana. Mesmo de uma órbita baixa a muralha é muito difícil de ver: é comprida, mas estreita, e tem a cor do terreno. O astronauta chinês Yang Liwei disse, em 2003, que não a conseguiu ver.'],
+    ['Os polvos têm três corações.', 'É verdade: dois bombeiam o sangue pelas brânquias e o terceiro pelo resto do corpo. E o sangue é azulado, porque transporta o oxigénio com cobre em vez de ferro.'],
+    ['O mel não se estraga.', 'Bem fechado, o mel conserva-se durante muitos anos: tem pouca água e é ácido, o que trava os microrganismos. Há relatos de mel encontrado em túmulos do Egito antigo ainda em condições de se comer.'],
+    ['As bananas são radioativas.', 'É verdade, mas não faz mal. As bananas têm potássio, e uma parte minúscula do potássio que existe na natureza é radioativa. A dose de uma banana é ínfima.'],
+    ['Estalar os dedos provoca artrose.', 'Os estudos não encontram essa ligação. O médico Donald Unger estalou só os dedos da mão esquerda durante mais de 60 anos, não encontrou diferença entre as duas mãos e recebeu um prémio Ig Nobel em 2009.'],
+    ['O vermelho enfurece os touros.', 'Os touros não distinguem o vermelho do verde. O que os faz investir é o movimento da capa, seja de que cor for.'],
+    ['O açúcar deixa as crianças mais agitadas.', 'Uma meta-análise de estudos com dupla ocultação não encontrou efeito do açúcar no comportamento das crianças (Wolraich et al., 1995). Noutra experiência, os pais que julgavam que o filho tinha comido açúcar acharam-no mais agitado (Hoover & Milich, 1994).'],
+    ['Um raio nunca cai duas vezes no mesmo sítio.', 'Cai, e muitas vezes. O Empire State Building, em Nova Iorque, é atingido por raios cerca de 20 vezes por ano.'],
+    ['Em Vénus, um dia dura mais do que um ano.', 'É verdade. Vénus demora cerca de 243 dias terrestres a dar uma volta sobre si próprio e cerca de 225 a dar a volta ao Sol.'],
+    ['Cada zona da língua sente um sabor diferente.', 'O «mapa da língua» nasceu da má leitura de um estudo alemão de 1901. Todos os sabores se sentem em todas as zonas da língua que têm papilas gustativas.'],
+    ['As impressões digitais dos coalas confundem-se com as humanas.', 'É verdade. Os coalas têm cristas nos dedos tão parecidas com as nossas que é difícil distinguir as marcas, mesmo ao microscópio (Henneberg et al., 1997).'],
+    ['Os morcegos são cegos.', 'Todos os morcegos veem. Muitas espécies usam também a ecolocalização: emitem sons e orientam-se pelo eco, o que lhes permite caçar no escuro.'],
+  ], j: [
+    'Eu já acenei a alguém que afinal estava a acenar a outra pessoa.',
+    'Eu já entrei numa divisão da casa e esqueci-me do que lá ia fazer.',
+    'Eu já procurei o telemóvel com ele na mão.',
+    'Eu já respondi «igualmente» ao empregado que me desejou boa refeição.',
+    'Eu já adormeci nos transportes e passei a minha paragem.',
+    'Eu já cantei uma música durante anos com a letra errada.',
+    'Eu já falei numa videochamada com o microfone desligado.',
+    'Eu já ri numa altura em que não devia.',
+    'Eu já cumprimentei com todo o à-vontade uma pessoa que não sabia quem era.',
+    'Eu já me esqueci do nome de alguém segundos depois de o ouvir.',
+    'Eu já empurrei uma porta que dizia «puxe».',
+    'Eu já guardei no frigorífico uma coisa que não era para lá.',
+    'Eu já comi a sobremesa antes do prato principal.',
+    'Eu já fiquei no carro à espera de que a música acabasse.',
+    'Eu já enviei um e-mail sem o anexo.',
+    'Eu já saí de casa com uma meia de cada cor.',
+    'Eu já me despedi de alguém e fui a andar na mesma direção.',
+    'Eu já agradeci a uma máquina.',
+  ], s: [] },
   { n: 'Comunicação', f: 'O que nos leva a comunicar mal?', c: [
     ['Quem comunica bem já nasceu assim.', 'Há quem tenha mais à-vontade natural, mas comunicar é uma competência que se treina: estruturar a mensagem, ouvir e adaptar a linguagem melhoram com prática e com feedback.'],
     ['Se a outra pessoa não percebeu, a responsabilidade é de quem falou.', 'Nos modelos de comunicação, a mensagem só fica completa com o feedback de quem a recebe. Daí a ideia de responsabilidade partilhada: quem fala confirma o que foi entendido, quem ouve pergunta.'],
@@ -685,7 +748,9 @@ const FECHO = {   // pergunta de fecho quando a ronda mistura temas
   c: 'Em que afirmação foi mais difícil escolher um lado? Porquê?',
   m: 'Que ideia vamos deixar de repetir a partir de hoje?',
   j: 'O que têm em comum as situações em que quase toda a gente disse «eu já»?',
+  x: 'Que afirmação dividiu mais a sala? Porquê?',
 };
+const tipos = m => m === 'x' ? ['j', 'c', 'm'] : [m];   // «Tudo misturado» junta os três jogos, por esta ordem
 const CHAVE = 'de-que-lado:minhas';
 
 // Autoverificação: nada repetido, todos os temas com os quatro montes e a pergunta de fecho,
@@ -708,20 +773,21 @@ function minhas() {   // o que a formadora escreveu: «Eu já…» vai para um j
   const eJa = x => x.toLowerCase().startsWith('eu já ');
   return { n: 'As minhas', c: l.filter(x => !eJa(x)), m: [], j: l.filter(eJa), s: [] };
 }
-const monte = (t, m) => m === 'j' && $('delicadas').checked ? [...t.j, ...t.s] : t[m];
+const monte = (t, k) => k === 'j' && $('delicadas').checked ? [...t.j, ...t.s] : t[k];
+const cabem = (t, m) => tipos(m).reduce((s, k) => s + monte(t, k).length, 0);   // quantas afirmações o tema tem para este jogo
 function escolhidos() {
   const todos = [...TEMAS, minhas()], m = modo();
   const marcados = [...document.querySelectorAll('#temas input:checked')].map(x => todos[x.value]);
-  return (marcados.length ? marcados : todos).filter(t => monte(t, m).length);
+  return (marcados.length ? marcados : todos).filter(t => cabem(t, m));
 }
 function atualizar() {
   const m = modo(), chip = $('temas').lastElementChild;   // o tema «As minhas» só aparece se houver afirmações para este jogo
-  chip.hidden = !monte(minhas(), m).length;
+  chip.hidden = !cabem(minhas(), m);
   if (chip.hidden) chip.firstElementChild.checked = false;
   $('opMeio').hidden = m === 'j';
-  $('opDelicadas').hidden = m !== 'j';
-  if (MEIO[m]) $('opMeio').lastElementChild.textContent = 'Com «' + MEIO[m] + '» ao meio';
-  const total = escolhidos().reduce((s, t) => s + monte(t, m).length, 0), n = quantas();
+  $('opDelicadas').hidden = !tipos(m).includes('j');
+  $('opMeio').lastElementChild.textContent = 'Com ' + tipos(m).filter(k => MEIO[k]).map(k => '«' + MEIO[k] + '»').join(' ou ') + ' ao meio';
+  const total = escolhidos().reduce((s, t) => s + cabem(t, m), 0), n = quantas();
   $('conta').textContent = (n ? Math.min(n, total) + ' de ' : '') + total + (total === 1 ? ' afirmação' : ' afirmações');
   $('comecar').disabled = !total;
 }
@@ -748,6 +814,15 @@ function abrirNota(sim) {
 const calmo = matchMedia('(prefers-reduced-motion: reduce)');
 function mostrar(d = 0) {   // d: 1 avançou, -1 recuou, 0 sem animação
   const a = fila[i], mexe = d && !calmo.matches, velha = mexe && $('notacx').hidden && $('frase').cloneNode(true);
+  if (a) {   // os lados e o nome da nota vão com o tipo da afirmação: no «Tudo misturado» mudam a meio da ronda
+    const [esq, dir] = LADOS[a.k], mudam = mexe && $('rotE').textContent !== esq;
+    $('rotE').textContent = esq;
+    $('rotD').textContent = dir;
+    $('sabe').textContent = $('nota').dataset.rot = SABE[a.k] || '';
+    $('centro').hidden = !MEIO[a.k] || !$('meioTermo').checked;
+    $('centro').textContent = '↓ Ao meio: ' + (MEIO[a.k] || '').toLowerCase();
+    if (mudam) for (const el of [$('rotE'), $('rotD')]) el.animate({ opacity: [0, 1], transform: ['translateY(.4em)', 'none'] }, { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  }
   $('tema').textContent = a ? a.t : 'Para fechar';
   $('num').textContent = a ? (i + 1) + ' / ' + fila.length : '';
   $('frase').textContent = a ? a.f : fecho;
@@ -778,16 +853,16 @@ function passo(d) {
 }
 $('comecar').onclick = () => {
   const m = modo(), temas = escolhidos(), n = quantas() || Infinity;
-  const montes = temas.map(t => baralhar(monte(t, m).map(f => ({ t: t.n, f: texto(f), nota: [].concat(f)[1] }))));
-  fila = [];   // uma de cada tema à vez, para a ronda curta ficar repartida pelos temas
-  for (let k = 0; fila.length < n && montes.some(x => x[k]); k++)
-    for (const x of baralhar(montes.slice())) if (x[k] && fila.length < n) fila.push(x[k]);
-  baralhar(fila);
+  const listas = tipos(m).map(k => {   // por tipo de jogo, uma de cada tema à vez, para a ronda curta ficar repartida pelos temas
+    const montes = temas.map(t => baralhar(monte(t, k).map(f => ({ t: t.n, k, f: texto(f), nota: [].concat(f)[1] })))), l = [];
+    for (let p = 0; montes.some(x => x[p]); p++) for (const x of baralhar(montes.slice())) if (x[p]) l.push(x[p]);
+    return l;
+  });
+  fila = [];
+  for (let p = 0; fila.length < n && listas.some(l => l[p]); p++) for (const l of listas) if (l[p] && fila.length < n) fila.push(l[p]);
+  console.assert(fila.length === Math.min(n, listas.flat().length), 'ronda incompleta');
+  if (m !== 'x') baralhar(fila);   // no «Tudo misturado» os jogos ficam à vez: eu já, concordo ou discordo, mito ou facto
   fecho = temas.length === 1 && temas[0].f || FECHO[m];
-  [$('rotE').textContent, $('rotD').textContent] = LADOS[m];
-  $('sabe').textContent = $('nota').dataset.rot = SABE[m] || '';
-  $('centro').hidden = !MEIO[m] || !$('meioTermo').checked;
-  $('centro').textContent = '↓ Ao meio: ' + (MEIO[m] || '').toLowerCase();
   i = 0;
   $('inicio').hidden = true;
   $('jogo').hidden = false;
