@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<!--
+  De que lado estás? — julianaaraujo.pt
+  Criação original de Juliana Araújo. Copyright (c) 2026. Todos os direitos reservados.
+  Uso livre em sessões de formação e aulas. Não é permitido copiar, republicar
+  ou redistribuir este código nem as afirmações sem autorização escrita.
+-->
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De que lado estás? Jogo de concordo ou discordo | Juliana Araújo</title>
+<meta name="description" content="Jogo gratuito para projetar na formação: uma afirmação no ecrã e cada pessoa escolhe um lado da sala. Concordo ou discordo, mito ou facto, eu já ou eu nunca.">
+<link rel="canonical" href="https://julianaaraujo.pt/de-que-lado.html">
+<meta property="og:title" content="De que lado estás? Jogo de concordo ou discordo | Juliana Araújo">
+<meta property="og:description" content="Jogo gratuito para projetar na formação: uma afirmação no ecrã e cada pessoa escolhe um lado da sala. Concordo ou discordo, mito ou facto, eu já ou eu nunca.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://julianaaraujo.pt/de-que-lado.html">
+<meta property="og:site_name" content="Juliana Araújo">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:image" content="https://julianaaraujo.pt/media/og-cartao.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Juliana Araújo, formadora certificada e Learning Designer — cartão com fundo cobalto e o endereço julianaaraujo.pt.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="De que lado estás? Jogo de concordo ou discordo | Juliana Araújo">
+<meta name="twitter:description" content="Jogo gratuito para projetar na formação: uma afirmação no ecrã e cada pessoa escolhe um lado da sala. Concordo ou discordo, mito ou facto, eu já ou eu nunca.">
+<meta name="twitter:image" content="https://julianaaraujo.pt/media/og-cartao.jpg">
+<meta name="twitter:image:alt" content="Juliana Araújo, formadora certificada e Learning Designer — cartão com fundo cobalto e o endereço julianaaraujo.pt.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"De que lado estás?","applicationCategory":"EducationalApplication","operatingSystem":"Browser","inLanguage":"pt-PT","url":"https://julianaaraujo.pt/de-que-lado.html","description":"Jogo de posicionamento para a formação e a sala de aula: uma afirmação no ecrã e cada pessoa escolhe um lado da sala. Três jogos (concordo ou discordo, mito ou facto, eu já ou eu nunca) e nove temas, da comunicação à liderança e ao trabalho em equipa.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Juliana Araújo","url":"https://julianaaraujo.pt/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://julianaaraujo.pt/"},{"@type":"ListItem","position":2,"name":"Recursos","item":"https://julianaaraujo.pt/recursos.html"},{"@type":"ListItem","position":3,"name":"De que lado estás?","item":"https://julianaaraujo.pt/de-que-lado.html"}]}</script>
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css?v=20260915">
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--creme);color:var(--preto);font-family:var(--fonte-corpo);-webkit-font-smoothing:antialiased}
+.etiqueta,legend,summary{font-family:var(--fonte-etiqueta);font-size:12px;letter-spacing:var(--ls-etiqueta);text-transform:uppercase;color:var(--cinza-forte)}
+button,.pil span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--linha-preta);background:transparent;color:inherit;font:500 15px var(--fonte-etiqueta);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,.pil input:focus-visible+span,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--cobalto);outline-offset:2px}
+.cheio{background:var(--cobalto);color:var(--creme);border-color:transparent}
+a{color:inherit;text-underline-offset:.2em;display:inline-block;padding:15px 0;margin:-15px 0} /* alvo de toque de 44px sem mexer no alinhamento */
+a:focus-visible{outline:3px solid var(--cobalto);outline-offset:2px}
+
+/* --- Escolher o jogo, os temas e a ronda --- */
+#inicio{max-width:900px;margin:0 auto;padding:clamp(20px,calc(3 * var(--fluido)),48px) 24px;display:grid;gap:20px}
+h1{margin:6px 0 0;font:400 clamp(38px,calc(5.6 * var(--fluido)),88px)/.98 var(--fonte-display);letter-spacing:var(--ls-display);text-transform:uppercase;color:var(--cobalto)}
+.sub{margin:0;font-size:clamp(17px,calc(1.7 * var(--fluido)),22px);max-width:34em}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;margin-bottom:10px}
+.linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.par{display:flex;flex-wrap:wrap;gap:20px 40px}
+.pil{position:relative}
+.pil input{position:absolute;opacity:0;inset:0;margin:0}
+.pil input:checked+span{background:var(--cobalto);color:var(--creme);border-color:transparent}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.ajuda{margin:0 0 10px;font-size:15px;color:var(--cinza-forte);max-width:44em}
+textarea{width:100%;padding:12px 14px;border:1px solid var(--linha-preta);border-radius:14px;background:#FBFAF7;color:inherit;font:400 16px/1.4 var(--fonte-corpo);resize:vertical}
+#comecar{min-height:52px;padding:0 30px;font-size:17px}
+.direitos{margin:0;font-size:13px;color:var(--cinza-forte);max-width:60em}
+
+/* --- O jogo, para projetar: um lado de cada cor, a afirmação ao meio --- */
+#jogo{display:grid;grid-template-columns:18% 1fr 18%;height:100vh;height:100svh}
+.lado{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25em;padding:12px;color:var(--creme);text-align:center;font:400 clamp(20px,calc(3.3 * var(--fluido)),74px)/1 var(--fonte-display);letter-spacing:var(--ls-display);text-transform:uppercase}
+.esq{background:var(--cobalto)}
+.dir{background:var(--preto)}
+.seta{font-family:var(--fonte-corpo);font-size:1.3em}
+.meio{display:flex;flex-direction:column;min-width:0;min-height:0;padding:clamp(14px,calc(2.2 * var(--fluido)),40px)}
+.topo{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:start}
+#num{text-align:right}
+#centro{padding:6px 14px;border:1px solid var(--linha-preta);border-radius:999px;font-size:clamp(12px,calc(1.2 * var(--fluido)),22px);color:var(--preto)}
+#caixa,#notacx{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;padding:12px 0}
+#frase{margin:0;max-width:22em;text-align:center;text-wrap:balance;font:600 clamp(24px,calc(4 * var(--fluido)),88px)/1.12 var(--fonte-corpo)}
+/* Com a nota aberta, a nota fica em grande e a afirmação sobe, mais pequena: lê-se do fundo da sala. */
+#nota{margin:0;max-width:30em;padding:.6em .9em;border-left:.22em solid var(--cobalto);background:#FBFAF7;font-size:clamp(18px,calc(2.5 * var(--fluido)),52px);line-height:1.3}
+.comnota #caixa{flex:0 0 auto;padding:6px 0 4px}
+.comnota #frase{font-size:clamp(16px,calc(1.9 * var(--fluido)),38px)!important;color:var(--cinza-forte)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.esp{flex:1}
+@media (max-width:700px){
+  #jogo{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr}
+  .lado{flex-direction:row;padding:14px 8px;font-size:22px}
+  .esq{grid-area:1/1}
+  .dir{grid-area:1/2}
+  .meio{grid-area:2/1/3/3}
+}
+</style>
+</head>
+<body>
+
+<main id="inicio">
+  <div>
+    <span class="etiqueta">Ferramenta de sala · <a href="recursos.html">Juliana Araújo</a></span>
+    <h1>De que lado estás?</h1>
+  </div>
+  <p class="sub">Uma afirmação no ecrã. Cada pessoa escolhe um lado da sala.</p>
+  <fieldset>
+    <legend>Jogo</legend>
+    <div class="linha">
+      <label class="pil"><input type="radio" name="modo" value="c" checked><span>Concordo ou discordo</span></label>
+      <label class="pil"><input type="radio" name="modo" value="m"><span>Mito ou facto?</span></label>
+      <label class="pil"><input type="radio" name="modo" value="j"><span>Eu já, eu nunca</span></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Temas (sem escolha, entram todos)</legend>
+    <div class="linha" id="temas"></div>
+  </fieldset>
+  <div class="par">
+  <fieldset>
+    <legend>Quantas afirmações</legend>
+    <div class="linha">
+      <label class="pil"><input type="radio" name="n" value="6"><span>6</span></label>
+      <label class="pil"><input type="radio" name="n" value="10" checked><span>10</span></label>
+      <label class="pil"><input type="radio" name="n" value="15"><span>15</span></label>
+      <label class="pil"><input type="radio" name="n" value="0"><span>Todas</span></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Opções</legend>
+    <div class="linha">
+      <label class="pil" id="opMeio"><input type="checkbox" id="meioTermo"><span></span></label>
+      <label class="pil" id="opDelicadas" hidden><input type="checkbox" id="delicadas"><span>Incluir as mais delicadas</span></label>
+    </div>
+  </fieldset>
+  </div>
+  <details>
+    <summary>As minhas afirmações</summary>
+    <p class="ajuda">Uma por linha. As que começam por «Eu já» entram no «Eu já, eu nunca»; as outras, no «Concordo ou discordo». Aparecem como o tema «As minhas» e ficam guardadas só neste computador.</p>
+    <textarea id="minhas" rows="5" aria-label="As minhas afirmações, uma por linha"></textarea>
+  </details>
+  <div class="linha">
+    <button id="comecar" class="cheio">Começar</button>
+    <span class="etiqueta" id="conta"></span>
+  </div>
+  <p class="direitos">© 2026 Juliana Araújo. Podes usar o jogo nas tuas sessões e aulas e partilhar a ligação para esta página. Não é permitido copiar o código nem as afirmações. <a href="recursos.html">Mais ferramentas de sala</a></p>
+</main>
+
+<section id="jogo" hidden>
+  <div class="lado esq"><span class="seta" aria-hidden="true">←</span><span id="rotE"></span></div>
+  <div class="meio" id="meio">
+    <div class="topo"><span class="etiqueta" id="tema"></span><span class="etiqueta" id="centro" hidden></span><span class="etiqueta" id="num"></span></div>
+    <div id="caixa"><p id="frase" aria-live="polite"></p></div>
+    <div id="notacx" hidden><p id="nota"></p></div>
+    <div class="nav">
+      <button id="voltar">Temas</button>
+      <button id="ecra">Ecrã inteiro</button>
+      <button id="sabe" aria-expanded="false" hidden>O que se sabe</button>
+      <span class="esp"></span>
+      <button id="ant">← Anterior</button>
+      <button id="seg" class="cheio">Seguinte →</button>
+    </div>
+  </div>
+  <div class="lado dir"><span class="seta" aria-hidden="true">→</span><span id="rotD"></span></div>
+</section>
+
+<script>
+/* Cada tema tem quatro montes:
+   c = concordo ou discordo (opinião, sem resposta certa)
+   m = mito ou facto? (pares [afirmação, o que se sabe]; a nota vem das notas de tema do cofre Obsidian)
+   j = eu já, eu nunca (leves) · s = eu já, eu nunca (as mais delicadas, só entram se a formadora quiser)
+   f = pergunta de fecho, mostrada no fim da ronda quando só esse tema foi escolhido */
+const TEMAS = [
+  { n: 'Comunicação', f: 'O que nos leva a comunicar mal?', c: [
+    'Quem comunica bem já nasceu assim.',
+    'Se a outra pessoa não percebeu, a responsabilidade é de quem falou.',
+    'Um assunto delicado nunca se trata por mensagem.',
+    'Uma mensagem escrita evita mais mal-entendidos do que uma conversa.',
+    'Um e-mail profissional pode levar emojis.',
+    'É impossível não comunicar.',
+    'Ouvir é mais difícil do que falar.',
+    'Dar conselhos é uma forma de ouvir.',
+    'Quem interrompe está interessado na conversa.',
+    'A primeira impressão é a que fica.',
+    'O corpo nunca mente.',
+    'A roupa que visto diz quem sou.',
+    'Braços cruzados querem dizer que a pessoa está fechada.',
+  ], m: [
+    ['Uma reunião por videochamada cansa mais do que uma presencial.', 'Bailenson (2021) aponta quatro causas para a fadiga das videochamadas: contacto visual intenso e a curta distância, ver sempre a própria imagem, menos mobilidade e o esforço de ler sinais não verbais mais pobres.'],
+    ['Consigo ouvir bem alguém enquanto respondo a uma mensagem.', 'Mudar de tarefa tem custos de tempo e de erros (Rubinstein et al., 2001), e as interrupções aumentam o stress (Mark et al., 2008).'],
+    ['Mais de 90 % da comunicação é não verbal.', 'Os números 7-38-55 vêm de duas experiências de 1967 com palavras soltas, em que o tom e a expressão não batiam certo com a palavra. Só valem para sentimentos e atitudes, quando os canais se contradizem (Mehrabian, 1971).'],
+    ['Quem não olha nos olhos está a esconder alguma coisa.', 'O contacto visual não se lê da mesma forma em todo o lado: em algumas culturas, olhar diretamente nos olhos pode ser lido como desafio.'],
+    ['Uma «postura de poder» antes de uma apresentação dá mais confiança.', 'Os efeitos nas hormonas não se replicaram (Ranehill et al., 2015). Pode haver um efeito pequeno na sensação de confiança (Cuddy et al., 2018).'],
+    ['Os gestos significam o mesmo em todo o lado.', 'Muitos gestos não são universais: o polegar para cima ou o gesto de «OK» são ofensivos em algumas regiões, e a distância «normal» entre duas pessoas muda de país para país.'],
+    ['Repetir por palavras nossas o que o outro disse faz com que se sinta mais compreendido.', 'Em entrevistas experimentais, quem foi ouvido por alguém que parafraseava sentiu-se mais compreendido do que quem recebeu respostas simples de acompanhamento (Weger et al., 2010).'],
+    ['O movimento dos olhos mostra se a pessoa pensa por imagens, sons ou sensações.', 'É uma ideia da programação neurolinguística. As revisões não encontram o sistema preferido nem os padrões oculares (Sharpley, 1987; Witkowski, 2010).'],
+  ], j: [
+    'Eu já respondi a um e-mail a quente e logo me arrependi.',
+    'Eu já escrevi «conforme o meu último e-mail» com vontade de dizer outra coisa.',
+    'Eu já percebi mal uma mensagem por causa de um emoji.',
+    'Eu já interrompi um colega para dizer o que ele ia dizer.',
+    'Eu já enviei uma mensagem à pessoa errada.',
+    'Eu já disse «percebi» sem ter percebido.',
+    'Eu já saí de uma reunião sem saber o que ficou decidido.',
+    'Eu já fingi que estava a ouvir enquanto pensava noutra coisa.',
+    'Eu já preparei a minha resposta enquanto a outra pessoa ainda falava.',
+    'Eu já disse «está tudo bem» com cara de quem não estava.',
+    'Eu já revirei os olhos numa reunião.',
+    'Eu já escolhi a roupa a pensar na impressão que ia causar.',
+    'Eu já fiquei com as mãos a tremer por ter de falar em público.',
+  ], s: [
+    'Eu já julguei alguém pela aparência e enganei-me.',
+    'Eu já falei de alguém que afinal estava a ouvir.',
+  ] },
+  { n: 'Relacionamento interpessoal', f: 'O que torna mais fácil dizer a alguém o que pensamos?', c: [
+    'Dizer «não» a um colega prejudica a relação.',
+    'Quem cala consente.',
+    'Ser assertivo é dizer tudo o que se pensa.',
+    'É melhor evitar uma conversa difícil do que estragar o ambiente.',
+    'Pedir ajuda é sinal de fraqueza.',
+    'Uma crítica deve ser sempre feita em privado.',
+    'No trabalho, não é preciso gostar dos colegas.',
+    'Amigos, amigos, negócios à parte.',
+    'Pôr-se no lugar do outro é concordar com ele.',
+  ], m: [
+    ['No trabalho, as emoções ficam à porta.', 'Suprimir a expressão do que se sente sai caro. A estratégia com melhores resultados é mudar a forma de interpretar a situação, antes de a emoção disparar (Gross, 1998).'],
+    ['A inteligência emocional conta mais do que o QI.', 'A inteligência emocional associa-se ao desempenho no trabalho, mas de forma moderada, mais em funções com muita exigência emocional (Joseph & Newman, 2010). «Vale mais do que o QI» não tem suporte.'],
+    ['Dar feedback ajuda sempre a pessoa a melhorar.', 'Em média, o feedback melhora o desempenho, mas em cerca de um terço dos casos piorou-o. Quanto mais desvia a atenção da tarefa para a própria pessoa («és desorganizado»), menos ajuda (Kluger & DeNisi, 1996).'],
+    ['Elogiar a pessoa («és ótimo!») é a melhor forma de a fazer melhorar.', 'O feedback sobre a tarefa, o processo e a forma de se verificar a si próprio faz aprender; o elogio pessoal, sozinho, quase não tem efeito (Hattie & Timperley, 2007).'],
+    ['Quem se sente ouvido defende-se menos e muda de opinião com mais facilidade.', 'Uma revisão sobre a escuta no trabalho mostra que ser bem ouvido está associado a menos defensividade, mais abertura a mudar de opinião, mais confiança na chefia e melhor desempenho (Kluger & Itzchakov, 2022).'],
+  ], j: [
+    'Eu já disse «sim» a uma tarefa quando queria dizer «não».',
+    'Eu já fiquei calado/a numa reunião e disse tudo depois, no corredor.',
+    'Eu já levei para o lado pessoal um comentário sobre o meu trabalho.',
+    'Eu já ensaiei no carro, a caminho de casa, a resposta que devia ter dado.',
+    'Eu já pedi desculpa por um erro que não era meu.',
+    'Eu já agradeci a um colega por me ter dado um feedback difícil.',
+    'Eu já respirei fundo antes de responder e ainda bem.',
+    'Eu já guardei para mim um elogio que devia ter dito.',
+    'Eu já pedi uma opinião à espera de ouvir só coisas boas.',
+    'Eu já mudei de opinião sobre alguém depois de conhecer melhor a pessoa.',
+    'Eu já levei para casa um dia mau no trabalho.',
+    'Eu já disse a alguém, com calma, que não gostei do que fez.',
+  ], s: [
+    'Eu já me senti «de fora» numa sala cheia de gente.',
+    'Eu já chorei no trabalho.',
+    'Eu já guardei rancor mais tempo do que devia.',
+  ] },
+  { n: 'Educação', f: 'Em que momento sentimos que aprendemos a sério?', c: [
+    'Um adulto já não aprende como um jovem.',
+    'Errar faz parte de aprender.',
+    'Sem avaliação, ninguém estuda.',
+    'Uma boa sessão é a que corre como foi planeada.',
+    'Quem sabe fazer, sabe ensinar.',
+    'Os telemóveis deviam ficar fora da sala de formação.',
+    'Aprende-se mais com os colegas do que com o formador.',
+    'Um bom formador é, acima de tudo, um bom comunicador.',
+  ], m: [
+    ['Cada pessoa aprende melhor no seu estilo: visual, auditivo ou cinestésico.', 'Não há provas de que ensinar no estilo preferido de cada pessoa melhore a aprendizagem (Pashler et al., 2008).'],
+    ['Lembramo-nos de 10 % do que lemos e de 90 % do que fazemos.', 'Nenhum estudo produziu estes números (Letrud & Hernes, 2018). Os números redondos são um sinal de alarme.'],
+    ['Aprende-se mais a fazer do que a ouvir.', 'Em 225 estudos, os métodos ativos baixaram as reprovações de 33,8 % para 21,8 % face à exposição (Freeman et al., 2014). O ensino explícito e estruturado também tem efeitos fortes (Hattie, 2023).'],
+  ], j: [
+    'Eu já aprendi mais com um erro do que com um acerto.',
+    'Eu já fui explicar uma coisa e percebi que afinal não a sabia bem.',
+    'Eu já quase adormeci numa formação.',
+    'Eu já estudei tudo na véspera.',
+    'Eu já tive um professor ou formador que nunca esqueci.',
+    'Eu já fiz uma pergunta «parva» que afinal era a dúvida de todos.',
+    'Eu já mudei a forma de fazer uma coisa por causa de uma formação.',
+    'Eu já aprendi uma coisa nova só com vídeos da internet.',
+  ], s: [
+    'Eu já copiei num teste.',
+    'Eu já desisti de um curso a meio.',
+  ] },
+  { n: 'Projetos educativos', f: 'O que distingue um projeto que chega ao fim de um que fica pelo caminho?', c: [
+    'Um projeto sem prazo é só uma ideia.',
+    'Num projeto, primeiro vem a ideia e depois o diagnóstico.',
+    'O plano é para cumprir à risca.',
+    'O que não se mede não se consegue melhorar.',
+    'Mais vale um projeto pequeno acabado do que um grande a meio.',
+    'Um projeto educativo deve ser desenhado com as pessoas a quem se destina.',
+    'Um projeto só resultou se cumpriu todos os objetivos.',
+    'Sem dinheiro não há projeto.',
+  ], m: [
+    ['Aprende-se mais com um projeto do que com aulas tradicionais.', 'Numa meta-análise de estudos que compararam a aprendizagem por projeto com o ensino tradicional, o efeito médio no rendimento académico foi de 0,71, a favor do projeto (Chen & Yang, 2019).'],
+    ['Num projeto, «fazer o melhor possível» motiva tanto como uma meta concreta.', 'Objetivos específicos e exigentes rendem mais do que «faz o teu melhor» (Locke & Latham, 2002).'],
+  ], j: [
+    'Eu já comecei um projeto com entusiasmo e deixei-o a meio.',
+    'Eu já entreguei um trabalho no último minuto.',
+    'Eu já planeei tudo ao pormenor e correu tudo de outra maneira.',
+    'Eu já tive uma ideia de projeto que nunca saiu do papel.',
+    'Eu já mudei um projeto depois de ouvir as pessoas a quem se destinava.',
+    'Eu já participei num projeto de voluntariado ou da comunidade.',
+    'Eu já fiz uma lista de tarefas só pelo gosto de riscar a primeira.',
+    'Eu já organizei uma festa, uma viagem ou um evento para mais de dez pessoas.',
+  ], s: [
+    'Eu já disse que estava «quase pronto» sem ter começado.',
+    'Eu já deixei um colega fazer a minha parte do trabalho.',
+  ] },
+  { n: 'Conflitos', f: 'O que ajuda um conflito a acabar bem?', c: [
+    'Numa negociação, para um ganhar, o outro tem de perder.',
+    'Ceder é perder.',
+    'Há conflitos que não têm solução.',
+    'Quem levanta a voz perde a razão.',
+    'O melhor é resolver logo, a quente.',
+    'É possível discordar de alguém sem estragar a relação.',
+    'Num conflito há sempre um culpado.',
+    'Quem está de fora vê melhor.',
+  ], m: [
+    ['Um conflito é sempre mau para a equipa.', 'Uma primeira meta-análise encontrou efeitos negativos no desempenho (De Dreu & Weingart, 2003). Uma posterior mostrou que o conflito sobre a tarefa pode ajudar quando há confiança e não se mistura com o conflito pessoal (de Wit et al., 2012).'],
+    ['Numa negociação, quem cede depressa consegue os melhores acordos.', 'Os acordos que criam valor para os dois lados surgem quando as partes têm motivação cooperativa e, ao mesmo tempo, firmeza nos seus interesses. Ceder depressa não chega (De Dreu et al., 2000).'],
+  ], j: [
+    'Eu já cedi só para acabar com a discussão.',
+    'Eu já percebi, a meio de uma discussão, que a outra pessoa tinha razão.',
+    'Eu já pedi desculpa primeiro, mesmo achando que tinha razão.',
+    'Eu já fiz as pazes sem voltar a falar do assunto.',
+    'Eu já fiquei no meio de uma discussão entre dois colegas.',
+    'Eu já negociei um preço, um prazo ou um horário e consegui o que queria.',
+    'Eu já discuti por causa de uma coisa de que já nem me lembro.',
+  ], s: [
+    'Eu já deixei de falar a alguém por causa de um mal-entendido.',
+    'Eu já disse, no calor da discussão, uma coisa de que me arrependi.',
+  ] },
+  { n: 'Liderança', f: 'O que queremos de quem nos lidera?', c: [
+    'Um bom líder tem sempre a resposta.',
+    'Quem lidera deve ser o primeiro a admitir que errou.',
+    'O dinheiro é o que mais motiva.',
+    'Um chefe não pode ser amigo da equipa.',
+    'Para liderar é preciso ter um cargo.',
+    'Um bom líder trata todos da mesma maneira.',
+    'Delegar é perder o controlo.',
+    'Mais vale um líder justo do que um líder simpático.',
+  ], m: [
+    ['Líder nasce-se.', 'A personalidade conta, mas de forma moderada (Judge et al., 2002), e a formação em liderança tem efeitos reais no comportamento e nos resultados (Lacerenza et al., 2017). A liderança treina-se.'],
+    ['O estilo de liderança deve adaptar-se à maturidade de cada pessoa.', 'É a proposta de Hersey e Blanchard (1969), muito usada por ser intuitiva. Os testes empíricos dão-lhe pouco apoio nas previsões concretas (Thompson & Vecchio, 2009). Serve como mapa de conversa, não como lei.'],
+    ['Os prémios são a melhor forma de criar gosto pelo trabalho.', 'O elogio verbal tende a aumentar a motivação intrínseca; as recompensas materiais esperadas e dependentes da tarefa tendem a diminuí-la (Deci et al., 1999).'],
+    ['Com um líder autoritário, a equipa trabalha mais.', 'Num estudo clássico com clubes de rapazes de 10 anos, no estilo autocrático surgiu mais agressividade ou apatia e o trabalho parava quando o líder saía. No democrático houve mais iniciativa e menos hostilidade (Lewin, Lippitt & White, 1939).'],
+    ['Quem confia na chefia compromete-se mais com o trabalho.', 'A confiança na chefia associa-se a mais satisfação, mais compromisso e mais comportamentos de cidadania organizacional (Dirks & Ferrin, 2002).'],
+  ], j: [
+    'Eu já tive um chefe que me fez gostar mais do trabalho.',
+    'Eu já tive de liderar um grupo sem o ter pedido.',
+    'Eu já fiz eu a tarefa porque era mais rápido do que explicar.',
+    'Eu já agradeci a alguém em público pelo bom trabalho.',
+    'Eu já tomei uma decisão que ninguém queria tomar.',
+    'Eu já aprendi a liderar com um mau exemplo.',
+    'Eu já tive de dar uma má notícia a alguém.',
+  ], s: [
+    'Eu já pensei «se eu mandasse, isto era diferente».',
+    'Eu já tive um chefe de quem tinha medo.',
+  ] },
+  { n: 'Trabalho em equipa', f: 'O que precisa uma equipa para se poder discordar sem medo?', c: [
+    'Trabalha-se melhor sozinho do que em equipa.',
+    'Numa boa equipa, ninguém discorda.',
+    'A confiança conquista-se, não se dá.',
+    'Numa equipa, todos devem trabalhar o mesmo.',
+    'Uma equipa é tão forte quanto o seu elemento mais fraco.',
+    'As melhores equipas são as de pessoas parecidas.',
+    'A maior parte das reuniões podia ser um e-mail.',
+  ], m: [
+    ['Errar à frente dos colegas tira credibilidade.', 'Nas equipas onde se pode perguntar, discordar e errar sem ser humilhado (segurança psicológica), aprende-se mais e o desempenho é melhor (Edmondson, 1999).'],
+    ['Uma boa equipa faz-se juntando os melhores talentos.', 'A partir do estudo de equipas reais, Hackman (2002) concluiu que o desempenho depende menos do talento individual e mais das condições criadas à volta da equipa: uma direção clara, uma estrutura que facilite o trabalho e um contexto de apoio.'],
+    ['Numa equipa nova, o conflito é sinal de que algo está mal.', 'Tuckman (1965) descreveu quatro fases de um grupo: formação, conflito, normalização e desempenho. O conflito numa equipa nova é esperado; o que importa é como a equipa o atravessa.'],
+    ['Onde há confiança entre colegas, há mais ajuda e melhores resultados.', 'Uma meta-análise confirmou que a confiança se associa a mais cooperação, mais comportamentos de ajuda e melhor desempenho (Colquitt et al., 2007).'],
+  ], j: [
+    'Eu já acabei por fazer, sem ajuda, um trabalho que era de grupo.',
+    'Eu já admiti um erro à frente da equipa.',
+    'Eu já pedi ajuda a um colega e correu melhor do que esperava.',
+    'Eu já fiz o trabalho de um colega para não o deixar ficar mal.',
+    'Eu já fiz parte de uma equipa de que ainda hoje tenho saudades.',
+    'Eu já fiquei com a tarefa que ninguém queria.',
+    'Eu já festejei com a equipa um trabalho bem feito.',
+  ], s: [
+    'Eu já vi outra pessoa ficar com os louros do meu trabalho.',
+    'Eu já me calei para não estragar o ambiente.',
+    'Eu já tive uma ideia e não a disse com medo do que iam pensar.',
+  ] },
+  { n: 'Atendimento', f: 'O que nos faz voltar a um sítio onde fomos atendidos?', c: [
+    'O cliente tem sempre razão.',
+    'Uma reclamação é um presente.',
+    'Pedir desculpa a um cliente é admitir a culpa.',
+    'Ao telefone, o sorriso ouve-se.',
+    'É preferível dizer «não sei» a inventar uma resposta.',
+    'Um cliente difícil é um cliente que foi mal atendido.',
+    'Todos os clientes devem ser tratados da mesma maneira.',
+  ], m: [
+    ['O cliente fica mais satisfeito com uma resposta concreta do que com uma resposta simpática mas vaga.', 'Em interações reais de apoio ao cliente, respostas com linguagem mais concreta (nomear o produto, o dia, a ação) deixaram os clientes mais satisfeitos, porque mostram que o atendedor ouviu (Packard & Berger, 2021).'],
+    ['Dizer «nós tratamos disto» soa melhor ao cliente do que «eu trato disto».', 'Quando o atendedor fala na primeira pessoa («eu trato disto»), os clientes sentem mais empatia e iniciativa do que com «nós» (Packard et al., 2018).'],
+    ['Dizer «não se preocupe» tranquiliza o cliente.', 'Pedir para não pensar numa coisa torna-a mais presente (Wegner et al., 1987). A frase negativa dá mais trabalho e põe a imagem errada à frente: «não se preocupe» chama a preocupação.'],
+  ], j: [
+    'Eu já respondi mal a um cliente por estar num dia pior.',
+    'Eu já disse «isso não é comigo» só para me livrar.',
+    'Eu já agradeci a um cliente por ter reclamado.',
+    'Eu já deixei de ir a um sítio por causa do mau atendimento.',
+    'Eu já reclamei e fiquei mais cliente do que era.',
+    'Eu já desisti de uma chamada por estar à espera há demasiado tempo.',
+    'Eu já escrevi no livro de reclamações.',
+  ], s: [
+    'Eu já fingi que não vi um cliente para não ter de o atender.',
+  ] },
+  { n: 'Ética e diversidade', f: 'Como decidimos quando a regra e a consciência não dizem o mesmo?', c: [
+    'O que é legal é ético.',
+    'Uma mentira pequena pode ser a atitude mais correta.',
+    'As regras são para todos, sem exceção.',
+    'Em Roma, sê romano.',
+    'Tratar todos por igual é tratar todos de forma justa.',
+    'Ver um colega fazer algo errado e calar é ser cúmplice.',
+  ], m: [
+    ['O contacto entre pessoas de grupos diferentes reduz o preconceito.', 'Uma meta-análise de 515 estudos confirmou que o contacto entre grupos reduz o preconceito, e mais ainda quando há igualdade de estatuto, objetivos comuns, cooperação e apoio das instituições (Pettigrew & Tropp, 2006).'],
+    ['Os valores mudam por completo de cultura para cultura.', 'A teoria de Schwartz (1992), testada em dezenas de países, identifica dez valores reconhecidos em praticamente todas as culturas. O que distingue pessoas e culturas é a ordem em que os põem.'],
+    ['As falhas éticas no trabalho vêm de quem decide fazer mal.', 'Rest (1986) descreveu quatro passos do comportamento moral; o primeiro é perceber que a situação tem uma dimensão ética. Muitas falhas no trabalho acontecem logo aí, sem que ninguém decida fazer mal.'],
+  ], j: [
+    'Eu já cumpri uma regra com a qual não concordava.',
+    'Eu já defendi alguém que não estava presente.',
+    'Eu já aprendi uma palavra noutra língua para cumprimentar alguém.',
+    'Eu já mudei de ideias depois de ouvir alguém com uma vida muito diferente da minha.',
+    'Eu já devolvi troco que me deram a mais.',
+    'Eu já tive de explicar um costume da minha terra a alguém de fora.',
+    'Eu já provei uma comida de outro país que passou a ser das minhas preferidas.',
+  ], s: [
+    'Eu já fiz de conta que não vi uma coisa errada.',
+    'Eu já percebi que tinha um preconceito.',
+    'Eu já contei uma mentira para proteger um colega.',
+  ] },
+];
+const LADOS = { c: ['Concordo', 'Discordo'], m: ['Facto', 'Mito'], j: ['Eu já', 'Eu nunca'] };
+const MEIO = { c: 'Depende', m: 'Não sei' };
+const FECHO = {   // pergunta de fecho quando a ronda mistura temas
+  c: 'Em que afirmação foi mais difícil escolher um lado? Porquê?',
+  m: 'Que ideia vamos deixar de repetir a partir de hoje?',
+  j: 'O que têm em comum as situações em que quase toda a gente disse «eu já»?',
+};
+const CHAVE = 'de-que-lado:minhas';
+
+// Autoverificação: nada repetido, todos os temas com os quatro montes e a pergunta de fecho,
+// «Eu já» sempre a abrir, e cada «mito ou facto» com a sua nota.
+const texto = f => [].concat(f)[0];
+const todas = TEMAS.flatMap(t => [...t.c, ...t.m, ...t.j, ...t.s]).map(texto);
+console.assert(new Set(todas).size === todas.length && TEMAS.every(t => t.f && t.c.length && t.m.length && t.j.length
+  && [...t.j, ...t.s].every(f => f.startsWith('Eu já ')) && t.m.every(f => f.length === 2 && f[1])), 'afirmações repetidas, em falta ou sem nota');
+
+const $ = id => document.getElementById(id);
+let fila = [], i = 0, fecho = '';
+
+$('temas').innerHTML = [...TEMAS, { n: 'As minhas' }].map((t, k) => `<label class="pil"><input type="checkbox" value="${k}"><span>${t.n}</span></label>`).join('');
+try { $('minhas').value = localStorage.getItem(CHAVE) || ''; } catch (e) {}
+
+const modo = () => document.querySelector('[name=modo]:checked').value;
+const quantas = () => +document.querySelector('[name=n]:checked').value;   // 0 = todas
+function minhas() {   // o que a formadora escreveu: «Eu já…» vai para um jogo, o resto para o outro
+  const l = $('minhas').value.split('\n').map(x => x.trim()).filter(Boolean);
+  const eJa = x => x.toLowerCase().startsWith('eu já ');
+  return { n: 'As minhas', c: l.filter(x => !eJa(x)), m: [], j: l.filter(eJa), s: [] };
+}
+const monte = (t, m) => m === 'j' && $('delicadas').checked ? [...t.j, ...t.s] : t[m];
+function escolhidos() {
+  const todos = [...TEMAS, minhas()], m = modo();
+  const marcados = [...document.querySelectorAll('#temas input:checked')].map(x => todos[x.value]);
+  return (marcados.length ? marcados : todos).filter(t => monte(t, m).length);
+}
+function atualizar() {
+  const m = modo(), chip = $('temas').lastElementChild;   // o tema «As minhas» só aparece se houver afirmações para este jogo
+  chip.hidden = !monte(minhas(), m).length;
+  if (chip.hidden) chip.firstElementChild.checked = false;
+  $('opMeio').hidden = m === 'j';
+  $('opDelicadas').hidden = m !== 'j';
+  if (MEIO[m]) $('opMeio').lastElementChild.textContent = 'Com «' + MEIO[m] + '» ao meio';
+  const total = escolhidos().reduce((s, t) => s + monte(t, m).length, 0), n = quantas();
+  $('conta').textContent = (n ? Math.min(n, total) + ' de ' : '') + total + (total === 1 ? ' afirmação' : ' afirmações');
+  $('comecar').disabled = !total;
+}
+$('inicio').addEventListener('change', atualizar);
+$('minhas').addEventListener('input', () => { try { localStorage.setItem(CHAVE, $('minhas').value); } catch (e) {} atualizar(); });
+atualizar();
+
+function baralhar(a) {
+  for (let k = a.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [a[k], a[r]] = [a[r], a[k]]; }
+  return a;
+}
+function ajustar() {   // o texto grande (a afirmação, ou a nota quando está aberta) encolhe até caber na sua caixa
+  $('frase').style.fontSize = $('nota').style.fontSize = '';
+  const [el, cx] = $('notacx').hidden ? [$('frase'), $('caixa')] : [$('nota'), $('notacx')];
+  let s = parseFloat(getComputedStyle(el).fontSize);
+  while (el.offsetHeight > cx.clientHeight - 24 && s > 14) el.style.fontSize = (s -= 2) + 'px';
+}
+function abrirNota(sim) {
+  $('notacx').hidden = !sim;
+  $('meio').classList.toggle('comnota', sim);
+  $('sabe').setAttribute('aria-expanded', String(sim));
+  ajustar();
+}
+function mostrar() {
+  const a = fila[i];
+  $('tema').textContent = a ? a.t : 'Para fechar';
+  $('num').textContent = a ? (i + 1) + ' / ' + fila.length : '';
+  $('frase').textContent = a ? a.f : fecho;
+  $('nota').textContent = a && a.nota || '';
+  $('sabe').hidden = !(a && a.nota);
+  $('ant').disabled = i === 0;
+  $('seg').disabled = !a;
+  abrirNota(false);
+}
+function passo(d) {
+  i = Math.max(0, Math.min(fila.length, i + d));
+  mostrar();
+}
+$('comecar').onclick = () => {
+  const m = modo(), temas = escolhidos(), n = quantas() || Infinity;
+  const montes = temas.map(t => baralhar(monte(t, m).map(f => ({ t: t.n, f: texto(f), nota: [].concat(f)[1] }))));
+  fila = [];   // uma de cada tema à vez, para a ronda curta ficar repartida pelos temas
+  for (let k = 0; fila.length < n && montes.some(x => x[k]); k++)
+    for (const x of baralhar(montes.slice())) if (x[k] && fila.length < n) fila.push(x[k]);
+  baralhar(fila);
+  fecho = temas.length === 1 && temas[0].f || FECHO[m];
+  [$('rotE').textContent, $('rotD').textContent] = LADOS[m];
+  $('centro').hidden = !MEIO[m] || !$('meioTermo').checked;
+  $('centro').textContent = '↓ Ao meio: ' + (MEIO[m] || '').toLowerCase();
+  i = 0;
+  $('inicio').hidden = true;
+  $('jogo').hidden = false;
+  mostrar();
+  $('seg').focus();
+};
+$('voltar').onclick = () => { $('jogo').hidden = true; $('inicio').hidden = false; };
+$('ant').onclick = () => passo(-1);
+$('seg').onclick = () => passo(1);
+$('sabe').onclick = () => abrirNota($('notacx').hidden);
+if (document.documentElement.requestFullscreen) $('ecra').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+else $('ecra').hidden = true;
+addEventListener('resize', () => { if (!$('jogo').hidden) ajustar(); });
+// Setas, espaço e as teclas dos comandos de apresentação (PageDown / PageUp).
+addEventListener('keydown', e => {
+  if ($('jogo').hidden) return;
+  const noBotao = e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter');
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key) && !noBotao) { e.preventDefault(); passo(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); passo(-1); }
+});
+</script>
+</body>
+</html>

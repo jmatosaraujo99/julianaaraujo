@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://julianaaraujo.pt/recursos.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -57,6 +57,12 @@
   <url>
     <loc>https://julianaaraujo.pt/dados-storytelling.html</loc>
     <lastmod>2026-11-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://julianaaraujo.pt/de-que-lado.html</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
