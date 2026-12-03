@@ -77,14 +77,22 @@ textarea{width:100%;padding:12px 14px;border:1px solid var(--linha-preta);border
 .topo{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:start}
 #num{text-align:right}
 #centro{padding:6px 14px;border:1px solid var(--linha-preta);border-radius:999px;font-size:clamp(12px,calc(1.2 * var(--fluido)),22px);color:var(--preto)}
+#prog{height:3px;margin-top:10px;border-radius:3px;background:var(--linha-preta);overflow:hidden}
+#prog i{display:block;height:100%;background:var(--cobalto);transform-origin:0 50%;transform:scaleX(var(--p,0))}
 #caixa,#notacx{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;padding:12px 0}
-#frase{margin:0;max-width:22em;text-align:center;text-wrap:balance;font:600 clamp(24px,calc(4 * var(--fluido)),88px)/1.12 var(--fonte-corpo)}
+#caixa{position:relative}
+.frase{margin:0;max-width:22em;text-align:center;text-wrap:balance;font:600 clamp(24px,calc(4 * var(--fluido)),88px)/1.12 var(--fonte-corpo)}
+.fantasma{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none} /* a afirmação que sai, por cima da que entra */
+.fim .frase{color:var(--cobalto)}
 /* Com a nota aberta, a nota fica em grande e a afirmação sobe, mais pequena: lê-se do fundo da sala. */
 #nota{margin:0;max-width:30em;padding:.6em .9em;border-left:.22em solid var(--cobalto);background:#FBFAF7;font-size:clamp(18px,calc(2.5 * var(--fluido)),52px);line-height:1.3}
-.comnota #caixa{flex:0 0 auto;padding:6px 0 4px}
-.comnota #frase{font-size:clamp(16px,calc(1.9 * var(--fluido)),38px)!important;color:var(--cinza-forte)}
+#nota::before{content:attr(data-rot);display:block;margin-bottom:.5em;font:500 max(12px,.42em)/1 var(--fonte-etiqueta);letter-spacing:var(--ls-etiqueta);text-transform:uppercase;color:var(--cobalto)}
+.comnota #caixa{flex:0 0 auto;padding:16px 0 4px}
+.comnota .frase{font-size:clamp(16px,calc(1.9 * var(--fluido)),38px)!important;color:var(--cinza-forte)}
 .nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .esp{flex:1}
+#sabe{border-color:var(--cobalto);color:var(--cobalto)}
+#sabe[aria-expanded=true]{background:var(--cobalto);color:var(--creme)}
 @media (max-width:700px){
   #jogo{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr}
   .lado{flex-direction:row;padding:14px 8px;font-size:22px}
@@ -92,6 +100,29 @@ textarea{width:100%;padding:12px 14px;border:1px solid var(--linha-preta);border
   .dir{grid-area:1/2}
   .meio{grid-area:2/1/3/3}
 }
+
+/* --- Movimento: só opacidade e transform, e só para quem não pediu menos movimento --- */
+#jogo{overflow-x:clip}
+@media (hover:hover){
+  button:not(.cheio):not(:disabled):hover,.pil:hover input:not(:checked)+span{background:var(--areia)}
+}
+@media (prefers-reduced-motion:no-preference){
+  button,.pil span{transition:background-color .18s,color .18s,border-color .18s,transform .12s}
+  button:not(:disabled):active,.pil:active span{transform:scale(.96)}
+  #prog i{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  #inicio>*{animation:sobe .5s cubic-bezier(.2,.7,.2,1) backwards}
+  #inicio>:nth-child(n+3){animation-delay:.07s}
+  #inicio>:nth-child(n+7){animation-delay:.14s}
+  #jogo .esq{animation:daEsq .55s cubic-bezier(.2,.7,.2,1) backwards}
+  #jogo .dir{animation:daDir .55s cubic-bezier(.2,.7,.2,1) backwards}
+  #jogo .meio{animation:aparece .45s .2s backwards}
+  #nota{animation:sobe .4s cubic-bezier(.2,.7,.2,1) backwards}
+  .comnota .frase{animation:aparece .35s backwards}
+}
+@keyframes sobe{from{opacity:0;transform:translateY(16px)}}
+@keyframes aparece{from{opacity:0}}
+@keyframes daEsq{from{transform:translateX(-100%)}}
+@keyframes daDir{from{transform:translateX(100%)}}
 </style>
 </head>
 <body>
@@ -148,12 +179,13 @@ textarea{width:100%;padding:12px 14px;border:1px solid var(--linha-preta);border
   <div class="lado esq"><span class="seta" aria-hidden="true">←</span><span id="rotE"></span></div>
   <div class="meio" id="meio">
     <div class="topo"><span class="etiqueta" id="tema"></span><span class="etiqueta" id="centro" hidden></span><span class="etiqueta" id="num"></span></div>
-    <div id="caixa"><p id="frase" aria-live="polite"></p></div>
+    <div id="prog" aria-hidden="true"><i></i></div>
+    <div id="caixa"><p id="frase" class="frase" aria-live="polite"></p></div>
     <div id="notacx" hidden><p id="nota"></p></div>
     <div class="nav">
       <button id="voltar">Temas</button>
       <button id="ecra">Ecrã inteiro</button>
-      <button id="sabe" aria-expanded="false" hidden>O que se sabe</button>
+      <button id="sabe" aria-expanded="false" hidden></button>
       <span class="esp"></span>
       <button id="ant">← Anterior</button>
       <button id="seg" class="cheio">Seguinte →</button>
@@ -164,25 +196,48 @@ textarea{width:100%;padding:12px 14px;border:1px solid var(--linha-preta);border
 
 <script>
 /* Cada tema tem quatro montes:
-   c = concordo ou discordo (opinião, sem resposta certa)
+   c = concordo ou discordo (pares [afirmação, um facto]: opinião, sem resposta certa; o facto dá contexto, não dá razão a um lado)
    m = mito ou facto? (pares [afirmação, o que se sabe]; a nota vem das notas de tema do cofre Obsidian)
    j = eu já, eu nunca (leves) · s = eu já, eu nunca (as mais delicadas, só entram se a formadora quiser)
    f = pergunta de fecho, mostrada no fim da ronda quando só esse tema foi escolhido */
 const TEMAS = [
   { n: 'Comunicação', f: 'O que nos leva a comunicar mal?', c: [
-    'Quem comunica bem já nasceu assim.',
-    'Se a outra pessoa não percebeu, a responsabilidade é de quem falou.',
-    'Um assunto delicado nunca se trata por mensagem.',
-    'Uma mensagem escrita evita mais mal-entendidos do que uma conversa.',
-    'Um e-mail profissional pode levar emojis.',
-    'É impossível não comunicar.',
-    'Ouvir é mais difícil do que falar.',
-    'Dar conselhos é uma forma de ouvir.',
-    'Quem interrompe está interessado na conversa.',
-    'A primeira impressão é a que fica.',
-    'O corpo nunca mente.',
-    'A roupa que visto diz quem sou.',
-    'Braços cruzados querem dizer que a pessoa está fechada.',
+    ['Quem comunica bem já nasceu assim.', 'Há quem tenha mais à-vontade natural, mas comunicar é uma competência que se treina: estruturar a mensagem, ouvir e adaptar a linguagem melhoram com prática e com feedback.'],
+    ['Se a outra pessoa não percebeu, a responsabilidade é de quem falou.', 'Nos modelos de comunicação, a mensagem só fica completa com o feedback de quem a recebe. Daí a ideia de responsabilidade partilhada: quem fala confirma o que foi entendido, quem ouve pergunta.'],
+    ['Um assunto delicado nunca se trata por mensagem.', 'A teoria da riqueza dos meios (Daft & Lengel, 1986) defende que as mensagens ambíguas ou sensíveis pedem canais mais ricos, como a conversa presencial, que dão tom de voz, expressão e resposta imediata.'],
+    ['Uma mensagem escrita evita mais mal-entendidos do que uma conversa.', 'A escrita deixa registo e dá tempo para pensar, mas perde o tom de voz. Em experiências, quem escreve um e-mail sobrestima a clareza com que o seu tom vai ser entendido (Kruger et al., 2005).'],
+    ['Um e-mail profissional pode levar emojis.', 'Depende da relação e do contexto. Num estudo, um smiley num primeiro e-mail de trabalho não fez o remetente parecer mais simpático e fê-lo parecer menos competente (Glikson et al., 2018).'],
+    ['É impossível não comunicar.', 'É o primeiro axioma de Watzlawick: todo o comportamento comunica, incluindo o silêncio, a roupa e as expressões. Isso não quer dizer que se comunique bem: a mensagem pode chegar diferente do que se queria.'],
+    ['Ouvir é mais difícil do que falar.', 'Pensamos bastante mais depressa do que alguém consegue falar. É nesse tempo livre que a atenção foge: para a resposta que estamos a preparar ou para outro assunto.'],
+    ['Dar conselhos é uma forma de ouvir.', 'Thomas Gordon pôs o conselho entre as doze barreiras à comunicação: dado cedo, desloca a conversa para quem aconselha. Na escuta ativa, primeiro confirma-se o que a pessoa disse e sente.'],
+    ['Quem interrompe está interessado na conversa.', 'A linguista Deborah Tannen distingue a sobreposição cooperativa, em que se fala por cima para mostrar entusiasmo, da interrupção que tira a palavra. O mesmo gesto é lido de forma diferente consoante a cultura e a pessoa.'],
+    ['A primeira impressão é a que fica.', 'Formamos impressões em frações de segundo (Willis & Todorov, 2006) e depois tendemos a procurar o que as confirma. Podem mudar, mas pedem informação nova e repetida.'],
+    ['O corpo nunca mente.', 'Não há um sinal corporal fiável de mentira. Em média, as pessoas distinguem a verdade da mentira pouco acima do acaso: cerca de 54 % de acertos (Bond & DePaulo, 2006).'],
+    ['A roupa que visto diz quem sou.', 'A roupa pesa na forma como os outros nos avaliam nos primeiros segundos. Mas o que cada um lê nela depende do contexto e das suas expectativas: a mesma roupa passa mensagens diferentes em sítios diferentes.'],
+    ['Braços cruzados querem dizer que a pessoa está fechada.', 'Um gesto isolado não tem um significado único: braços cruzados podem ser frio, conforto ou hábito. Na comunicação não verbal lê-se o conjunto dos sinais, o contexto e as mudanças face ao habitual da pessoa.'],
+    ['Ter medo de falar em público é sinal de falta de preparação.', 'O nervosismo antes de falar em público é uma reação normal e muito comum, mesmo em oradores experientes. A preparação e a prática reduzem-no, mas raramente o eliminam por completo.'],
+    ['Uma boa apresentação não precisa de diapositivos.', 'Os diapositivos ajudam quando mostram o que as palavras não conseguem: imagens, esquemas, dados. Texto longo projetado e lido em voz alta ao mesmo tempo sobrecarrega quem ouve (princípio da redundância, de Mayer).'],
+    ['Quem fala muito comunica bem.', 'Comunicar bem mede-se pelo que a outra pessoa compreendeu, não pela quantidade de palavras. Mensagens curtas, com uma ideia de cada vez, são mais fáceis de reter.'],
+    ['O silêncio também é uma resposta.', 'O silêncio comunica, mas é ambíguo: pode ser acordo, dúvida, desconforto ou respeito. O significado muda com a cultura e com a relação, e por isso convém confirmar em vez de adivinhar.'],
+    ['Dizer as coisas «sem filtros» é sinal de honestidade.', 'A honestidade está no conteúdo; a forma é uma escolha. Na comunicação assertiva diz-se o que se pensa respeitando a outra pessoa, e é isso que a distingue do estilo agressivo.'],
+    ['No trabalho, deve tratar-se toda a gente por «tu».', 'Em português europeu, a forma de tratamento (tu, você, o senhor, a senhora) marca distância e respeito, e varia com a região, a idade e a organização. Na dúvida, pergunta-se à pessoa como prefere ser tratada.'],
+    ['Uma imagem vale mais do que mil palavras.', 'Em geral, recordamos melhor imagens do que palavras: é o efeito de superioridade da imagem. Mas uma imagem sem contexto pode ser lida de muitas maneiras, e muitas vezes precisa de uma legenda.'],
+    ['Quem não pergunta é porque percebeu.', 'Muitas pessoas não fazem perguntas por receio de parecerem pouco competentes. «Perceberam?» costuma receber um «sim»; pedir para explicar por palavras próprias mostra o que foi de facto entendido.'],
+    ['As mensagens de voz não têm lugar no trabalho.', 'Uma mensagem de voz é rápida para quem a grava, mas obriga quem a recebe a ouvi-la toda: não se pesquisa nem se lê de relance. A escolha do canal deve ter em conta quem recebe.'],
+    ['O humor ajuda sempre a passar a mensagem.', 'O humor pode aproximar e ajudar a recordar, mas depende do público e do momento. Quando é feito à custa de alguém, ou em assuntos sensíveis, tende a prejudicar a relação e a credibilidade.'],
+    ['Os gestos distraem de quem fala.', 'Os gestos que acompanham o que se diz ajudam quem ouve a compreender e quem fala a organizar o pensamento. Distraem sobretudo os gestos repetitivos, sem relação com a mensagem.'],
+    ['O mais importante de uma apresentação é o fim.', 'Numa sequência, recordamos melhor os primeiros e os últimos elementos do que os do meio: é o efeito de posição serial (primazia e recência). Daí o cuidado com a abertura e com o fecho.'],
+    ['Escrever de forma simples é escrever de forma pobre.', 'A linguagem clara procura que o leitor encontre, compreenda e use a informação à primeira leitura. Frases curtas e palavras comuns não tiram rigor: reduzem os erros e os pedidos de esclarecimento.'],
+    ['Usar termos técnicos mostra competência.', 'O jargão é eficiente entre especialistas e uma barreira para os restantes. Quem domina um assunto tende a esquecer como é não o saber: chama-se a isso a «maldição do conhecimento».'],
+    ['Quem escreve com erros perde credibilidade.', 'Os erros de escrita pesam na forma como quem lê avalia quem escreveu, e há leitores muito mais sensíveis a eles do que outros. Rever antes de enviar é um hábito de baixo custo.'],
+    ['Responder a um e-mail fora de horas mostra empenho.', 'Em Portugal, desde 2022, o Código do Trabalho prevê o dever de o empregador se abster de contactar o trabalhador no período de descanso, salvo em situações de força maior.'],
+    ['Numa reunião online, a câmara deve estar sempre ligada.', 'A câmara ligada dá mais sinais não verbais a quem fala, mas ver constantemente a própria imagem é uma das causas apontadas para o cansaço das videochamadas. Muitas equipas combinam quando é ou não necessária.'],
+    ['Dizer «eu acho que» enfraquece a mensagem.', 'Expressões como «eu acho», «talvez» ou «não sei se» atenuam a afirmação. Podem tirar força a um pedido, mas também mostram abertura à opinião do outro: o efeito depende do objetivo e do contexto.'],
+    ['Uma apresentação decorada soa falsa.', 'Decorar palavra a palavra aumenta o risco de bloquear quando falha uma frase. Uma alternativa comum é fixar a estrutura, a abertura e o fecho, e ensaiar o resto em voz alta, por palavras próprias.'],
+    ['Uma boa história convence mais do que bons números.', 'As histórias prendem a atenção e são mais fáceis de recordar do que dados soltos; os dados dão-lhes credibilidade. Costuma resultar juntar os dois: um caso concreto e o número que mostra a dimensão.'],
+    ['Quem domina o assunto não precisa de ensaiar.', 'Conhecer o conteúdo e saber dizê-lo no tempo disponível são coisas diferentes. Ensaiar em voz alta mostra a duração real, as transições que falham e as partes que ainda não estão claras.'],
+    ['Uma crítica por escrito magoa mais do que dita de viva voz.', 'Por escrito perde-se o tom de voz e a expressão, e as mensagens tendem a ser lidas de forma mais negativa do que quem as escreveu pretendia. Além disso, a mensagem fica e pode ser relida.'],
+    ['Numa conversa, as perguntas valem mais do que as respostas.', 'As perguntas abertas («como», «o quê») pedem mais informação do que as que se respondem com sim ou não. Em estudos sobre conversas, quem faz mais perguntas de seguimento é visto como mais simpático (Huang et al., 2017).'],
   ], m: [
     ['Uma reunião por videochamada cansa mais do que uma presencial.', 'Bailenson (2021) aponta quatro causas para a fadiga das videochamadas: contacto visual intenso e a curta distância, ver sempre a própria imagem, menos mobilidade e o esforço de ler sinais não verbais mais pobres.'],
     ['Consigo ouvir bem alguém enquanto respondo a uma mensagem.', 'Mudar de tarefa tem custos de tempo e de erros (Rubinstein et al., 2001), e as interrupções aumentam o stress (Mark et al., 2008).'],
@@ -211,15 +266,39 @@ const TEMAS = [
     'Eu já falei de alguém que afinal estava a ouvir.',
   ] },
   { n: 'Relacionamento interpessoal', f: 'O que torna mais fácil dizer a alguém o que pensamos?', c: [
-    'Dizer «não» a um colega prejudica a relação.',
-    'Quem cala consente.',
-    'Ser assertivo é dizer tudo o que se pensa.',
-    'É melhor evitar uma conversa difícil do que estragar o ambiente.',
-    'Pedir ajuda é sinal de fraqueza.',
-    'Uma crítica deve ser sempre feita em privado.',
-    'No trabalho, não é preciso gostar dos colegas.',
-    'Amigos, amigos, negócios à parte.',
-    'Pôr-se no lugar do outro é concordar com ele.',
+    ['Dizer «não» a um colega prejudica a relação.', 'Dizer «não» ao pedido não é dizer «não» à pessoa. Na comunicação assertiva, recusa-se de forma clara, explica-se o motivo sem excesso de justificações e, se possível, propõe-se uma alternativa.'],
+    ['Quem cala consente.', 'O silêncio nem sempre é acordo: pode ser medo, cansaço ou falta de oportunidade. Nas organizações fala-se em «silêncio organizacional» quando as pessoas não falam dos problemas por recearem as consequências.'],
+    ['Ser assertivo é dizer tudo o que se pensa.', 'Assertividade é defender os próprios direitos e opiniões respeitando os dos outros. Não obriga a dizer tudo: inclui escolher o que dizer, a quem, quando e como.'],
+    ['É melhor evitar uma conversa difícil do que estragar o ambiente.', 'Evitar pode ser útil quando o assunto é menor ou os ânimos estão exaltados. Como hábito, tende a adiar o problema: o desconforto fica e costuma reaparecer mais tarde, maior.'],
+    ['Pedir ajuda é sinal de fraqueza.', 'Tendemos a subestimar a disponibilidade dos outros para ajudar (Flynn & Lake, 2008). E, em tarefas difíceis, quem pede um conselho pode ser visto como mais competente, não menos (Brooks et al., 2015).'],
+    ['Uma crítica deve ser sempre feita em privado.', 'É a regra mais repetida: elogiar em público, corrigir em privado, para proteger a imagem da pessoa. Há exceções, como um erro que afeta todos e precisa de ser esclarecido perante o grupo, sem expor ninguém.'],
+    ['No trabalho, não é preciso gostar dos colegas.', 'Respeito e cooperação não exigem amizade. Ainda assim, a qualidade das relações no trabalho está associada à satisfação e à vontade de ficar na organização.'],
+    ['Amigos, amigos, negócios à parte.', 'As amizades no trabalho trazem apoio e facilitam a cooperação, mas podem criar conflitos de papéis: avaliar, decidir ou dar uma má notícia a um amigo. Combinar regras claras à partida ajuda a proteger as duas coisas.'],
+    ['Pôr-se no lugar do outro é concordar com ele.', 'Empatia é compreender o que a outra pessoa sente e pensa; não obriga a concordar nem a ceder. É possível dizer «percebo porque vês assim» e manter uma posição diferente.'],
+    ['A empatia nasce connosco: ou se tem ou não se tem.', 'Há diferenças individuais, mas a empatia também se desenvolve: a tomada de perspetiva e a escuta treinam-se, e há programas de formação com efeitos medidos, por exemplo em profissionais de saúde.'],
+    ['Um elogio em público vale o dobro.', 'O reconhecimento público reforça o comportamento e mostra à equipa o que é valorizado. Mas nem todas as pessoas gostam de exposição: para algumas, um elogio em privado, concreto e sincero, vale mais.'],
+    ['Chorar no trabalho é falta de profissionalismo.', 'Chorar é uma resposta fisiológica a emoções intensas e não mede a competência. A forma como é interpretado no trabalho varia muito com a cultura da organização e com os estereótipos de género.'],
+    ['Para trabalhar bem com alguém é preciso conhecê-lo fora do trabalho.', 'Conhecer um pouco da vida e dos interesses dos colegas facilita a confiança, mas ela constrói-se sobretudo no próprio trabalho: cumprir o combinado, partilhar informação e dar apoio quando é preciso.'],
+    ['Mais vale uma verdade que magoa do que um silêncio simpático.', 'Adiar uma verdade difícil protege o momento, mas tira à outra pessoa a possibilidade de corrigir. O feedback útil é específico, sobre comportamentos e dado a tempo; a forma como se diz pesa em como é recebido.'],
+    ['As pessoas não mudam.', 'A personalidade é relativamente estável, mas muda ao longo da vida: em média, com a idade as pessoas tornam-se mais conscienciosas e emocionalmente estáveis (Roberts et al., 2006). Os comportamentos mudam mais depressa do que os traços.'],
+    ['Pedir desculpa só conta se vier com mudança de comportamento.', 'Nos estudos sobre pedidos de desculpa, os elementos que mais pesam são assumir a responsabilidade e propor uma reparação (Lewicki et al., 2016). Sem eles, o «desculpa» tende a soar vazio.'],
+    ['Desabafar com um colega sobre outro colega é normal.', 'Falar de terceiros é muito comum e pode servir para pedir apoio ou conselho. Torna-se um problema quando substitui a conversa com a própria pessoa, ou quando a informação circula e prejudica a confiança na equipa.'],
+    ['Quem é tímido tem mais dificuldade em trabalhar em equipa.', 'Timidez e introversão não são falta de competência social. As pessoas mais reservadas podem preferir preparar-se antes de falar ou contribuir por escrito; as equipas que dão vários modos de participar ouvem mais gente.'],
+    ['Devemos tratar os outros como gostaríamos de ser tratados.', 'É a chamada regra de ouro, presente em muitas tradições. Uma versão alternativa, por vezes chamada «regra de platina», propõe tratar os outros como eles gostariam de ser tratados, o que obriga a perguntar e a ouvir.'],
+    ['Quem é simpático com todos não é sincero com ninguém.', 'Ser cordial com toda a gente é uma norma de convivência, não um sinal de falsidade. A confiança costuma depender mais da coerência: dizer o mesmo à frente e na ausência da pessoa.'],
+    ['A confiança, uma vez quebrada, não se recupera.', 'A confiança pode ser reconstruída, mas demora mais a recuperar do que a perder. Costuma exigir reconhecer o que aconteceu, reparar o dano e, sobretudo, um comportamento consistente ao longo do tempo.'],
+    ['É mais fácil criticar do que elogiar.', 'Reparamos mais depressa no que corre mal do que no que corre bem: é o chamado viés da negatividade. Por isso, o reconhecimento do que está bem feito costuma precisar de intenção.'],
+    ['O feedback só deve ser dado quando é pedido.', 'O feedback pedido tende a ser mais bem recebido, porque a pessoa está preparada para o ouvir. Quando não é pedido, ajuda perguntar primeiro: «posso dar-te uma opinião sobre isto?»'],
+    ['A inveja no trabalho é inevitável.', 'Compararmo-nos com os outros é um processo normal (teoria da comparação social; Festinger, 1954). A inveja pode levar a querer melhorar ou a querer que o outro perca; critérios claros e transparentes reduzem a segunda.'],
+    ['Dizer sempre «sim» faz de nós bons colegas.', 'Dizer «sim» a tudo tem custos: sobrecarga, atrasos e compromissos que não se conseguem cumprir. Pôr limites de forma clara protege a qualidade do trabalho e, a prazo, a confiança dos outros.'],
+    ['As mensagens de grupo no telemóvel aproximam a equipa.', 'Os grupos de mensagens facilitam a informação rápida e o convívio, mas misturam a vida pessoal com o trabalho e multiplicam as interrupções. Muitas equipas definem regras: para que serve o grupo e a que horas.'],
+    ['A primeira reação é a mais verdadeira.', 'A primeira reação é a mais rápida, não necessariamente a mais fiel ao que pensamos. Vem de respostas automáticas e emocionais; dar algum tempo antes de responder permite uma resposta mais ponderada.'],
+    ['Levar as coisas para o lado pessoal é um defeito.', 'É uma reação comum: quem investe no trabalho tende a senti-lo como parte de si. Ajuda separar o comentário sobre a tarefa do valor da pessoa, e pedir exemplos concretos do que se pode melhorar.'],
+    ['Um bom ambiente de trabalho depende mais dos colegas do que da chefia.', 'O clima de uma equipa resulta dos dois: a chefia pesa nas regras, no exemplo e na forma como trata os erros; os colegas, no dia a dia das relações e da entreajuda.'],
+    ['Há assuntos de que não se fala no trabalho: política, religião e futebol.', 'É uma regra informal de convivência, não uma lei. O que a lei portuguesa proíbe é a discriminação no trabalho por convicções políticas ou religiosas; discutir esses temas com respeito é uma escolha de cada equipa.'],
+    ['Rir de si próprio aproxima os outros.', 'O humor sobre os próprios erros pode mostrar à-vontade e tornar a pessoa mais acessível. Usado em excesso, ou por quem ainda não tem a confiança do grupo, pode ser lido como insegurança.'],
+    ['Somos a média das pessoas com quem passamos mais tempo.', 'A frase é atribuída ao orador Jim Rohn e não é um resultado científico. O que a investigação mostra é que comportamentos e emoções se propagam nas redes de relações, mas de forma mais difusa do que a frase sugere.'],
+    ['Um «obrigado» por mensagem vale o mesmo que dito pessoalmente.', 'Quem agradece tende a subestimar o quanto o gesto é valorizado por quem o recebe (Kumar & Epley, 2018). O canal conta menos do que ser específico: dizer o que a pessoa fez e que diferença fez.'],
   ], m: [
     ['No trabalho, as emoções ficam à porta.', 'Suprimir a expressão do que se sente sai caro. A estratégia com melhores resultados é mudar a forma de interpretar a situação, antes de a emoção disparar (Gross, 1998).'],
     ['A inteligência emocional conta mais do que o QI.', 'A inteligência emocional associa-se ao desempenho no trabalho, mas de forma moderada, mais em funções com muita exigência emocional (Joseph & Newman, 2010). «Vale mais do que o QI» não tem suporte.'],
@@ -245,14 +324,39 @@ const TEMAS = [
     'Eu já guardei rancor mais tempo do que devia.',
   ] },
   { n: 'Educação', f: 'Em que momento sentimos que aprendemos a sério?', c: [
-    'Um adulto já não aprende como um jovem.',
-    'Errar faz parte de aprender.',
-    'Sem avaliação, ninguém estuda.',
-    'Uma boa sessão é a que corre como foi planeada.',
-    'Quem sabe fazer, sabe ensinar.',
-    'Os telemóveis deviam ficar fora da sala de formação.',
-    'Aprende-se mais com os colegas do que com o formador.',
-    'Um bom formador é, acima de tudo, um bom comunicador.',
+    ['Um adulto já não aprende como um jovem.', 'Os adultos continuam a aprender ao longo de toda a vida. Aprendem de forma diferente: segundo Knowles, querem saber para que serve, trazem experiência e preferem aplicar logo o que aprendem.'],
+    ['Errar faz parte de aprender.', 'Errar ajuda quando o erro é analisado e corrigido. Tentar responder antes de saber a resposta, mesmo falhando, pode melhorar a aprendizagem seguinte, desde que haja feedback (Kornell et al., 2009).'],
+    ['Sem avaliação, ninguém estuda.', 'A avaliação orienta o estudo, mas o seu maior efeito é outro: testar-se obriga a recuperar a informação da memória, e isso fixa-a melhor do que reler (efeito de teste; Roediger & Karpicke, 2006).'],
+    ['Uma boa sessão é a que corre como foi planeada.', 'O plano de sessão é um guia: define objetivos, tempos e atividades. A formação ajusta-se ao grupo, e os objetivos de aprendizagem contam mais do que cumprir o guião minuto a minuto.'],
+    ['Quem sabe fazer, sabe ensinar.', 'Saber fazer e saber ensinar são competências diferentes: os especialistas automatizam passos e têm dificuldade em vê-los como um principiante os vê. Em Portugal, ser formador exige formação pedagógica certificada (CCP).'],
+    ['Os telemóveis deviam ficar fora da sala de formação.', 'O telemóvel pode ser distração ou ferramenta (sondagens, pesquisa, questionários). Um estudo sugere que só tê-lo à vista já ocupa parte da atenção (Ward et al., 2017), embora esse efeito nem sempre se tenha repetido.'],
+    ['Aprende-se mais com os colegas do que com o formador.', 'A aprendizagem entre pares tem efeitos positivos documentados: explicar a um colega obriga a organizar o que se sabe. Funciona melhor com tarefas estruturadas e com o formador a orientar e a corrigir erros.'],
+    ['Um bom formador é, acima de tudo, um bom comunicador.', 'Comunicar bem é necessário, mas não chega: os perfis de competências do formador incluem também dominar o conteúdo, planear, gerir o grupo e avaliar as aprendizagens.'],
+    ['Há pessoas que simplesmente não têm jeito para aprender.', 'A ideia de que a capacidade é fixa é o que Carol Dweck chama mentalidade fixa. As competências desenvolvem-se com prática e boas estratégias, embora os programas para «mudar a mentalidade» tenham efeitos modestos.'],
+    ['Uma formação divertida é uma formação eficaz.', 'Gostar da formação e aprender com ela são coisas diferentes: no modelo de Kirkpatrick, a reação é só o primeiro de quatro níveis de avaliação. A satisfação dos formandos tem pouca relação com o que realmente aprenderam.'],
+    ['A teoria tem de vir antes da prática.', 'Não há uma ordem única. O ciclo de Kolb parte da experiência para a reflexão e só depois para os conceitos; noutras situações, sobretudo com principiantes, explicar primeiro e praticar depois resulta melhor.'],
+    ['Um formador não pode dizer «não sei».', 'Improvisar uma resposta errada custa mais credibilidade do que admitir a dúvida. «Não sei, vou confirmar e amanhã respondo» é uma prática recomendada na formação de formadores, desde que a resposta chegue.'],
+    ['Os trabalhos de grupo são injustos para quem trabalha mais.', 'Em grupo, o esforço individual tende a diminuir quando não é identificável: chama-se preguiça social (Latané et al., 1979). Reduz-se com tarefas e papéis individuais claros e com uma avaliação que distinga contributos.'],
+    ['Tirar apontamentos à mão é melhor do que no computador.', 'Um estudo conhecido concluiu que sim, porque à mão se resume em vez de transcrever (Mueller & Oppenheimer, 2014), mas as repetições do estudo deram resultados mistos. Conta mais processar a informação do que a ferramenta.'],
+    ['Decorar não é aprender.', 'Memorizar e compreender não são opostos: precisamos de conhecimento na memória para pensar sobre ele. Na taxonomia de Bloom, recordar é a base dos níveis seguintes, como aplicar, analisar e criar.'],
+    ['As notas mostram o que a pessoa sabe.', 'Uma nota mede o desempenho numa prova, num certo dia e com certos critérios. Por isso se distingue a avaliação sumativa, que classifica, da formativa, que dá informação para melhorar durante o percurso.'],
+    ['A formação online nunca será tão boa como a presencial.', 'Uma meta-análise do Departamento de Educação dos EUA (Means et al., 2010) não encontrou desvantagem do ensino online face ao presencial. O que mais pesa é o desenho do curso, a interação e o apoio, não o meio.'],
+    ['Só se aprende quando se quer.', 'A motivação pesa muito, mas também se constrói. Segundo a teoria da autodeterminação (Deci e Ryan), cresce quando a pessoa sente autonomia, competência e ligação aos outros.'],
+    ['O formador deve ser amigo dos formandos.', 'A relação pedagógica assenta na confiança e no respeito, mas o formador também avalia. A proximidade ajuda a aprender; quando põe em causa a imparcialidade da avaliação, torna-se um problema.'],
+    ['Estudar na véspera resulta.', 'Estudar tudo na véspera pode chegar para o teste do dia seguinte, mas esquece-se depressa. O mesmo tempo de estudo distribuído por vários dias dá uma memória mais duradoura (efeito de espaçamento).'],
+    ['Quanto mais horas de formação, mais se aprende.', 'O tempo conta menos do que o que se faz com ele: prática com feedback, intervalos e aplicação ao trabalho. Grande parte do que se aprende numa formação perde-se se não houver oportunidade de o aplicar a seguir.'],
+    ['Sublinhar e reler são boas formas de estudar.', 'São das técnicas mais usadas e das menos eficazes: uma revisão de dez técnicas de estudo classificou-as como de baixa utilidade, e a autoavaliação e a prática distribuída como as melhores (Dunlosky et al., 2013).'],
+    ['A melhor idade para aprender uma língua é em criança.', 'As crianças têm vantagem na pronúncia e a longo prazo, mas os adultos progridem mais depressa no início, porque usam o que já sabem de outras línguas. É possível atingir um nível elevado em qualquer idade.'],
+    ['A inteligência artificial vai substituir os formadores.', 'As ferramentas de IA já explicam, resumem e criam exercícios, e também erram com toda a confiança. As orientações da UNESCO (2023) para a IA generativa na educação pedem supervisão humana e validação pedagógica.'],
+    ['Usar IA para fazer um trabalho é copiar.', 'Depende das regras e do que se pede. Muitas instituições distinguem usar a IA como apoio, declarando-o, de apresentar como próprio um texto que não se escreveu. Quando as regras não existem, vale a pena combiná-las.'],
+    ['Os jogos na formação são perda de tempo.', 'Um jogo é útil quando está ligado a um objetivo de aprendizagem e é seguido de reflexão sobre o que aconteceu. As revisões sobre gamificação apontam efeitos positivos, mas pequenos a moderados e dependentes do desenho.'],
+    ['Um certificado prova que a pessoa sabe.', 'Um certificado atesta que a pessoa frequentou a formação ou cumpriu os critérios de avaliação definidos. Saber aplicar no trabalho é outra coisa, a que se chama transferência, e depende também das condições do local de trabalho.'],
+    ['Quem ensina aprende duas vezes.', 'Preparar-se para ensinar e explicar a outros melhora a compreensão de quem explica: é o chamado efeito do protegido. Explicar obriga a organizar as ideias e a detetar o que ainda não se percebeu.'],
+    ['A melhor formação é a que acontece no posto de trabalho.', 'Aprender no contexto real facilita a aplicação, mas depende de haver tempo, acompanhamento e espaço para errar. O conhecido modelo 70-20-10 é uma regra prática, sem base empírica sólida.'],
+    ['A música ajuda a concentrar.', 'Depende da tarefa e da música: na leitura e na memorização, a música com letra tende a prejudicar. Já o «efeito Mozart», a ideia de que ouvir música clássica torna as pessoas mais inteligentes, não se confirmou.'],
+    ['Uma turma pequena aprende sempre melhor.', 'As turmas mais pequenas permitem mais interação e feedback, mas o efeito depende de o formador mudar de facto a forma de ensinar. Nas sínteses de Hattie, reduzir a turma tem um efeito positivo, mas pequeno.'],
+    ['O formador deve corrigir os erros na hora.', 'Depende da tarefa: o feedback imediato ajuda quem está a começar e em tarefas de procedimento. Em tarefas de fluência, como falar em público ou numa língua estrangeira, interromper pode prejudicar, e corrige-se no fim.'],
+    ['Se foi fácil, não se aprendeu.', 'Algum esforço ajuda: Bjork chama «dificuldades desejáveis» às condições que tornam o estudo mais difícil no momento, como espaçar e testar, mas melhoram a memória a longo prazo. Dificuldade a mais, sem apoio, bloqueia.'],
   ], m: [
     ['Cada pessoa aprende melhor no seu estilo: visual, auditivo ou cinestésico.', 'Não há provas de que ensinar no estilo preferido de cada pessoa melhore a aprendizagem (Pashler et al., 2008).'],
     ['Lembramo-nos de 10 % do que lemos e de 90 % do que fazemos.', 'Nenhum estudo produziu estes números (Letrud & Hernes, 2018). Os números redondos são um sinal de alarme.'],
@@ -271,14 +375,38 @@ const TEMAS = [
     'Eu já desisti de um curso a meio.',
   ] },
   { n: 'Projetos educativos', f: 'O que distingue um projeto que chega ao fim de um que fica pelo caminho?', c: [
-    'Um projeto sem prazo é só uma ideia.',
-    'Num projeto, primeiro vem a ideia e depois o diagnóstico.',
-    'O plano é para cumprir à risca.',
-    'O que não se mede não se consegue melhorar.',
-    'Mais vale um projeto pequeno acabado do que um grande a meio.',
-    'Um projeto educativo deve ser desenhado com as pessoas a quem se destina.',
-    'Um projeto só resultou se cumpriu todos os objetivos.',
-    'Sem dinheiro não há projeto.',
+    ['Um projeto sem prazo é só uma ideia.', 'Por definição, um projeto é temporário: tem início e fim, e é isso que o distingue de uma atividade contínua. O prazo é também um dos elementos de um objetivo SMART (o «T», de temporal).'],
+    ['Num projeto, primeiro vem a ideia e depois o diagnóstico.', 'Nas metodologias de projeto, o diagnóstico de necessidades vem antes do desenho da solução: confirma se o problema existe, para quem e com que dimensão. Na prática, a ideia inicial é muitas vezes o ponto de partida para o diagnóstico.'],
+    ['O plano é para cumprir à risca.', 'O plano serve de referência para decidir, não de guião fixo. Os ciclos de melhoria contínua, como o PDCA (planear, fazer, verificar, agir), preveem rever o plano à medida que se aprende.'],
+    ['O que não se mede não se consegue melhorar.', 'Os indicadores ajudam a ver o progresso, mas nem tudo o que importa cabe num número. E há o risco descrito pela lei de Goodhart: quando uma medida se torna um objetivo, deixa de ser uma boa medida.'],
+    ['Mais vale um projeto pequeno acabado do que um grande a meio.', 'Começar pequeno permite testar a ideia com menos risco: é a lógica do projeto-piloto. Um piloto concluído e avaliado dá argumentos para alargar o projeto ou para o corrigir.'],
+    ['Um projeto educativo deve ser desenhado com as pessoas a quem se destina.', 'As abordagens participativas envolvem os destinatários desde o diagnóstico. Costumam aumentar a adesão e a adequação do projeto, mas pedem mais tempo e uma facilitação cuidada.'],
+    ['Um projeto só resultou se cumpriu todos os objetivos.', 'Os critérios da OCDE para avaliar projetos incluem relevância, eficácia, eficiência, impacto e sustentabilidade: cumprir os objetivos (eficácia) é só um deles. Um projeto pode falhar metas e deixar mudanças úteis.'],
+    ['Sem dinheiro não há projeto.', 'O orçamento é uma das restrições clássicas de um projeto, a par do âmbito e do prazo. Mas os recursos não são só dinheiro: tempo das pessoas, espaços, parcerias e voluntariado também contam.'],
+    ['Um bom projeto começa por um problema, não por uma atividade.', 'Uma ferramenta comum é a árvore de problemas: identifica o problema central, as causas e as consequências. As atividades escolhem-se depois, para responder às causas, e não o contrário.'],
+    ['Objetivos ambiciosos motivam mais do que objetivos realistas.', 'Num objetivo SMART, o «A» pede que seja atingível. Os objetivos difíceis tendem a melhorar o desempenho, desde que a pessoa os aceite e tenha meios; quando são vistos como impossíveis, o esforço cai.'],
+    ['Uma reunião de projeto sem ata não aconteceu.', 'Registar decisões, responsáveis e prazos evita versões diferentes do que foi combinado. Não precisa de ser uma ata formal: uma lista curta de «quem faz o quê, até quando», partilhada no próprio dia, cumpre a função.'],
+    ['Os imprevistos mostram que o projeto foi mal planeado.', 'A gestão de projetos assume que haverá imprevistos e por isso inclui a gestão de riscos: listar o que pode correr mal, a probabilidade, o impacto e o que fazer se acontecer. Planear não é adivinhar.'],
+    ['Demoramos sempre mais do que pensamos.', 'Tem nome: falácia do planeamento (Kahneman & Tversky, 1979). Tendemos a subestimar o tempo das nossas tarefas, mesmo sabendo que as anteriores demoraram mais. Ajuda comparar com projetos parecidos já concluídos.'],
+    ['O trabalho estica até ocupar todo o tempo que lhe damos.', 'É a lei de Parkinson, formulada com humor por C. Northcote Parkinson num artigo de 1955. Não é uma lei científica, mas descreve algo comum: sem prazos intermédios, o esforço concentra-se no fim.'],
+    ['Juntar mais pessoas a um projeto atrasado ajuda a recuperar o tempo.', 'Nem sempre. Na engenharia de software, a lei de Brooks diz que juntar pessoas a um projeto atrasado o atrasa ainda mais: é preciso integrá-las, e aumentam as necessidades de comunicação.'],
+    ['Avaliar um projeto é ver se as pessoas gostaram.', 'A satisfação dos participantes é só um tipo de informação. Avaliar inclui também o que foi feito (realizações), o que mudou para as pessoas (resultados) e os efeitos a mais longo prazo (impacto).'],
+    ['Um projeto educativo deve dar resultados visíveis no primeiro ano.', 'As mudanças em educação, sobretudo de atitudes e de comportamentos, costumam ser lentas. Por isso se definem indicadores de curto prazo (participação, aprendizagens) e outros de médio e longo prazo.'],
+    ['Copiar um projeto que resultou noutro sítio é meio caminho andado.', 'Aproveitar boas práticas poupa tempo, mas o que resultou num contexto pode não resultar noutro: as pessoas, os recursos e as necessidades são diferentes. Por isso se fala em adaptar, e não em replicar.'],
+    ['As parcerias dão mais trabalho do que resultados.', 'As parcerias trazem recursos, competências e acesso a públicos que uma entidade sozinha não tem, mas têm custos de coordenação. Funcionam melhor com os papéis, os contributos e os benefícios de cada parceiro definidos por escrito.'],
+    ['O projeto educativo de uma escola é assunto da direção.', 'Nas escolas públicas portuguesas, o projeto educativo define a orientação da escola para três anos. A proposta é elaborada pelo conselho pedagógico e aprovada pelo conselho geral, onde está representada a comunidade educativa.'],
+    ['Um projeto que acaba quando acaba o financiamento falhou.', 'A sustentabilidade é um dos critérios habituais de avaliação: o que fica depois de o apoio terminar. Pode ficar a atividade, mas também competências, materiais, parcerias ou práticas adotadas por outros.'],
+    ['Mais vale começar já do que planear demasiado.', 'Há dois riscos opostos: agir sem diagnóstico e ficar preso na análise. As abordagens ágeis propõem ciclos curtos: planear o suficiente, experimentar em pequeno, avaliar e ajustar.'],
+    ['Fazer um cronograma é perder tempo: muda sempre.', 'O cronograma (por exemplo, um gráfico de Gantt) mostra as tarefas, a sua duração e as dependências entre elas. Mudar faz parte: é ao compará-lo com a realidade que se percebe o atraso e se decide o que ajustar.'],
+    ['Os destinatários sabem melhor do que os técnicos aquilo de que precisam.', 'Bradshaw distinguiu quatro tipos de necessidade: a sentida pelas pessoas, a expressa em pedidos, a definida por especialistas e a que resulta da comparação com outros grupos. Um bom diagnóstico cruza-as.'],
+    ['Um projeto com muitos objetivos é um projeto sem foco.', 'É habitual definir um objetivo geral e poucos objetivos específicos, cada um com os seus indicadores. Quanto mais objetivos, mais recursos e mais avaliação são precisos: a dispersão é um risco reconhecido.'],
+    ['Um projeto que falha é tempo perdido.', 'Um projeto que não atinge as metas pode produzir informação útil, se for avaliado: o que não funcionou, porquê e em que condições. Por isso muitas organizações registam as «lições aprendidas» no fecho de cada projeto.'],
+    ['Um bom projeto cabe numa página.', 'Resumir o projeto numa página obriga a clarificar o essencial: problema, destinatários, objetivos, atividades, recursos e resultados esperados. Ferramentas como o quadro lógico ou o canvas de projeto fazem esse exercício.'],
+    ['As candidaturas a financiamento premeiam quem escreve bem, não quem faz bem.', 'Uma candidatura é avaliada pelo que está escrito, com critérios e pontuações publicados no aviso de concurso. Ler a grelha de avaliação antes de escrever é uma das recomendações mais repetidas.'],
+    ['A parte mais importante de um projeto é a ideia.', 'Uma boa ideia é o ponto de partida, mas a execução decide o resultado: planeamento, equipa, recursos e acompanhamento. Ideias semelhantes dão projetos com resultados muito diferentes.'],
+    ['Cada tarefa de um projeto deve ter um só responsável.', 'A matriz RACI distingue quem executa, quem responde pelo resultado, quem é consultado e quem é informado. A regra habitual é que cada tarefa tenha uma única pessoa a responder por ela, para não ficar «de todos e de ninguém».'],
+    ['Num projeto educativo, o processo conta mais do que o produto final.', 'Na aprendizagem baseada em projetos, o produto final dá sentido ao trabalho, mas as aprendizagens acontecem durante o processo: pesquisar, decidir, errar e rever. Por isso se avaliam os dois.'],
+    ['Divulgar os resultados é tão importante como alcançá-los.', 'Em programas financiados, como o Erasmus+, a disseminação dos resultados é uma obrigação e um critério de avaliação: o que se aprendeu deve chegar a quem o possa usar.'],
   ], m: [
     ['Aprende-se mais com um projeto do que com aulas tradicionais.', 'Numa meta-análise de estudos que compararam a aprendizagem por projeto com o ensino tradicional, o efeito médio no rendimento académico foi de 0,71, a favor do projeto (Chen & Yang, 2019).'],
     ['Num projeto, «fazer o melhor possível» motiva tanto como uma meta concreta.', 'Objetivos específicos e exigentes rendem mais do que «faz o teu melhor» (Locke & Latham, 2002).'],
@@ -296,14 +424,40 @@ const TEMAS = [
     'Eu já deixei um colega fazer a minha parte do trabalho.',
   ] },
   { n: 'Conflitos', f: 'O que ajuda um conflito a acabar bem?', c: [
-    'Numa negociação, para um ganhar, o outro tem de perder.',
-    'Ceder é perder.',
-    'Há conflitos que não têm solução.',
-    'Quem levanta a voz perde a razão.',
-    'O melhor é resolver logo, a quente.',
-    'É possível discordar de alguém sem estragar a relação.',
-    'Num conflito há sempre um culpado.',
-    'Quem está de fora vê melhor.',
+    ['Numa negociação, para um ganhar, o outro tem de perder.', 'Só é assim quando há uma única coisa a dividir. No modelo de Harvard (Fisher e Ury, «Getting to Yes»), procuram-se os interesses por trás das posições, o que muitas vezes permite acordos em que os dois ganham.'],
+    ['Ceder é perder.', 'No modelo de Thomas e Kilmann, ceder (acomodar) é um dos cinco modos de lidar com o conflito. É adequado quando o assunto importa mais ao outro, ou quando a relação vale mais do que a questão.'],
+    ['Há conflitos que não têm solução.', 'Há conflitos, sobretudo de valores, que não se resolvem por completo. Nesses casos fala-se em gerir o conflito: combinar regras de convivência que permitam trabalhar em conjunto apesar da divergência.'],
+    ['Quem levanta a voz perde a razão.', 'O tom não altera os factos, mas altera a conversa: quando alguém se sente atacado, o corpo entra em modo de defesa e a capacidade de ouvir e de ponderar diminui. A razão fica, mas deixa de ser ouvida.'],
+    ['O melhor é resolver logo, a quente.', 'Com emoções intensas, o raciocínio fica mais estreito e reativo. Fazer uma pausa antes de responder é uma estratégia recomendada; convém marcar logo quando se retoma a conversa, para a pausa não se tornar evitamento.'],
+    ['É possível discordar de alguém sem estragar a relação.', 'Distingue-se o conflito sobre a tarefa (ideias, formas de fazer) do conflito de relação (ataques pessoais). É o segundo que mais prejudica: por isso se recomenda «separar as pessoas do problema».'],
+    ['Num conflito há sempre um culpado.', 'A maioria dos conflitos resulta de uma sequência de ações e reações, em que cada parte vê o seu comportamento como resposta ao do outro. Procurar o culpado tende a escalar; procurar as causas e os interesses abre soluções.'],
+    ['Quem está de fora vê melhor.', 'É a lógica da mediação: uma pessoa imparcial ajuda as partes a ouvirem-se e a encontrarem a sua própria solução. O mediador não decide nem dá razão a ninguém. Em Portugal, a mediação está regulada pela Lei n.º 29/2013.'],
+    ['Num conflito, o mais importante é ter razão.', 'Ter razão e resolver são objetivos diferentes. Quem se foca em provar que tem razão tende a ouvir menos; perguntar «de que é que cada um de nós precisa?» leva a conversa das posições para os interesses.'],
+    ['A melhor solução é ficar a meio caminho.', 'O compromisso é rápido, mas cada parte abdica de algo. Na colaboração procura-se uma solução que responda aos interesses de ambos. O exemplo clássico é o da laranja: uma irmã queria o sumo e a outra só a casca.'],
+    ['Os conflitos no trabalho são quase sempre problemas de comunicação.', 'A comunicação é uma causa frequente, mas não a única: há conflitos por recursos escassos, objetivos incompatíveis, papéis mal definidos ou valores diferentes. Nesses casos, comunicar melhor ajuda, mas não basta.'],
+    ['Quem primeiro propõe um valor numa negociação fica em desvantagem.', 'Muitas vezes é o contrário: o primeiro número funciona como âncora e puxa o resultado final na sua direção (efeito de ancoragem). Compensa sobretudo a quem está bem informado sobre os valores em causa.'],
+    ['Numa negociação, mostrar o que se sente é mostrar fraqueza.', 'Depende da emoção e da forma. Dizer o que se sente sem acusar («fico preocupado quando…») dá informação útil à outra parte; as explosões de raiva podem obter cedências no momento, mas prejudicam a relação.'],
+    ['Em caso de conflito, a chefia deve decidir quem tem razão.', 'Decidir pelas partes (arbitrar) é rápido, mas tende a deixar um vencedor e um vencido. Ajudá-las a chegarem à sua própria solução (mediar) demora mais e costuma dar acordos mais cumpridos.'],
+    ['Há pessoas que são conflituosas por natureza.', 'Tendemos a explicar o comportamento dos outros pela personalidade e o nosso pelas circunstâncias: chama-se erro fundamental de atribuição. Muitos «feitios difíceis» mudam quando mudam as condições.'],
+    ['Mais vale um mau acordo do que uma boa demanda.', 'Antes de aceitar um acordo, a teoria da negociação recomenda conhecer a melhor alternativa caso não haja acordo (em inglês, BATNA). Um acordo só compensa se for melhor do que essa alternativa.'],
+    ['Um conflito resolve-se melhor por escrito do que cara a cara.', 'Por escrito há tempo para pensar e fica registo, mas perde-se o tom e é mais fácil ler hostilidade onde não havia. Em assuntos com carga emocional, a recomendação habitual é falar e depois confirmar por escrito.'],
+    ['Quando um não quer, dois não discutem.', 'A escalada precisa de resposta: se uma das partes não responde na mesma moeda, o conflito tende a abrandar. Mas não responder não elimina a divergência; apenas muda a forma como ela se manifesta.'],
+    ['Quem cede sempre acaba por explodir.', 'Ceder repetidamente contra a própria vontade é típico do estilo passivo. A insatisfação acumula-se e pode sair mais tarde de forma desproporcionada ou indireta. A assertividade procura evitar os dois extremos.'],
+    ['Um conflito entre dois colegas só diz respeito a eles.', 'Os conflitos entre duas pessoas afetam quem trabalha à volta: criam-se lados, a informação deixa de circular e o ambiente pesa. Por isso as organizações têm interesse em que sejam tratados cedo.'],
+    ['Mulheres e homens lidam com os conflitos de maneira diferente.', 'As diferenças médias encontradas nos estudos são pequenas, e as diferenças entre pessoas do mesmo género são muito maiores. O contexto, o papel e a cultura da organização explicam mais do que o género.'],
+    ['O tempo resolve tudo.', 'O tempo baixa a intensidade das emoções, mas não trata a causa. Os conflitos não tratados tendem a ficar latentes e a reaparecer com um novo motivo; às vezes, o novo motivo é só o pretexto.'],
+    ['Para resolver um conflito, é preciso voltar a falar do passado.', 'Perceber o que aconteceu ajuda cada parte a sentir-se ouvida. Mas a mediação orienta a conversa para o futuro: o que cada um precisa e o que fica combinado a partir de agora.'],
+    ['Negociar é uma arte: não se aprende.', 'Negociar ensina-se e treina-se: preparar os interesses e as alternativas, fazer perguntas, ouvir e propor opções. É matéria de ensino universitário e de formação profissional em todo o mundo.'],
+    ['Um ultimato é uma boa forma de desbloquear uma negociação.', 'Um ultimato só resulta se for credível e se a outra parte tiver mais a perder com a rutura. No «jogo do ultimato», usado em experiências, as pessoas rejeitam propostas que consideram injustas, mesmo perdendo com isso.'],
+    ['A raiva é má conselheira.', 'A raiva sinaliza que algo importante foi posto em causa, e essa informação é útil. O problema está em agir no pico: nesse momento tende-se a correr mais riscos e a ver a outra parte de forma mais negativa.'],
+    ['Quem pede ajuda para resolver um conflito não o sabe resolver sozinho.', 'Recorrer a uma terceira pessoa é um passo previsto quando a conversa direta não resulta. Em Portugal há julgados de paz e sistemas públicos de mediação (familiar, laboral e penal) para resolver conflitos fora dos tribunais.'],
+    ['Discutir à frente dos outros é sempre de evitar.', 'Uma divergência sobre ideias, discutida com respeito, pode mostrar à equipa que discordar é seguro. O que convém levar para privado são os assuntos pessoais e as conversas com muita carga emocional.'],
+    ['Uma pessoa calma nunca entra em conflito.', 'Conflito não é o mesmo que discussão: existe sempre que há interesses ou necessidades incompatíveis, mesmo que ninguém levante a voz. As pessoas calmas também têm conflitos; tendem é a geri-los de outra forma.'],
+    ['Para negociar bem é preciso desconfiar do outro.', 'A desconfiança protege de ser explorado, mas dificulta a troca de informação de que os bons acordos precisam. Uma estratégia muito estudada é começar por cooperar e depois responder na mesma moeda (Axelrod, «tit for tat»).'],
+    ['A primeira versão que ouvimos de um conflito é a que nos fica.', 'Tendemos a dar mais peso à primeira informação que recebemos e a interpretar o resto à luz dela. Por isso, na mediação, ouvem-se todas as partes antes de formar uma ideia do que aconteceu.'],
+    ['Uma boa discussão limpa o ar.', 'Dizer o que incomoda pode aliviar e esclarecer. Já a ideia de que «descarregar» a raiva a reduz não se confirma: nos estudos, desabafar com agressividade tende a mantê-la ou a aumentá-la (Bushman, 2002).'],
+    ['Antes de uma conversa difícil, deve preparar-se o que se vai dizer.', 'Preparar ajuda: definir o objetivo da conversa, os factos concretos e o que se quer pedir. A comunicação não violenta (Rosenberg) propõe quatro passos: observação, sentimento, necessidade e pedido.'],
+    ['Numa negociação, é melhor esconder o que realmente queremos.', 'Partilhar interesses e prioridades (não necessariamente o limite) é o que permite encontrar trocas vantajosas. Sem isso, é comum cada parte assumir que os interesses são opostos, mesmo quando não são: o viés do «bolo fixo».'],
   ], m: [
     ['Um conflito é sempre mau para a equipa.', 'Uma primeira meta-análise encontrou efeitos negativos no desempenho (De Dreu & Weingart, 2003). Uma posterior mostrou que o conflito sobre a tarefa pode ajudar quando há confiança e não se mistura com o conflito pessoal (de Wit et al., 2012).'],
     ['Numa negociação, quem cede depressa consegue os melhores acordos.', 'Os acordos que criam valor para os dois lados surgem quando as partes têm motivação cooperativa e, ao mesmo tempo, firmeza nos seus interesses. Ceder depressa não chega (De Dreu et al., 2000).'],
@@ -320,14 +474,40 @@ const TEMAS = [
     'Eu já disse, no calor da discussão, uma coisa de que me arrependi.',
   ] },
   { n: 'Liderança', f: 'O que queremos de quem nos lidera?', c: [
-    'Um bom líder tem sempre a resposta.',
-    'Quem lidera deve ser o primeiro a admitir que errou.',
-    'O dinheiro é o que mais motiva.',
-    'Um chefe não pode ser amigo da equipa.',
-    'Para liderar é preciso ter um cargo.',
-    'Um bom líder trata todos da mesma maneira.',
-    'Delegar é perder o controlo.',
-    'Mais vale um líder justo do que um líder simpático.',
+    ['Um bom líder tem sempre a resposta.', 'Em problemas complexos, ninguém tem a resposta sozinho. Os líderes que admitem o que não sabem e pedem contributos criam mais segurança psicológica, e as equipas falam mais cedo dos problemas.'],
+    ['Quem lidera deve ser o primeiro a admitir que errou.', 'A forma como a chefia reage aos erros, incluindo os seus, marca o que a equipa se atreve a dizer. Onde os erros são punidos, tendem a ser escondidos; onde são analisados, são comunicados mais cedo.'],
+    ['O dinheiro é o que mais motiva.', 'Para Herzberg, o salário é um fator «higiénico»: quando é baixo ou injusto gera insatisfação, mas, por si só, não cria motivação duradoura. Essa vem do reconhecimento, da responsabilidade e do próprio trabalho.'],
+    ['Um chefe não pode ser amigo da equipa.', 'A proximidade favorece a confiança, mas a chefia também avalia, distribui trabalho e decide. Tratar de forma desigual os membros da equipa (um «grupo de dentro» e um «de fora») é um risco estudado na teoria LMX.'],
+    ['Para liderar é preciso ter um cargo.', 'Distingue-se a autoridade formal, que vem do cargo, da liderança informal, que vem da influência. French e Raven descreveram várias bases de poder; duas não dependem do cargo: a competência e a admiração dos outros.'],
+    ['Um bom líder trata todos da mesma maneira.', 'Tratar com as mesmas regras e o mesmo respeito é diferente de dar a todos o mesmo acompanhamento. A liderança situacional propõe ajustar o grau de orientação e de apoio à experiência de cada pessoa na tarefa.'],
+    ['Delegar é perder o controlo.', 'Delegar é entregar a tarefa e a autoridade para a realizar, mantendo a responsabilidade final. Funciona com objetivos claros e pontos de acompanhamento combinados; sem eles, vira abandono ou microgestão.'],
+    ['Mais vale um líder justo do que um líder simpático.', 'A perceção de justiça, na distribuição, nos processos e no trato, é das que mais se associam à confiança e ao compromisso das equipas (Colquitt et al., 2001). A simpatia sem justiça é vista como favoritismo.'],
+    ['Um líder deve dar o exemplo em tudo.', 'Aprendemos muito por observação de modelos (Bandura). Quando o que a chefia diz e o que faz não coincidem, as pessoas guiam-se pelo que ela faz.'],
+    ['Quem é bom tecnicamente dá um bom chefe.', 'Promover o melhor técnico é comum, mas liderar pede outras competências. O «princípio de Peter» descreve o risco com ironia: cada pessoa é promovida até chegar a um cargo para o qual já não é competente.'],
+    ['Um bom líder não precisa de controlar.', 'Controlar não é o mesmo que microgerir. Acompanhar resultados e prazos faz parte de liderar; a microgestão, que verifica cada passo, está associada a menos autonomia, menos iniciativa e mais desgaste.'],
+    ['As mulheres lideram de maneira diferente dos homens.', 'As meta-análises encontram diferenças pequenas: em média, as mulheres usam um pouco mais o estilo participativo e o transformacional (Eagly et al., 2003). As diferenças entre pessoas são maiores do que entre géneros.'],
+    ['Um líder deve esconder as suas inseguranças.', 'Mostrar alguma vulnerabilidade, como admitir uma dúvida ou um erro, pode aumentar a confiança. Em excesso, ou fora de tempo, pode gerar insegurança na equipa: conta o quê, quando e a quem.'],
+    ['Elogiar demasiado estraga a equipa.', 'O que pesa é a qualidade do elogio: específico, merecido e ligado ao esforço ou ao resultado. Nos inquéritos sobre trabalho, a falta de reconhecimento aparece com frequência entre os motivos de insatisfação e de saída.'],
+    ['As decisões importantes devem ser tomadas pela equipa toda.', 'Vroom e Yetton propuseram que o grau de participação depende da situação: a urgência, a informação que o líder tem e a necessidade de a equipa aceitar a decisão. Nem tudo se decide em grupo, nem tudo sozinho.'],
+    ['Quem manda não tem de explicar as suas decisões.', 'Explicar o porquê de uma decisão aumenta a sua aceitação, mesmo entre quem discorda. É um dos elementos da justiça processual: as pessoas avaliam o processo, e não só o resultado.'],
+    ['O medo também motiva.', 'O medo pode produzir obediência e esforço a curto prazo. A prazo, está associado a esconder erros, a menos iniciativa e a mais saídas: as pessoas fazem o mínimo necessário para não serem punidas.'],
+    ['Um líder deve conhecer a vida pessoal de quem lidera.', 'Conhecer o que afeta as pessoas ajuda a ajustar as expectativas e o apoio. Mas a vida privada é protegida: o Código do Trabalho português limita as informações que o empregador pode exigir sobre ela.'],
+    ['Quem não sabe obedecer não sabe mandar.', 'A frase é antiga e costuma ser atribuída a Aristóteles. A ideia atual é a de «seguidor ativo»: os bons membros de equipa questionam, propõem e assumem responsabilidade, e isso também prepara para liderar.'],
+    ['Um líder carismático é sempre um bom líder.', 'O carisma mobiliza, mas não garante bons fins nem bons resultados. A investigação fala no «lado sombrio» do carisma: excesso de confiança, dependência do líder e pouca tolerância à discordância.'],
+    ['Liderar é servir.', 'É a ideia da liderança servidora, proposta por Robert Greenleaf em 1970: o líder põe em primeiro lugar as necessidades e o desenvolvimento das pessoas. Está associada a mais confiança e a mais entreajuda nas equipas.'],
+    ['Um bom líder forma quem o vai substituir.', 'Preparar sucessores é uma prática de gestão recomendada: reduz a dependência de uma só pessoa e dá perspetivas de crescimento à equipa. Os líderes que concentram o conhecimento tornam a organização mais frágil.'],
+    ['A equipa é o espelho de quem a lidera.', 'A chefia direta pesa muito no envolvimento da equipa: nos estudos da Gallup, explica uma grande parte das diferenças entre equipas. Mas contam também a organização, os recursos e as próprias pessoas.'],
+    ['Um líder deve ser otimista, mesmo quando as coisas estão mal.', 'O otimismo da chefia contagia, mas tem de ser credível. Negar dificuldades que a equipa vê custa confiança; reconhecer o problema e mostrar um caminho costuma resultar melhor do que só tranquilizar.'],
+    ['Em teletrabalho é mais difícil liderar.', 'À distância perde-se a observação direta e a conversa informal, e ganha peso o que é combinado: objetivos claros, pontos de contacto regulares e confiança. Gerir por resultados, e não por presença, torna-se central.'],
+    ['Os jovens de hoje são mais difíceis de liderar.', 'As queixas sobre «os jovens de agora» repetem-se há séculos. Os estudos sobre gerações no trabalho encontram diferenças pequenas: a idade, a fase da vida e o contexto explicam mais do que a geração (Costanza et al., 2012).'],
+    ['Um líder deve decidir depressa, mesmo com pouca informação.', 'Depende do tipo de decisão. Em situações urgentes, decidir tarde é decidir mal; nas decisões reversíveis, pode decidir-se depressa e corrigir. Nas difíceis de reverter, compensa recolher mais informação e opiniões.'],
+    ['O poder muda as pessoas.', 'Há estudos que associam a sensação de poder a menos atenção à perspetiva dos outros e a mais desinibição (Keltner et al., 2003). Outros sugerem que o poder sobretudo amplifica o que a pessoa já era.'],
+    ['Uma equipa motivada não precisa de chefe.', 'Há equipas autogeridas que funcionam sem chefia direta, mas não sem liderança: as funções de coordenar, decidir e resolver conflitos continuam a existir, distribuídas pelos membros ou em rotação.'],
+    ['Agradecer um trabalho que é obrigação da pessoa é exagero.', 'O reconhecimento não depende de o trabalho ser ou não uma obrigação. Em experiências, um simples agradecimento aumentou a disponibilidade para voltar a ajudar (Grant & Gino, 2010).'],
+    ['A avaliação de desempenho serve mais para punir do que para desenvolver.', 'A avaliação de desempenho tem dois usos que entram em tensão: decidir (prémios, progressões) e desenvolver (feedback, formação). Quando os dois se misturam na mesma conversa, as pessoas tendem a defender-se.'],
+    ['Liderar é, sobretudo, comunicar.', 'Os estudos clássicos de Mintzberg sobre o dia a dia dos gestores mostraram que passam a maior parte do tempo a comunicar: reuniões, conversas, chamadas. Decidir e planear a sós ocupa uma parte bem menor.'],
+    ['Um bom líder protege a equipa das pressões de cima.', 'Filtrar ruído e urgências desnecessárias protege o foco da equipa. Mas esconder informação relevante impede as pessoas de perceberem as prioridades: a fronteira está entre proteger e deixar às escuras.'],
+    ['Quem lidera deve ser o último a falar numa reunião.', 'Quando a pessoa com mais autoridade fala primeiro, os outros tendem a alinhar com ela. Falar no fim, ou pedir opiniões por escrito antes da discussão, é uma técnica usada para reduzir esse efeito.'],
   ], m: [
     ['Líder nasce-se.', 'A personalidade conta, mas de forma moderada (Judge et al., 2002), e a formação em liderança tem efeitos reais no comportamento e nos resultados (Lacerenza et al., 2017). A liderança treina-se.'],
     ['O estilo de liderança deve adaptar-se à maturidade de cada pessoa.', 'É a proposta de Hersey e Blanchard (1969), muito usada por ser intuitiva. Os testes empíricos dão-lhe pouco apoio nas previsões concretas (Thompson & Vecchio, 2009). Serve como mapa de conversa, não como lei.'],
@@ -347,13 +527,39 @@ const TEMAS = [
     'Eu já tive um chefe de quem tinha medo.',
   ] },
   { n: 'Trabalho em equipa', f: 'O que precisa uma equipa para se poder discordar sem medo?', c: [
-    'Trabalha-se melhor sozinho do que em equipa.',
-    'Numa boa equipa, ninguém discorda.',
-    'A confiança conquista-se, não se dá.',
-    'Numa equipa, todos devem trabalhar o mesmo.',
-    'Uma equipa é tão forte quanto o seu elemento mais fraco.',
-    'As melhores equipas são as de pessoas parecidas.',
-    'A maior parte das reuniões podia ser um e-mail.',
+    ['Trabalha-se melhor sozinho do que em equipa.', 'Depende da tarefa: as simples e divisíveis fazem-se bem individualmente; as complexas, que pedem conhecimentos diferentes, beneficiam da equipa. Trabalhar em grupo tem custos de coordenação, que crescem com o tamanho.'],
+    ['Numa boa equipa, ninguém discorda.', 'A ausência de discordância pode ser sinal de pensamento de grupo (Janis): para manter a harmonia, as pessoas calam as dúvidas e a equipa decide pior. As equipas eficazes discordam sobre ideias sem atacar pessoas.'],
+    ['A confiança conquista-se, não se dá.', 'Os modelos de confiança apontam três bases: competência, integridade e benevolência (Mayer et al., 1995). Mas alguém tem de arriscar primeiro: dar um voto de confiança inicial é muitas vezes o que permite que ela cresça.'],
+    ['Numa equipa, todos devem trabalhar o mesmo.', 'Distingue-se igualdade (todos o mesmo) de equidade (cada um conforme o papel e as possibilidades). O que mais pesa na satisfação é a perceção de justiça: sentir que o esforço e o reconhecimento estão equilibrados.'],
+    ['Uma equipa é tão forte quanto o seu elemento mais fraco.', 'É verdade nas tarefas em que todos têm de cumprir, como uma linha de montagem ou uma escalada em cordada. Noutras, o resultado depende da soma ou do melhor contributo: Steiner (1972) classificou assim as tarefas de grupo.'],
+    ['As melhores equipas são as de pessoas parecidas.', 'As equipas homogéneas entendem-se mais depressa; as diversas demoram mais a alinhar, mas trazem mais perspetivas, o que ajuda em problemas complexos e criativos. O efeito depende de como a diferença é gerida.'],
+    ['A maior parte das reuniões podia ser um e-mail.', 'As reuniões servem para discutir, decidir e alinhar; para apenas informar, a escrita costuma chegar. Agenda enviada antes, hora de fim e registo das decisões são as práticas mais associadas a reuniões úteis.'],
+    ['Quanto maior a equipa, melhor o resultado.', 'À medida que o grupo cresce, o esforço de cada pessoa tende a diminuir: Ringelmann observou-o há mais de cem anos, com pessoas a puxar uma corda. Aumentam também as ligações que é preciso coordenar.'],
+    ['Pensar em grupo dá mais ideias do que pensar sozinho.', 'Em geral, não: as mesmas pessoas a pensar sozinhas, juntando as ideias no fim, produzem mais do que em grupo, onde se espera pela vez e se receia o julgamento (Diehl & Stroebe, 1987). Daí técnicas como o brainwriting.'],
+    ['Os melhores amigos fazem as melhores equipas.', 'As equipas de amigos comunicam com mais facilidade e apoiam-se mais, o que pode ajudar o desempenho. O risco é evitarem discordar ou exigir uns dos outros, para proteger a amizade.'],
+    ['Numa equipa, cada um deve ter um papel fixo.', 'Belbin identificou nove papéis de equipa (por exemplo, quem gera ideias, quem coordena, quem finaliza). A proposta não é fixar as pessoas em papéis, mas garantir que os papéis necessários estão cobertos.'],
+    ['O sucesso é da equipa; o erro é de quem o cometeu.', 'Áreas como a aviação e a saúde adotaram outra lógica: a maioria dos erros resulta de falhas do sistema, e não só da pessoa. Analisar o erro sem procurar culpados faz com que mais erros sejam comunicados.'],
+    ['Para trabalhar bem em equipa, é preciso estar no mesmo espaço.', 'As equipas à distância podem ter bons resultados, mas a confiança e a comunicação informal dão mais trabalho a construir. Compensam com regras claras, contactos regulares e informação partilhada por escrito.'],
+    ['A competição entre colegas melhora os resultados.', 'A competição pode aumentar o esforço em tarefas individuais. Quando o trabalho depende de cooperação e de partilha de informação, tende a prejudicar: as sínteses de estudos favorecem, em geral, a cooperação.'],
+    ['Numa equipa, as decisões devem ser tomadas por maioria.', 'Votar é rápido, mas deixa uma minoria vencida. O consenso procura uma solução que todos possam apoiar, e demora mais. Muitas equipas combinam à partida que decisões se tomam de cada maneira.'],
+    ['As atividades de «team building» não mudam nada no dia a dia.', 'Depende do que se faz: uma meta-análise encontrou efeitos positivos, sobretudo quando o trabalho incide na definição de objetivos e na clarificação de papéis (Klein et al., 2009). Só convívio tem menos efeito.'],
+    ['Numa equipa, o salário de cada um devia ser conhecido por todos.', 'A transparência salarial tende a reduzir diferenças injustificadas. Uma diretiva europeia de 2023 dá aos trabalhadores o direito de conhecer os níveis salariais médios, por sexo, de quem faz trabalho igual ou de valor igual.'],
+    ['Quem trabalha mais horas é mais dedicado.', 'Horas e resultado não são a mesma coisa: com jornadas muito longas, a produtividade por hora desce e os erros aumentam. A OMS e a OIT associam semanas de 55 horas ou mais a maior risco de AVC e de doença cardíaca.'],
+    ['Uma equipa deve almoçar junta.', 'Os momentos informais ajudam as pessoas a conhecerem-se e facilitam pedir ajuda depois. Mas devem ser voluntários: o intervalo de descanso é tempo do trabalhador.'],
+    ['Quem entra de novo deve adaptar-se à equipa, e não o contrário.', 'O acolhimento estruturado de quem chega (apresentações, um colega de referência, objetivos claros para as primeiras semanas) está associado a melhor integração e a menos saídas. E quem chega traz um olhar novo.'],
+    ['Partilhar tudo o que se sabe é perder vantagem.', 'Guardar conhecimento pode proteger uma posição individual, mas fragiliza a equipa quando a pessoa falta ou sai. As equipas em que se sabe «quem sabe o quê» coordenam-se melhor.'],
+    ['Uma equipa precisa de regras escritas.', 'Todas as equipas têm normas, escritas ou não. Explicitar as mais importantes (como se decide, como se comunica, o que fazer quando há atrasos) evita mal-entendidos, sobretudo em equipas novas ou à distância.'],
+    ['Uma equipa em que todos se dão bem produz mais.', 'A coesão está associada a melhor desempenho, mas a relação é moderada e funciona nos dois sentidos: os bons resultados também unem a equipa. E depende das normas: um grupo coeso pode unir-se para fazer menos.'],
+    ['Em equipa, a responsabilidade de todos acaba por não ser de ninguém.', 'É a difusão de responsabilidade: quanto mais pessoas podem agir, menos cada uma sente que lhe cabe a ela (Darley & Latané, 1968). Resolve-se atribuindo cada tarefa a um nome.'],
+    ['Numa reunião, quem fala mais contribui mais.', 'Num estudo sobre inteligência coletiva, os grupos com melhor desempenho eram aqueles em que as pessoas falavam em proporções semelhantes, e não os dominados por uma ou duas vozes (Woolley et al., 2010).'],
+    ['Uma equipa nunca deve mostrar divergências para fora.', 'Discutir dentro e falar a uma só voz fora é uma regra comum em equipas de direção: dá coerência a quem recebe a decisão. O risco é passar a esconder problemas que outros precisavam de conhecer.'],
+    ['Celebrar pequenos resultados é perda de tempo.', 'Num estudo com diários de trabalho, o que mais pesava num bom dia era a sensação de ter avançado em algo com significado, mesmo que pouco: Amabile e Kramer chamaram-lhe o «princípio do progresso».'],
+    ['A rotação de tarefas prejudica a qualidade.', 'Rodar tarefas tem um custo inicial de aprendizagem, mas aumenta a polivalência, reduz a monotonia e torna a equipa menos dependente de uma só pessoa. Também é usada para reduzir lesões por esforços repetitivos.'],
+    ['Um colega tóxico estraga uma equipa inteira.', 'Há evidência do efeito «maçã podre»: um membro que não se esforça, é pessimista ou desrespeita os outros pode baixar o desempenho de todo o grupo (Felps et al., 2006).'],
+    ['Os prémios deviam ser dados à equipa, e não às pessoas.', 'Os prémios de equipa incentivam a cooperação, mas podem favorecer quem se esforça menos; os prémios individuais fazem o contrário. Muitas organizações combinam os dois.'],
+    ['Uma equipa não deve mudar de elementos.', 'A estabilidade ajuda: as equipas que trabalham juntas há mais tempo coordenam-se melhor e cometem menos erros, como mostram estudos com tripulações de aviação. Em contrapartida, a entrada de pessoas novas traz ideias.'],
+    ['O que se diz na equipa fica na equipa.', 'A confidencialidade interna facilita falar de erros e de dúvidas. Tem limites: situações de assédio, de risco para a segurança ou de ilegalidade devem ser comunicadas pelos canais próprios.'],
+    ['Sem prazos apertados, uma equipa não rende.', 'A relação entre pressão e desempenho costuma ser descrita como um U invertido (lei de Yerkes-Dodson): pouca pressão desmobiliza, pressão a mais prejudica, sobretudo em tarefas complexas.'],
   ], m: [
     ['Errar à frente dos colegas tira credibilidade.', 'Nas equipas onde se pode perguntar, discordar e errar sem ser humilhado (segurança psicológica), aprende-se mais e o desempenho é melhor (Edmondson, 1999).'],
     ['Uma boa equipa faz-se juntando os melhores talentos.', 'A partir do estudo de equipas reais, Hackman (2002) concluiu que o desempenho depende menos do talento individual e mais das condições criadas à volta da equipa: uma direção clara, uma estrutura que facilite o trabalho e um contexto de apoio.'],
@@ -373,13 +579,39 @@ const TEMAS = [
     'Eu já tive uma ideia e não a disse com medo do que iam pensar.',
   ] },
   { n: 'Atendimento', f: 'O que nos faz voltar a um sítio onde fomos atendidos?', c: [
-    'O cliente tem sempre razão.',
-    'Uma reclamação é um presente.',
-    'Pedir desculpa a um cliente é admitir a culpa.',
-    'Ao telefone, o sorriso ouve-se.',
-    'É preferível dizer «não sei» a inventar uma resposta.',
-    'Um cliente difícil é um cliente que foi mal atendido.',
-    'Todos os clientes devem ser tratados da mesma maneira.',
+    ['O cliente tem sempre razão.', 'A frase vem do comércio do início do século XX e costuma ser atribuída a Harry Selfridge e a Marshall Field. Era uma promessa de levar as queixas a sério, não uma regra de que o cliente nunca se engana.'],
+    ['Uma reclamação é um presente.', 'A expressão é o título de um livro de Janelle Barlow e Claus Møller. A ideia: a maioria dos clientes insatisfeitos não reclama, simplesmente não volta; quem reclama dá à organização a oportunidade de corrigir.'],
+    ['Pedir desculpa a um cliente é admitir a culpa.', 'Pode pedir-se desculpa pelo incómodo sem assumir a culpa pelo que aconteceu («lamento que tenha passado por isto»). Nos estudos sobre recuperação de serviço, o pedido de desculpa aumenta a satisfação, sobretudo com uma solução.'],
+    ['Ao telefone, o sorriso ouve-se.', 'Sorrir altera a forma da boca e, com ela, o som da voz. Em experiências, os ouvintes conseguiram distinguir, só pelo som, as falas ditas a sorrir das ditas com expressão neutra (Tartter, 1980).'],
+    ['É preferível dizer «não sei» a inventar uma resposta.', 'Uma informação errada obriga o cliente a voltar e custa confiança. A prática recomendada é dizer o que se vai fazer («não tenho essa informação, vou confirmar e ligo-lhe até às 17 horas») e cumprir.'],
+    ['Um cliente difícil é um cliente que foi mal atendido.', 'Muitas vezes a irritação vem de uma expectativa não cumprida: esperou demasiado, repetiu a história várias vezes ou recebeu informações diferentes. Mas também há comportamentos abusivos, e quem atende tem direito a ser respeitado.'],
+    ['Todos os clientes devem ser tratados da mesma maneira.', 'Todos têm direito ao mesmo respeito e às mesmas regras. Em Portugal, a lei dá atendimento prioritário a pessoas com deficiência ou incapacidade, idosos, grávidas e pessoas com crianças de colo (Decreto-Lei n.º 58/2016).'],
+    ['Um cliente satisfeito é um cliente fiel.', 'Satisfação e fidelidade andam juntas, mas não são o mesmo: os clientes satisfeitos também mudam por preço ou conveniência. Os «completamente satisfeitos» são bastante mais fiéis do que os apenas «satisfeitos» (Jones & Sasser, 1995).'],
+    ['Um cliente insatisfeito conta a mais pessoas do que um cliente satisfeito.', 'É uma ideia muito repetida, e os números variam de estudo para estudo. O que é consistente é que as experiências negativas pesam mais na memória e nas decisões do que as positivas.'],
+    ['Um problema bem resolvido deixa o cliente mais fiel do que se nada tivesse acontecido.', 'Chama-se paradoxo da recuperação do serviço. Os estudos mostram que pode acontecer, mas não é regra: depende de a falha ser pouco grave, não se repetir e a solução ser rápida e justa.'],
+    ['A rapidez é mais importante do que a simpatia.', 'No modelo SERVQUAL, a qualidade do serviço tem cinco dimensões: fiabilidade, capacidade de resposta, segurança, empatia e aspetos tangíveis. Nos estudos dos autores, a fiabilidade (cumprir o prometido) foi a mais valorizada.'],
+    ['Deve tratar-se o cliente pelo nome.', 'Usar o nome mostra atenção e personaliza o contacto. Convém confirmar a forma de tratamento: em Portugal, muitos clientes esperam «senhor» ou «senhora» seguido do nome, e o primeiro nome sozinho pode soar a excesso de confiança.'],
+    ['Quem atende deve sorrir sempre, mesmo sem vontade.', 'Mostrar emoções que não se sentem chama-se trabalho emocional (Hochschild, 1983). O sorriso forçado, repetido ao longo do tempo, está associado a maior desgaste; procurar compreender a situação do cliente custa menos.'],
+    ['Um cliente mal-educado não merece ser bem atendido.', 'Manter um tom calmo e profissional é o que mais reduz a tensão. Não obriga a aceitar tudo: perante insultos ou ameaças, quem atende pode pôr limites e terminar o contacto, seguindo as regras da organização.'],
+    ['O atendimento por máquinas nunca vai substituir uma pessoa.', 'Os assistentes automáticos resolvem bem pedidos simples e repetidos, a qualquer hora. Em situações complexas ou com carga emocional, os clientes continuam a preferir uma pessoa, e uma boa prática é dar sempre essa opção.'],
+    ['Dizer «não» a um cliente é mau atendimento.', 'Um «não» claro, explicado e com alternativa («isso não é possível, mas posso…») é mais bem aceite do que um «vou ver» que nunca tem resposta. O que mais irrita é a falta de informação.'],
+    ['O cliente não quer saber dos nossos problemas internos.', 'Explicações como «o sistema está lento» ou «isso é com outro departamento» tendem a soar a desculpa. O cliente quer saber o que vai acontecer a seguir, quem trata e quando.'],
+    ['Fazer o cliente esperar é sempre mau atendimento.', 'O que pesa é como a espera é vivida: David Maister defendeu que as esperas sem explicação, de duração incerta e sem nada para fazer parecem mais longas. Informar o tempo previsto reduz a irritação.'],
+    ['Um bom atendimento compensa um produto fraco.', 'O atendimento pode atenuar uma falha pontual, mas dificilmente segura um cliente quando o produto falha repetidamente. Na avaliação de um serviço, os clientes juntam o resultado (o que receberam) e o processo (como foram tratados).'],
+    ['Quem reclama só quer um desconto.', 'Nos estudos sobre reclamações, o que os clientes mais dizem querer é a resolução do problema, uma explicação e um pedido de desculpa. A compensação aparece, mas raramente em primeiro lugar.'],
+    ['Vale a pena responder a todas as críticas na internet.', 'Responder às avaliações, incluindo as negativas, mostra a quem lê que a organização ouve. Um estudo com hotéis no TripAdvisor encontrou melhores classificações depois de começarem a responder (Proserpio & Zervas, 2017).'],
+    ['O livro de reclamações só serve para o cliente desabafar.', 'Em Portugal, o livro de reclamações é obrigatório, em papel e em formato eletrónico, e cada reclamação segue para a entidade reguladora do setor, que pode abrir um processo de contraordenação.'],
+    ['Ao telefone, é mais difícil atender bem do que ao balcão.', 'Ao telefone não há expressão facial nem gestos: tudo passa pela voz e pelas palavras. Por isso se recomenda dizer o que se está a fazer («estou a consultar a sua ficha»), para o silêncio não ser lido como desinteresse.'],
+    ['O fim de um atendimento conta mais do que o princípio.', 'Lembramo-nos de uma experiência sobretudo pelo momento mais intenso e pelo final: é a regra do pico-fim (Kahneman). Um bom fecho, com o resumo do que ficou combinado, pesa na memória que o cliente leva.'],
+    ['Quem atende deve seguir o guião à risca.', 'Os guiões dão consistência e segurança a quem começa. Aplicados palavra a palavra, fazem o cliente sentir que não foi ouvido: a prática recomendada é fixar os pontos obrigatórios e deixar liberdade na forma.'],
+    ['Um cliente zangado precisa primeiro de ser ouvido e só depois de uma solução.', 'Enquanto a pessoa não sente que foi ouvida, tende a repetir a queixa e a subir o tom. Deixar falar sem interromper, resumir o que disse e só depois propor a solução é a sequência mais recomendada.'],
+    ['O cliente interno merece o mesmo cuidado do que o cliente externo.', '«Cliente interno» é o colega ou o serviço que depende do nosso trabalho. A ideia vem da gestão da qualidade: a qualidade que chega ao cliente final depende de cada passo da cadeia dentro da organização.'],
+    ['Pedir a opinião dos clientes só serve se depois se mudar alguma coisa.', 'Os inquéritos de satisfação criam expectativas: quem responde espera ser ouvido. Dizer aos clientes o que mudou por causa das suas respostas é uma prática recomendada para manter a participação.'],
+    ['Num bom atendimento, o cliente nunca ouve «isso não é comigo».', 'Ser passado de pessoa em pessoa e ter de repetir a história está entre as queixas mais frequentes dos clientes. Uma alternativa é acompanhar a passagem: explicar o caso ao colega antes de transferir.'],
+    ['Atender bem é uma questão de feitio.', 'A simpatia natural ajuda, mas o atendimento tem técnicas que se aprendem: acolher, fazer perguntas, reformular, lidar com objeções e fechar o contacto. São conteúdos habituais da formação profissional na área.'],
+    ['É melhor prometer menos e entregar mais.', 'A satisfação depende da diferença entre o que se esperava e o que se recebeu (modelo da desconfirmação das expectativas, de Oliver). Uma promessa não cumprida pesa mais do que uma boa surpresa.'],
+    ['Quem atende ao público é a cara da organização.', 'Jan Carlzon, da companhia aérea SAS, chamou «momentos da verdade» a cada contacto entre um cliente e um funcionário: é nesses instantes, e não na publicidade, que o cliente forma a imagem da empresa.'],
+    ['Não se deve discutir com um cliente, mesmo quando ele não tem razão.', 'Contrariar diretamente tende a pôr o cliente na defensiva. Uma técnica comum é reconhecer o ponto de vista («compreendo que tenha ficado com essa ideia») e só depois apresentar os factos, evitando o «mas».'],
   ], m: [
     ['O cliente fica mais satisfeito com uma resposta concreta do que com uma resposta simpática mas vaga.', 'Em interações reais de apoio ao cliente, respostas com linguagem mais concreta (nomear o produto, o dia, a ação) deixaram os clientes mais satisfeitos, porque mostram que o atendedor ouviu (Packard & Berger, 2021).'],
     ['Dizer «nós tratamos disto» soa melhor ao cliente do que «eu trato disto».', 'Quando o atendedor fala na primeira pessoa («eu trato disto»), os clientes sentem mais empatia e iniciativa do que com «nós» (Packard et al., 2018).'],
@@ -396,12 +628,38 @@ const TEMAS = [
     'Eu já fingi que não vi um cliente para não ter de o atender.',
   ] },
   { n: 'Ética e diversidade', f: 'Como decidimos quando a regra e a consciência não dizem o mesmo?', c: [
-    'O que é legal é ético.',
-    'Uma mentira pequena pode ser a atitude mais correta.',
-    'As regras são para todos, sem exceção.',
-    'Em Roma, sê romano.',
-    'Tratar todos por igual é tratar todos de forma justa.',
-    'Ver um colega fazer algo errado e calar é ser cúmplice.',
+    ['O que é legal é ético.', 'A lei marca o mínimo exigível; a ética pergunta o que é correto. Houve práticas legais que hoje consideramos inaceitáveis, e há comportamentos pouco éticos que nenhuma lei proíbe, como quebrar uma promessa.'],
+    ['Uma mentira pequena pode ser a atitude mais correta.', 'É um debate clássico: para Kant, mentir é sempre errado; para as éticas das consequências, depende dos efeitos. As «mentiras piedosas» são comuns no dia a dia, e muitas pessoas veem-nas como uma gentileza.'],
+    ['As regras são para todos, sem exceção.', 'A igualdade perante a lei está no artigo 13.º da Constituição portuguesa. Isso não impede regras diferentes para situações diferentes, como a proteção na parentalidade ou os apoios a pessoas com deficiência.'],
+    ['Em Roma, sê romano.', 'Adaptar-se aos costumes locais facilita a convivência e mostra respeito. O limite costuma pôr-se nos direitos humanos: a Declaração Universal de 1948 afirma direitos que valem para todas as pessoas, em qualquer cultura.'],
+    ['Tratar todos por igual é tratar todos de forma justa.', 'Distingue-se igualdade (dar o mesmo a todos) de equidade (dar a cada pessoa o que precisa para ter as mesmas oportunidades). Uma rampa de acesso é um exemplo: não serve todos da mesma maneira, mas torna o acesso justo.'],
+    ['Ver um colega fazer algo errado e calar é ser cúmplice.', 'Calar é frequente: por medo de represálias, por lealdade ou por se achar que nada vai mudar. Em Portugal, a Lei n.º 93/2021 protege quem denuncia infrações e obriga as organizações com 50 ou mais trabalhadores a ter um canal de denúncia.'],
+    ['Todos temos preconceitos.', 'Categorizar é uma forma normal de o cérebro simplificar o mundo (Allport, 1954), e é daí que nascem os estereótipos. Ter um estereótipo na cabeça não obriga a agir de acordo com ele: é aí que entra a escolha.'],
+    ['Uma piada é só uma piada.', 'A intenção de quem diz e o efeito em quem ouve podem não coincidir. A lei portuguesa define assédio como o comportamento indesejado que tem o objetivo ou o efeito de afetar a dignidade da pessoa ou de criar um ambiente hostil.'],
+    ['No trabalho, o mérito é o único critério que conta.', 'O mérito é o critério desejável, mas é avaliado por pessoas. Em estudos com currículos iguais, enviados com nomes diferentes, os candidatos com nomes associados a minorias receberam menos convites para entrevista.'],
+    ['As quotas são uma forma de injustiça.', 'É um debate em aberto. Em Portugal há quotas legais: a paridade nas listas eleitorais, a representação equilibrada nos órgãos das empresas públicas e cotadas em bolsa, e quotas de emprego para pessoas com deficiência.'],
+    ['Aceitar uma prenda de um cliente ou fornecedor não tem mal nenhum.', 'Muitas organizações, e a administração pública, têm códigos de conduta com regras sobre ofertas, por causa dos conflitos de interesses. Mesmo as pequenas ofertas criam vontade de retribuir: é a norma da reciprocidade.'],
+    ['Usar a impressora do trabalho para coisas pessoais é roubar.', 'As pequenas apropriações são muitas vezes vistas como normais («toda a gente faz»). Em experiências sobre honestidade, muitas pessoas fazem um pouco de batota, mas só até ao ponto em que ainda se veem como honestas (Mazar et al., 2008).'],
+    ['Os fins justificam os meios.', 'A frase é atribuída a Maquiavel, mas não aparece assim em «O Príncipe». Na ética, quem julga as ações pelos resultados chama-se consequencialista; quem defende que há atos errados em si mesmos, deontologista.'],
+    ['Cumprir ordens iliba quem as cumpre.', 'Nas experiências de Milgram (1963), a maioria dos participantes obedeceu até aplicar choques que julgava perigosos. Para os funcionários do Estado, a Constituição portuguesa diz que o dever de obediência cessa quando a ordem implica um crime (artigo 271.º).'],
+    ['Uma pessoa honesta é honesta em todas as situações.', 'Os estudos clássicos de Hartshorne e May (1928), com milhares de crianças, mostraram que a honestidade variava muito de situação para situação: quem não copiava num teste podia fazer batota num jogo. O contexto pesa.'],
+    ['O respeito tem de se merecer.', 'Distingue-se o respeito devido a qualquer pessoa, pela sua dignidade, do respeito que se ganha pelo que se faz (estima ou admiração). O primeiro está na base dos direitos humanos e não depende do mérito.'],
+    ['Os mais velhos merecem mais respeito do que os mais novos.', 'O respeito pelos mais velhos é um valor forte em muitas culturas. A discriminação pela idade, chamada idadismo, atinge tanto os mais velhos como os mais novos, e a lei do trabalho portuguesa proíbe-a.'],
+    ['Homens e mulheres já têm as mesmas oportunidades no trabalho.', 'Em Portugal, segundo os dados oficiais, as mulheres continuam a ganhar, em média, menos do que os homens e estão em minoria nos cargos de direção, apesar de terem, em média, mais escolaridade.'],
+    ['A linguagem inclusiva é um exagero.', 'É um tema em debate. Há estudos em que o masculino genérico («os candidatos») leva as pessoas a imaginar sobretudo homens. Vários organismos públicos, em Portugal e na União Europeia, publicaram guias de linguagem inclusiva.'],
+    ['O trabalho e a religião não se devem misturar.', 'A liberdade religiosa está protegida pela Constituição e por lei própria. A Lei da Liberdade Religiosa prevê, em certas condições, a dispensa do trabalho no dia de descanso e nas festividades da confissão do trabalhador.'],
+    ['Quem vem de fora deve adaptar-se a quem cá está.', 'Os modelos de integração falam num processo de dois sentidos: quem chega aprende a língua e as regras, e quem acolhe ajusta-se e abre espaço. Berry chamou «integração» a manter a cultura de origem e participar na nova.'],
+    ['Publicar uma fotografia de colegas nas redes sociais sem lhes perguntar não tem mal.', 'A imagem de uma pessoa é um direito protegido: o Código Civil português estabelece que o retrato de alguém não pode ser exposto ou publicado sem o seu consentimento, salvo exceções.'],
+    ['A empresa tem o direito de ler os e-mails de trabalho.', 'O Código do Trabalho garante ao trabalhador a confidencialidade das mensagens pessoais, incluindo no correio eletrónico. O empregador pode definir regras de utilização dos meios de comunicação da empresa.'],
+    ['Ajudar uma pessoa com deficiência sem ela pedir é uma boa atitude.', 'A Convenção da ONU sobre os Direitos das Pessoas com Deficiência fala em «adaptações razoáveis»: ajustes que permitem participar em igualdade. A prática recomendada é perguntar à pessoa o que precisa, em vez de decidir por ela.'],
+    ['Somos mais honestos quando sabemos que nos estão a ver.', 'Há experiências que apontam nesse sentido: numa delas, uma imagem de olhos junto à caixa do café aumentou os pagamentos voluntários (Bateson et al., 2006). Repetições posteriores encontraram efeitos mais fracos.'],
+    ['É aceitável copiar um texto da internet se não for para vender.', 'O direito de autor protege a obra desde que é criada, sem necessidade de registo, e usá-la exige autorização, salvo exceções como a citação com indicação da fonte. Não cobrar pelo uso não altera isso.'],
+    ['A ética aprende-se em casa, não numa formação.', 'Os valores começam na infância, mas o raciocínio moral continua a desenvolver-se na idade adulta (Kohlberg). A formação não muda o carácter; ajuda a reconhecer dilemas, a conhecer as regras e a saber a quem recorrer.'],
+    ['Ser tolerante é aceitar tudo.', 'Tolerar é conviver com o que não se aprova, dentro de limites. Karl Popper chamou «paradoxo da tolerância» à ideia de que uma sociedade que tolera tudo, incluindo a intolerância, acaba por perder a própria tolerância.'],
+    ['Não ver cores nem diferenças é a melhor forma de não discriminar.', 'Ignorar as diferenças («para mim são todos iguais») parte de uma boa intenção, mas pode esconder desigualdades reais. Vários estudos associam a valorização das diferenças a melhores relações entre grupos.'],
+    ['Uma boa ação conta, mesmo que seja feita por interesse.', 'É outra divisão clássica: para Kant, o valor moral de um ato está na intenção; para os utilitaristas, como Stuart Mill, está nas consequências. As duas tradições dariam respostas diferentes a esta afirmação.'],
+    ['Num processo de seleção, a aparência não devia contar.', 'Há um efeito conhecido como halo: uma característica positiva, como a boa aparência, leva a avaliar melhor outras qualidades da pessoa. As entrevistas estruturadas, com as mesmas perguntas e critérios para todos, reduzem-no.'],
+    ['Quem não tem nada a esconder não precisa de privacidade.', 'A proteção de dados é um direito fundamental na União Europeia, haja ou não algo a esconder. O RGPD exige, por exemplo, que os dados sejam recolhidos para fins determinados e apenas na medida do necessário.'],
   ], m: [
     ['O contacto entre pessoas de grupos diferentes reduz o preconceito.', 'Uma meta-análise de 515 estudos confirmou que o contacto entre grupos reduz o preconceito, e mais ainda quando há igualdade de estatuto, objetivos comuns, cooperação e apoio das instituições (Pettigrew & Tropp, 2006).'],
     ['Os valores mudam por completo de cultura para cultura.', 'A teoria de Schwartz (1992), testada em dezenas de países, identifica dez valores reconhecidos em praticamente todas as culturas. O que distingue pessoas e culturas é a ordem em que os põem.'],
@@ -422,6 +680,7 @@ const TEMAS = [
 ];
 const LADOS = { c: ['Concordo', 'Discordo'], m: ['Facto', 'Mito'], j: ['Eu já', 'Eu nunca'] };
 const MEIO = { c: 'Depende', m: 'Não sei' };
+const SABE = { c: 'Um facto', m: 'O que se sabe' };   // nome do botão e da nota
 const FECHO = {   // pergunta de fecho quando a ronda mistura temas
   c: 'Em que afirmação foi mais difícil escolher um lado? Porquê?',
   m: 'Que ideia vamos deixar de repetir a partir de hoje?',
@@ -430,11 +689,11 @@ const FECHO = {   // pergunta de fecho quando a ronda mistura temas
 const CHAVE = 'de-que-lado:minhas';
 
 // Autoverificação: nada repetido, todos os temas com os quatro montes e a pergunta de fecho,
-// «Eu já» sempre a abrir, e cada «mito ou facto» com a sua nota.
+// «Eu já» sempre a abrir, e cada «concordo ou discordo» e cada «mito ou facto» com a sua nota.
 const texto = f => [].concat(f)[0];
 const todas = TEMAS.flatMap(t => [...t.c, ...t.m, ...t.j, ...t.s]).map(texto);
 console.assert(new Set(todas).size === todas.length && TEMAS.every(t => t.f && t.c.length && t.m.length && t.j.length
-  && [...t.j, ...t.s].every(f => f.startsWith('Eu já ')) && t.m.every(f => f.length === 2 && f[1])), 'afirmações repetidas, em falta ou sem nota');
+  && [...t.j, ...t.s].every(f => f.startsWith('Eu já ')) && [...t.c, ...t.m].every(f => Array.isArray(f) && f.length === 2 && f[1])), 'afirmações repetidas, em falta ou sem nota');
 
 const $ = id => document.getElementById(id);
 let fila = [], i = 0, fecho = '';
@@ -486,8 +745,9 @@ function abrirNota(sim) {
   $('sabe').setAttribute('aria-expanded', String(sim));
   ajustar();
 }
-function mostrar() {
-  const a = fila[i];
+const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+function mostrar(d = 0) {   // d: 1 avançou, -1 recuou, 0 sem animação
+  const a = fila[i], mexe = d && !calmo.matches, velha = mexe && $('notacx').hidden && $('frase').cloneNode(true);
   $('tema').textContent = a ? a.t : 'Para fechar';
   $('num').textContent = a ? (i + 1) + ' / ' + fila.length : '';
   $('frase').textContent = a ? a.f : fecho;
@@ -495,11 +755,26 @@ function mostrar() {
   $('sabe').hidden = !(a && a.nota);
   $('ant').disabled = i === 0;
   $('seg').disabled = !a;
+  $('meio').classList.toggle('fim', !a);
+  $('prog').style.setProperty('--p', Math.min(i + 1, fila.length) / fila.length);
   abrirNota(false);
+  document.querySelectorAll('.fantasma').forEach(g => g.remove());
+  if (!mexe) return;
+  if (velha) {   // a afirmação anterior sai para um lado enquanto a nova entra pelo outro
+    const g = document.createElement('div');
+    g.className = 'fantasma';
+    g.setAttribute('aria-hidden', 'true');
+    velha.removeAttribute('id');
+    velha.removeAttribute('aria-live');
+    g.append(velha);
+    $('caixa').append(g);
+    g.animate({ opacity: [1, 0], transform: ['none', `translateX(${-6 * d}%)`] }, { duration: 200, easing: 'ease-in', fill: 'forwards' }).onfinish = () => g.remove();
+  }
+  $('frase').animate({ opacity: [0, 1], transform: [`translateX(${6 * d}%)`, 'none'] }, { duration: 420, delay: velha ? 100 : 0, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
 }
 function passo(d) {
-  i = Math.max(0, Math.min(fila.length, i + d));
-  mostrar();
+  const j = Math.max(0, Math.min(fila.length, i + d));
+  if (j !== i) { i = j; mostrar(d); }
 }
 $('comecar').onclick = () => {
   const m = modo(), temas = escolhidos(), n = quantas() || Infinity;
@@ -510,6 +785,7 @@ $('comecar').onclick = () => {
   baralhar(fila);
   fecho = temas.length === 1 && temas[0].f || FECHO[m];
   [$('rotE').textContent, $('rotD').textContent] = LADOS[m];
+  $('sabe').textContent = $('nota').dataset.rot = SABE[m] || '';
   $('centro').hidden = !MEIO[m] || !$('meioTermo').checked;
   $('centro').textContent = '↓ Ao meio: ' + (MEIO[m] || '').toLowerCase();
   i = 0;
@@ -525,12 +801,13 @@ $('sabe').onclick = () => abrirNota($('notacx').hidden);
 if (document.documentElement.requestFullscreen) $('ecra').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 else $('ecra').hidden = true;
 addEventListener('resize', () => { if (!$('jogo').hidden) ajustar(); });
-// Setas, espaço e as teclas dos comandos de apresentação (PageDown / PageUp).
+// Setas, espaço e as teclas dos comandos de apresentação (PageDown / PageUp). Seta para baixo abre a nota, seta para cima fecha-a.
 addEventListener('keydown', e => {
   if ($('jogo').hidden) return;
   const noBotao = e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter');
   if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key) && !noBotao) { e.preventDefault(); passo(1); }
   else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); passo(-1); }
+  else if (['ArrowDown', 'ArrowUp'].includes(e.key) && !$('sabe').hidden) { e.preventDefault(); abrirNota(e.key === 'ArrowDown'); }
 });
 </script>
 </body>
