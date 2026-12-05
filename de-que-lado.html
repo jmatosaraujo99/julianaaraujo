@@ -134,12 +134,11 @@ textarea{width:100%;padding:12px 14px;border:1px solid var(--linha-preta);border
   </div>
   <p class="sub">Uma afirmação no ecrã. Cada pessoa escolhe um lado da sala.</p>
   <fieldset>
-    <legend>Jogo</legend>
+    <legend>Jogos (podes juntar dois ou três)</legend>
     <div class="linha">
-      <label class="pil"><input type="radio" name="modo" value="c" checked><span>Concordo ou discordo</span></label>
-      <label class="pil"><input type="radio" name="modo" value="m"><span>Mito ou facto?</span></label>
-      <label class="pil"><input type="radio" name="modo" value="j"><span>Eu já, eu nunca</span></label>
-      <label class="pil"><input type="radio" name="modo" value="x"><span>Tudo misturado</span></label>
+      <label class="pil"><input type="checkbox" name="modo" value="c" checked><span>Concordo ou discordo</span></label>
+      <label class="pil"><input type="checkbox" name="modo" value="m"><span>Mito ou facto?</span></label>
+      <label class="pil"><input type="checkbox" name="modo" value="j"><span>Eu já, eu nunca</span></label>
     </div>
   </fieldset>
   <fieldset>
@@ -198,11 +197,12 @@ textarea{width:100%;padding:12px 14px;border:1px solid var(--linha-preta);border
 <script>
 /* Cada tema tem quatro montes:
    c = concordo ou discordo (pares [afirmação, um facto]: opinião, sem resposta certa; o facto dá contexto, não dá razão a um lado)
-   m = mito ou facto? (pares [afirmação, o que se sabe]; a nota vem das notas de tema do cofre Obsidian, menos no Quebra-gelo)
+   m = mito ou facto? (pares [afirmação, o que se sabe]; a nota abre com o veredicto (Facto, Mito, Em parte) e vem das notas de tema do cofre Obsidian)
    j = eu já, eu nunca (leves) · s = eu já, eu nunca (as mais delicadas, só entram se a formadora quiser)
    f = pergunta de fecho, mostrada no fim da ronda quando só esse tema foi escolhido */
 const TEMAS = [
-  // Quebra-gelo: leve e de cultura geral, para aquecer. As notas deste tema não vêm do cofre.
+  // Quebra-gelo: leve, para aquecer. As notas do «concordo ou discordo» deste tema não vêm do cofre; as do «mito ou facto» vêm.
+  // Com outros temas, abre a ronda e fecha-a (as 2 últimas).
   { n: 'Quebra-gelo', f: 'O que descobrimos hoje uns sobre os outros?', c: [
     ['O ananás fica bem na pizza.', 'A pizza com ananás, a «havaiana», nasceu no Canadá: foi criada em 1962 por Sam Panopoulos, um cozinheiro de origem grega. Desde então divide mesas no mundo inteiro.'],
     ['A segunda-feira é o pior dia da semana.', 'Num grande inquérito feito nos Estados Unidos, o humor à segunda-feira não foi pior do que à terça, à quarta ou à quinta. A diferença aparece à sexta-feira e ao fim de semana (Stone et al., 2012).'],
@@ -230,20 +230,11 @@ const TEMAS = [
     ['Falar sozinho é sinal de que algo não está bem.', 'Numa experiência, dizer em voz alta o nome do objeto que se procurava ajudou as pessoas a encontrá-lo mais depressa (Lupyan & Swingley, 2012).'],
     ['Bocejar à frente dos outros é falta de educação.', 'O bocejo é contagioso: ver, ouvir ou até ler sobre bocejos faz muita gente bocejar. É provável que alguém na sala esteja a bocejar agora.'],
   ], m: [
-    ['Usamos apenas 10 % do cérebro.', 'Usamo-lo todo. As imagens do cérebro mostram atividade em praticamente todas as regiões ao longo de um dia, e não se conhece nenhuma zona sem função.'],
-    ['Os peixes-dourados têm três segundos de memória.', 'Têm bem mais. Em experiências, peixes-dourados aprenderam a carregar numa alavanca para receber comida e continuavam a lembrar-se semanas depois.'],
-    ['A Grande Muralha da China vê-se da Lua a olho nu.', 'Da Lua não se distingue nenhuma construção humana. Mesmo de uma órbita baixa a muralha é muito difícil de ver: é comprida, mas estreita, e tem a cor do terreno. O astronauta chinês Yang Liwei disse, em 2003, que não a conseguiu ver.'],
-    ['Os polvos têm três corações.', 'É verdade: dois bombeiam o sangue pelas brânquias e o terceiro pelo resto do corpo. E o sangue é azulado, porque transporta o oxigénio com cobre em vez de ferro.'],
-    ['O mel não se estraga.', 'Bem fechado, o mel conserva-se durante muitos anos: tem pouca água e é ácido, o que trava os microrganismos. Há relatos de mel encontrado em túmulos do Egito antigo ainda em condições de se comer.'],
-    ['As bananas são radioativas.', 'É verdade, mas não faz mal. As bananas têm potássio, e uma parte minúscula do potássio que existe na natureza é radioativa. A dose de uma banana é ínfima.'],
-    ['Estalar os dedos provoca artrose.', 'Os estudos não encontram essa ligação. O médico Donald Unger estalou só os dedos da mão esquerda durante mais de 60 anos, não encontrou diferença entre as duas mãos e recebeu um prémio Ig Nobel em 2009.'],
-    ['O vermelho enfurece os touros.', 'Os touros não distinguem o vermelho do verde. O que os faz investir é o movimento da capa, seja de que cor for.'],
-    ['O açúcar deixa as crianças mais agitadas.', 'Uma meta-análise de estudos com dupla ocultação não encontrou efeito do açúcar no comportamento das crianças (Wolraich et al., 1995). Noutra experiência, os pais que julgavam que o filho tinha comido açúcar acharam-no mais agitado (Hoover & Milich, 1994).'],
-    ['Um raio nunca cai duas vezes no mesmo sítio.', 'Cai, e muitas vezes. O Empire State Building, em Nova Iorque, é atingido por raios cerca de 20 vezes por ano.'],
-    ['Em Vénus, um dia dura mais do que um ano.', 'É verdade. Vénus demora cerca de 243 dias terrestres a dar uma volta sobre si próprio e cerca de 225 a dar a volta ao Sol.'],
-    ['Cada zona da língua sente um sabor diferente.', 'O «mapa da língua» nasceu da má leitura de um estudo alemão de 1901. Todos os sabores se sentem em todas as zonas da língua que têm papilas gustativas.'],
-    ['As impressões digitais dos coalas confundem-se com as humanas.', 'É verdade. Os coalas têm cristas nos dedos tão parecidas com as nossas que é difícil distinguir as marcas, mesmo ao microscópio (Henneberg et al., 1997).'],
-    ['Os morcegos são cegos.', 'Todos os morcegos veem. Muitas espécies usam também a ecolocalização: emitem sons e orientam-se pelo eco, o que lhes permite caçar no escuro.'],
+    ['Bastam 30 segundos, sem som, para adivinhar se um professor vai agradar aos alunos.', 'Facto. Estudantes viram 30 segundos de vídeo, sem som, de professores que não conheciam. Os seus juízos anteciparam as avaliações que os alunos desses professores fizeram no fim do semestre (Ambady & Rosenthal, 1993).'],
+    ['Simpatizamos mais com quem imita os nossos gestos, mesmo sem darmos por isso.', 'Facto. Em experiências, quem foi imitado sem dar por isso simpatizou mais com a outra pessoa e achou que a conversa tinha corrido melhor (Chartrand & Bargh, 1999).'],
+    ['Quando um colega chega atrasado, culpamos mais depressa o feitio dele do que o trânsito.', 'Facto. Tendemos a explicar o que os outros fazem pelo seu carácter e a dar pouco peso às circunstâncias. Ross (1977) chamou-lhe erro fundamental de atribuição. Que outras explicações pode haver para o atraso?'],
+    ['Se nos pedirem para não pensar num elefante cor-de-rosa, conseguimos.', 'Mito. Em experiências em que se pedia às pessoas que não pensassem num urso branco, o urso continuava a aparecer; e, depois, quem o tinha tentado afastar pensava mais nele (Wegner et al., 1987).'],
+    ['A distância a que gostamos de ficar de um desconhecido é igual em todo o mundo.', 'Mito. Num estudo com cerca de 9 000 pessoas de 42 países, a distância preferida mudou com a cultura, a idade, o género e até o clima (Sorokowska et al., 2017).'],
   ], j: [
     'Eu já acenei a alguém que afinal estava a acenar a outra pessoa.',
     'Eu já entrei numa divisão da casa e esqueci-me do que lá ia fazer.',
@@ -302,14 +293,12 @@ const TEMAS = [
     ['Uma crítica por escrito magoa mais do que dita de viva voz.', 'Por escrito perde-se o tom de voz e a expressão, e as mensagens tendem a ser lidas de forma mais negativa do que quem as escreveu pretendia. Além disso, a mensagem fica e pode ser relida.'],
     ['Numa conversa, as perguntas valem mais do que as respostas.', 'As perguntas abertas («como», «o quê») pedem mais informação do que as que se respondem com sim ou não. Em estudos sobre conversas, quem faz mais perguntas de seguimento é visto como mais simpático (Huang et al., 2017).'],
   ], m: [
-    ['Uma reunião por videochamada cansa mais do que uma presencial.', 'Bailenson (2021) aponta quatro causas para a fadiga das videochamadas: contacto visual intenso e a curta distância, ver sempre a própria imagem, menos mobilidade e o esforço de ler sinais não verbais mais pobres.'],
-    ['Consigo ouvir bem alguém enquanto respondo a uma mensagem.', 'Mudar de tarefa tem custos de tempo e de erros (Rubinstein et al., 2001), e as interrupções aumentam o stress (Mark et al., 2008).'],
-    ['Mais de 90 % da comunicação é não verbal.', 'Os números 7-38-55 vêm de duas experiências de 1967 com palavras soltas, em que o tom e a expressão não batiam certo com a palavra. Só valem para sentimentos e atitudes, quando os canais se contradizem (Mehrabian, 1971).'],
-    ['Quem não olha nos olhos está a esconder alguma coisa.', 'O contacto visual não se lê da mesma forma em todo o lado: em algumas culturas, olhar diretamente nos olhos pode ser lido como desafio.'],
-    ['Uma «postura de poder» antes de uma apresentação dá mais confiança.', 'Os efeitos nas hormonas não se replicaram (Ranehill et al., 2015). Pode haver um efeito pequeno na sensação de confiança (Cuddy et al., 2018).'],
-    ['Os gestos significam o mesmo em todo o lado.', 'Muitos gestos não são universais: o polegar para cima ou o gesto de «OK» são ofensivos em algumas regiões, e a distância «normal» entre duas pessoas muda de país para país.'],
-    ['Repetir por palavras nossas o que o outro disse faz com que se sinta mais compreendido.', 'Em entrevistas experimentais, quem foi ouvido por alguém que parafraseava sentiu-se mais compreendido do que quem recebeu respostas simples de acompanhamento (Weger et al., 2010).'],
-    ['O movimento dos olhos mostra se a pessoa pensa por imagens, sons ou sensações.', 'É uma ideia da programação neurolinguística. As revisões não encontram o sistema preferido nem os padrões oculares (Sharpley, 1987; Witkowski, 2010).'],
+    ['Dá para ouvir bem alguém e responder a uma mensagem ao mesmo tempo.', 'Mito. Mudar de tarefa custa tempo, e mais quando as tarefas são complexas (Rubinstein et al., 2001), e as interrupções aumentam o stress (Mark et al., 2008).'],
+    ['Mais de 90 % da comunicação é não verbal.', 'Mito. Os números 7-38-55 vêm de duas experiências de 1967 com palavras soltas, em que o tom e a expressão não batiam certo com a palavra. Só valem para sentimentos e atitudes, quando os canais se contradizem (Mehrabian, 1971).'],
+    ['Quem não olha nos olhos está a mentir.', 'Mito. É a crença mais espalhada sobre a mentira, em 75 países (Global Deception Research Team, 2006). Mas, ao juntar os estudos que mediram o contacto visual, a diferença entre mentir e dizer a verdade foi praticamente nula (DePaulo et al., 2003).'],
+    ['Os gestos querem dizer o mesmo em todo o lado.', 'Mito. Num estudo com pessoas de seis regiões do mundo, o mesmo gesto teve significados diferentes de região para região, e houve gestos que só existiam numa delas. Só um pequeno grupo foi entendido da mesma maneira em todas (Matsumoto & Hwang, 2013).'],
+    ['Fazer pose de super-herói antes de uma apresentação dá mais confiança.', 'Em parte. É a chamada «postura de poder». Os efeitos nas hormonas não se replicaram (Ranehill et al., 2015). Pode haver um efeito pequeno na sensação de confiança (Cuddy et al., 2018).'],
+    ['Quem recebe atenção e perguntas sente-se mais compreendido do que quem recebe conselhos.', 'Facto. Em primeiras conversas experimentais, quem recebeu respostas de escuta ativa (reformular, perguntar, mostrar atenção) sentiu-se mais compreendido do que quem recebeu conselhos ou simples sinais de acompanhamento (Weger et al., 2014). Parafrasear sozinho, sem o resto, não teve esse efeito (Weger et al., 2010).'],
   ], j: [
     'Eu já respondi a um e-mail a quente e logo me arrependi.',
     'Eu já escrevi «conforme o meu último e-mail» com vontade de dizer outra coisa.',
@@ -363,11 +352,11 @@ const TEMAS = [
     ['Somos a média das pessoas com quem passamos mais tempo.', 'A frase é atribuída ao orador Jim Rohn e não é um resultado científico. O que a investigação mostra é que comportamentos e emoções se propagam nas redes de relações, mas de forma mais difusa do que a frase sugere.'],
     ['Um «obrigado» por mensagem vale o mesmo que dito pessoalmente.', 'Quem agradece tende a subestimar o quanto o gesto é valorizado por quem o recebe (Kumar & Epley, 2018). O canal conta menos do que ser específico: dizer o que a pessoa fez e que diferença fez.'],
   ], m: [
-    ['No trabalho, as emoções ficam à porta.', 'Suprimir a expressão do que se sente sai caro. A estratégia com melhores resultados é mudar a forma de interpretar a situação, antes de a emoção disparar (Gross, 1998).'],
-    ['A inteligência emocional conta mais do que o QI.', 'A inteligência emocional associa-se ao desempenho no trabalho, mas de forma moderada, mais em funções com muita exigência emocional (Joseph & Newman, 2010). «Vale mais do que o QI» não tem suporte.'],
-    ['Dar feedback ajuda sempre a pessoa a melhorar.', 'Em média, o feedback melhora o desempenho, mas em cerca de um terço dos casos piorou-o. Quanto mais desvia a atenção da tarefa para a própria pessoa («és desorganizado»), menos ajuda (Kluger & DeNisi, 1996).'],
-    ['Elogiar a pessoa («és ótimo!») é a melhor forma de a fazer melhorar.', 'O feedback sobre a tarefa, o processo e a forma de se verificar a si próprio faz aprender; o elogio pessoal, sozinho, quase não tem efeito (Hattie & Timperley, 2007).'],
-    ['Quem se sente ouvido defende-se menos e muda de opinião com mais facilidade.', 'Uma revisão sobre a escuta no trabalho mostra que ser bem ouvido está associado a menos defensividade, mais abertura a mudar de opinião, mais confiança na chefia e melhor desempenho (Kluger & Itzchakov, 2022).'],
+    ['Esconder o que se sente é a melhor forma de lidar com as emoções no trabalho.', 'Mito. Suprimir a expressão do que se sente sai caro. A estratégia com melhores resultados é mudar a forma de interpretar a situação, antes de a emoção disparar (Gross, 1998).'],
+    ['A inteligência emocional conta mais do que o QI.', 'Mito. A relação entre inteligência emocional e desempenho no trabalho depende da função: é positiva nas que têm muita exigência emocional e negativa nas que têm pouca (Joseph & Newman, 2010). «Vale mais do que o QI» não tem suporte.'],
+    ['Dar feedback pode piorar o trabalho de quem o recebe.', 'Facto. Em média, o feedback melhora o desempenho, mas em cerca de um terço dos casos piorou-o. Quanto mais desvia a atenção da tarefa para a própria pessoa («és desorganizado»), menos ajuda (Kluger & DeNisi, 1996).'],
+    ['Elogiar a pessoa («és ótimo!») é a melhor forma de a fazer melhorar.', 'Mito. O feedback sobre a tarefa, o processo e a forma de se verificar a si próprio faz aprender; o elogio pessoal, sozinho, quase não tem efeito (Hattie & Timperley, 2007).'],
+    ['Quem se sente ouvido defende-se menos e muda de opinião com mais facilidade.', 'Facto. Uma revisão sobre a escuta no trabalho mostra que ser bem ouvido está associado a menos defensividade, mais abertura a mudar de opinião, mais confiança na chefia e melhor desempenho (Kluger & Itzchakov, 2022).'],
   ], j: [
     'Eu já disse «sim» a uma tarefa quando queria dizer «não».',
     'Eu já fiquei calado/a numa reunião e disse tudo depois, no corredor.',
@@ -421,9 +410,10 @@ const TEMAS = [
     ['O formador deve corrigir os erros na hora.', 'Depende da tarefa: o feedback imediato ajuda quem está a começar e em tarefas de procedimento. Em tarefas de fluência, como falar em público ou numa língua estrangeira, interromper pode prejudicar, e corrige-se no fim.'],
     ['Se foi fácil, não se aprendeu.', 'Algum esforço ajuda: Bjork chama «dificuldades desejáveis» às condições que tornam o estudo mais difícil no momento, como espaçar e testar, mas melhoram a memória a longo prazo. Dificuldade a mais, sem apoio, bloqueia.'],
   ], m: [
-    ['Cada pessoa aprende melhor no seu estilo: visual, auditivo ou cinestésico.', 'Não há provas de que ensinar no estilo preferido de cada pessoa melhore a aprendizagem (Pashler et al., 2008).'],
-    ['Lembramo-nos de 10 % do que lemos e de 90 % do que fazemos.', 'Nenhum estudo produziu estes números (Letrud & Hernes, 2018). Os números redondos são um sinal de alarme.'],
-    ['Aprende-se mais a fazer do que a ouvir.', 'Em 225 estudos, os métodos ativos baixaram as reprovações de 33,8 % para 21,8 % face à exposição (Freeman et al., 2014). O ensino explícito e estruturado também tem efeitos fortes (Hattie, 2023).'],
+    ['Cada pessoa aprende melhor à sua maneira: a ver, a ouvir ou a fazer.', 'Mito. É a ideia dos «estilos de aprendizagem» (visual, auditivo, cinestésico). Não há provas de que ensinar no estilo preferido de cada pessoa melhore a aprendizagem (Pashler et al., 2008).'],
+    ['Lembramo-nos de 10 % do que lemos e de 90 % do que fazemos.', 'Mito. Nenhum estudo produziu estes números (Letrud & Hernes, 2018). Os números redondos são um sinal de alarme.'],
+    ['Quando o professor acredita num aluno, o aluno aprende mais.', 'Facto, com um efeito modesto. Alunos apresentados aos professores como «promissores» progrediram mais (Rosenthal & Jacobson, 1968). As revisões posteriores confirmam o efeito, em geral pequeno, e mais forte em grupos estigmatizados ou quando a expectativa se forma cedo (Jussim & Harber, 2005).'],
+    ['Só 10 % do que se aprende numa formação chega a ser usado no trabalho.', 'Mito. Não há uma percentagem única. Em 150 organizações, os profissionais de formação estimaram que 62 % dos trabalhadores aplicam o que aprenderam logo a seguir, 44 % aos seis meses e 34 % ao fim de um ano (Saks & Belcourt, 2006). São estimativas, e os resultados mudam muito com a forma de medir (Blume et al., 2010).'],
   ], j: [
     'Eu já aprendi mais com um erro do que com um acerto.',
     'Eu já fui explicar uma coisa e percebi que afinal não a sabia bem.',
@@ -471,8 +461,8 @@ const TEMAS = [
     ['Num projeto educativo, o processo conta mais do que o produto final.', 'Na aprendizagem baseada em projetos, o produto final dá sentido ao trabalho, mas as aprendizagens acontecem durante o processo: pesquisar, decidir, errar e rever. Por isso se avaliam os dois.'],
     ['Divulgar os resultados é tão importante como alcançá-los.', 'Em programas financiados, como o Erasmus+, a disseminação dos resultados é uma obrigação e um critério de avaliação: o que se aprendeu deve chegar a quem o possa usar.'],
   ], m: [
-    ['Aprende-se mais com um projeto do que com aulas tradicionais.', 'Numa meta-análise de estudos que compararam a aprendizagem por projeto com o ensino tradicional, o efeito médio no rendimento académico foi de 0,71, a favor do projeto (Chen & Yang, 2019).'],
-    ['Num projeto, «fazer o melhor possível» motiva tanto como uma meta concreta.', 'Objetivos específicos e exigentes rendem mais do que «faz o teu melhor» (Locke & Latham, 2002).'],
+    ['Aprende-se mais com um projeto do que com aulas tradicionais.', 'Facto. Numa meta-análise de estudos que compararam a aprendizagem por projeto com o ensino tradicional, o efeito médio no rendimento académico foi de 0,71, a favor do projeto (Chen & Yang, 2019).'],
+    ['Dizer «faz o teu melhor» motiva tanto como dar um objetivo concreto.', 'Mito. Objetivos específicos e exigentes rendem mais do que «faz o teu melhor» (Locke & Latham, 2002).'],
   ], j: [
     'Eu já comecei um projeto com entusiasmo e deixei-o a meio.',
     'Eu já entreguei um trabalho no último minuto.',
@@ -522,8 +512,11 @@ const TEMAS = [
     ['Antes de uma conversa difícil, deve preparar-se o que se vai dizer.', 'Preparar ajuda: definir o objetivo da conversa, os factos concretos e o que se quer pedir. A comunicação não violenta (Rosenberg) propõe quatro passos: observação, sentimento, necessidade e pedido.'],
     ['Numa negociação, é melhor esconder o que realmente queremos.', 'Partilhar interesses e prioridades (não necessariamente o limite) é o que permite encontrar trocas vantajosas. Sem isso, é comum cada parte assumir que os interesses são opostos, mesmo quando não são: o viés do «bolo fixo».'],
   ], m: [
-    ['Um conflito é sempre mau para a equipa.', 'Uma primeira meta-análise encontrou efeitos negativos no desempenho (De Dreu & Weingart, 2003). Uma posterior mostrou que o conflito sobre a tarefa pode ajudar quando há confiança e não se mistura com o conflito pessoal (de Wit et al., 2012).'],
-    ['Numa negociação, quem cede depressa consegue os melhores acordos.', 'Os acordos que criam valor para os dois lados surgem quando as partes têm motivação cooperativa e, ao mesmo tempo, firmeza nos seus interesses. Ceder depressa não chega (De Dreu et al., 2000).'],
+    ['Um conflito é sempre mau para a equipa.', 'Mito. Uma primeira meta-análise encontrou efeitos negativos no desempenho (De Dreu & Weingart, 2003). Uma posterior mostrou que o conflito sobre a tarefa pode ajudar quando há confiança e não se mistura com o conflito pessoal (de Wit et al., 2012).'],
+    ['Numa negociação, quem cede depressa consegue os melhores acordos.', 'Mito. Os acordos que criam valor para os dois lados surgem quando as partes têm motivação cooperativa e, ao mesmo tempo, firmeza nos seus interesses. Ceder depressa não chega (De Dreu et al., 2000).'],
+    ['Na mediação, é o mediador que decide quem tem razão.', 'Mito. Na lei portuguesa, o mediador é um terceiro imparcial e independente, sem poder para impor uma decisão: são as partes que procuram, de forma voluntária, chegar a um acordo (Lei n.º 29/2013, artigo 2.º).'],
+    ['Um objetivo comum aproxima dois grupos rivais.', 'Facto. Num estudo clássico, dois grupos postos a competir passaram a evitar-se, mesmo em atividades agradáveis. A tensão só baixou quando lhes deram objetivos partilhados que precisavam da colaboração de todos (Sherif, 1958).'],
+    ['Bater numa almofada ajuda a passar a raiva.', 'Mito. Numa experiência, pessoas irritadas bateram num saco de boxe a pensar em quem as irritou. Ficaram mais zangadas e mais agressivas do que as que não fizeram nada (Bushman, 2002).'],
   ], j: [
     'Eu já cedi só para acabar com a discussão.',
     'Eu já percebi, a meio de uma discussão, que a outra pessoa tinha razão.',
@@ -542,7 +535,7 @@ const TEMAS = [
     ['O dinheiro é o que mais motiva.', 'Para Herzberg, o salário é um fator «higiénico»: quando é baixo ou injusto gera insatisfação, mas, por si só, não cria motivação duradoura. Essa vem do reconhecimento, da responsabilidade e do próprio trabalho.'],
     ['Um chefe não pode ser amigo da equipa.', 'A proximidade favorece a confiança, mas a chefia também avalia, distribui trabalho e decide. Tratar de forma desigual os membros da equipa (um «grupo de dentro» e um «de fora») é um risco estudado na teoria LMX.'],
     ['Para liderar é preciso ter um cargo.', 'Distingue-se a autoridade formal, que vem do cargo, da liderança informal, que vem da influência. French e Raven descreveram várias bases de poder; duas não dependem do cargo: a competência e a admiração dos outros.'],
-    ['Um bom líder trata todos da mesma maneira.', 'Tratar com as mesmas regras e o mesmo respeito é diferente de dar a todos o mesmo acompanhamento. A liderança situacional propõe ajustar o grau de orientação e de apoio à experiência de cada pessoa na tarefa.'],
+    ['Um bom líder trata todos da mesma maneira.', 'Tratar com as mesmas regras e o mesmo respeito é diferente de dar a todos o mesmo acompanhamento. A liderança situacional propõe ajustar o grau de orientação e de apoio à experiência de cada pessoa na tarefa. É a proposta de Hersey e Blanchard (1969), muito usada por ser intuitiva; os testes dão-lhe pouco apoio nas previsões concretas (Thompson & Vecchio, 2009).'],
     ['Delegar é perder o controlo.', 'Delegar é entregar a tarefa e a autoridade para a realizar, mantendo a responsabilidade final. Funciona com objetivos claros e pontos de acompanhamento combinados; sem eles, vira abandono ou microgestão.'],
     ['Mais vale um líder justo do que um líder simpático.', 'A perceção de justiça, na distribuição, nos processos e no trato, é das que mais se associam à confiança e ao compromisso das equipas (Colquitt et al., 2001). A simpatia sem justiça é vista como favoritismo.'],
     ['Um líder deve dar o exemplo em tudo.', 'Aprendemos muito por observação de modelos (Bandura). Quando o que a chefia diz e o que faz não coincidem, as pessoas guiam-se pelo que ela faz.'],
@@ -572,11 +565,9 @@ const TEMAS = [
     ['Um bom líder protege a equipa das pressões de cima.', 'Filtrar ruído e urgências desnecessárias protege o foco da equipa. Mas esconder informação relevante impede as pessoas de perceberem as prioridades: a fronteira está entre proteger e deixar às escuras.'],
     ['Quem lidera deve ser o último a falar numa reunião.', 'Quando a pessoa com mais autoridade fala primeiro, os outros tendem a alinhar com ela. Falar no fim, ou pedir opiniões por escrito antes da discussão, é uma técnica usada para reduzir esse efeito.'],
   ], m: [
-    ['Líder nasce-se.', 'A personalidade conta, mas de forma moderada (Judge et al., 2002), e a formação em liderança tem efeitos reais no comportamento e nos resultados (Lacerenza et al., 2017). A liderança treina-se.'],
-    ['O estilo de liderança deve adaptar-se à maturidade de cada pessoa.', 'É a proposta de Hersey e Blanchard (1969), muito usada por ser intuitiva. Os testes empíricos dão-lhe pouco apoio nas previsões concretas (Thompson & Vecchio, 2009). Serve como mapa de conversa, não como lei.'],
-    ['Os prémios são a melhor forma de criar gosto pelo trabalho.', 'O elogio verbal tende a aumentar a motivação intrínseca; as recompensas materiais esperadas e dependentes da tarefa tendem a diminuí-la (Deci et al., 1999).'],
-    ['Com um líder autoritário, a equipa trabalha mais.', 'Num estudo clássico com clubes de rapazes de 10 anos, no estilo autocrático surgiu mais agressividade ou apatia e o trabalho parava quando o líder saía. No democrático houve mais iniciativa e menos hostilidade (Lewin, Lippitt & White, 1939).'],
-    ['Quem confia na chefia compromete-se mais com o trabalho.', 'A confiança na chefia associa-se a mais satisfação, mais compromisso e mais comportamentos de cidadania organizacional (Dirks & Ferrin, 2002).'],
+    ['Líder nasce-se.', 'Mito. A personalidade conta, mas de forma moderada (Judge et al., 2002), e a formação em liderança tem efeitos reais no comportamento e nos resultados (Lacerenza et al., 2017). A liderança treina-se.'],
+    ['Os prémios são a melhor forma de criar gosto pelo trabalho.', 'Mito. O elogio verbal tende a aumentar a motivação intrínseca; as recompensas materiais esperadas e dependentes da tarefa tendem a diminuí-la (Deci et al., 1999).'],
+    ['Com um chefe autoritário, a equipa continua a trabalhar quando ele sai da sala.', 'Mito. Num estudo clássico com clubes de rapazes de 10 anos, no estilo autocrático surgiu mais agressividade ou apatia e o trabalho parava quando o líder saía. No democrático houve mais iniciativa e menos hostilidade (Lewin, Lippitt & White, 1939).'],
   ], j: [
     'Eu já tive um chefe que me fez gostar mais do trabalho.',
     'Eu já tive de liderar um grupo sem o ter pedido.',
@@ -598,7 +589,7 @@ const TEMAS = [
     ['As melhores equipas são as de pessoas parecidas.', 'As equipas homogéneas entendem-se mais depressa; as diversas demoram mais a alinhar, mas trazem mais perspetivas, o que ajuda em problemas complexos e criativos. O efeito depende de como a diferença é gerida.'],
     ['A maior parte das reuniões podia ser um e-mail.', 'As reuniões servem para discutir, decidir e alinhar; para apenas informar, a escrita costuma chegar. Agenda enviada antes, hora de fim e registo das decisões são as práticas mais associadas a reuniões úteis.'],
     ['Quanto maior a equipa, melhor o resultado.', 'À medida que o grupo cresce, o esforço de cada pessoa tende a diminuir: Ringelmann observou-o há mais de cem anos, com pessoas a puxar uma corda. Aumentam também as ligações que é preciso coordenar.'],
-    ['Pensar em grupo dá mais ideias do que pensar sozinho.', 'Em geral, não: as mesmas pessoas a pensar sozinhas, juntando as ideias no fim, produzem mais do que em grupo, onde se espera pela vez e se receia o julgamento (Diehl & Stroebe, 1987). Daí técnicas como o brainwriting.'],
+    ['Pensar em grupo dá mais ideias do que pensar sozinho.', 'Em geral, não: as mesmas pessoas a pensar sozinhas, juntando as ideias no fim, produzem mais do que em grupo, sobretudo porque em grupo se espera pela vez de falar e as ideias perdem-se (Diehl & Stroebe, 1987). Daí técnicas como o brainwriting.'],
     ['Os melhores amigos fazem as melhores equipas.', 'As equipas de amigos comunicam com mais facilidade e apoiam-se mais, o que pode ajudar o desempenho. O risco é evitarem discordar ou exigir uns dos outros, para proteger a amizade.'],
     ['Numa equipa, cada um deve ter um papel fixo.', 'Belbin identificou nove papéis de equipa (por exemplo, quem gera ideias, quem coordena, quem finaliza). A proposta não é fixar as pessoas em papéis, mas garantir que os papéis necessários estão cobertos.'],
     ['O sucesso é da equipa; o erro é de quem o cometeu.', 'Áreas como a aviação e a saúde adotaram outra lógica: a maioria dos erros resulta de falhas do sistema, e não só da pessoa. Analisar o erro sem procurar culpados faz com que mais erros sejam comunicados.'],
@@ -624,10 +615,10 @@ const TEMAS = [
     ['O que se diz na equipa fica na equipa.', 'A confidencialidade interna facilita falar de erros e de dúvidas. Tem limites: situações de assédio, de risco para a segurança ou de ilegalidade devem ser comunicadas pelos canais próprios.'],
     ['Sem prazos apertados, uma equipa não rende.', 'A relação entre pressão e desempenho costuma ser descrita como um U invertido (lei de Yerkes-Dodson): pouca pressão desmobiliza, pressão a mais prejudica, sobretudo em tarefas complexas.'],
   ], m: [
-    ['Errar à frente dos colegas tira credibilidade.', 'Nas equipas onde se pode perguntar, discordar e errar sem ser humilhado (segurança psicológica), aprende-se mais e o desempenho é melhor (Edmondson, 1999).'],
-    ['Uma boa equipa faz-se juntando os melhores talentos.', 'A partir do estudo de equipas reais, Hackman (2002) concluiu que o desempenho depende menos do talento individual e mais das condições criadas à volta da equipa: uma direção clara, uma estrutura que facilite o trabalho e um contexto de apoio.'],
-    ['Numa equipa nova, o conflito é sinal de que algo está mal.', 'Tuckman (1965) descreveu quatro fases de um grupo: formação, conflito, normalização e desempenho. O conflito numa equipa nova é esperado; o que importa é como a equipa o atravessa.'],
-    ['Onde há confiança entre colegas, há mais ajuda e melhores resultados.', 'Uma meta-análise confirmou que a confiança se associa a mais cooperação, mais comportamentos de ajuda e melhor desempenho (Colquitt et al., 2007).'],
+    ['As equipas onde se pode admitir um erro sem medo aprendem mais.', 'Facto. Nas equipas onde se pode perguntar, discordar e errar sem ser humilhado (segurança psicológica), aprende-se mais e o desempenho é melhor (Edmondson, 1999).'],
+    ['Uma boa equipa faz-se juntando os melhores talentos.', 'Mito. A partir do estudo de equipas reais, Hackman (2002) concluiu que o desempenho depende menos do talento individual e mais das condições criadas à volta da equipa: uma direção clara, uma estrutura que facilite o trabalho e um contexto de apoio.'],
+    ['Numa equipa nova, o conflito é sinal de que algo está mal.', 'Mito, segundo o modelo de Tuckman (1965), que descreve quatro fases de um grupo: formação, conflito, normalização e desempenho. O conflito numa equipa nova é esperado; o que importa é como a equipa o atravessa.'],
+    ['Em grupo, cada pessoa esforça-se menos do que sozinha.', 'Facto. Em duas experiências, pessoas a bater palmas e a gritar esforçaram-se bastante menos em grupo do que sozinhas. Os autores chamaram-lhe preguiça social (Latané et al., 1979).'],
   ], j: [
     'Eu já acabei por fazer, sem ajuda, um trabalho que era de grupo.',
     'Eu já admiti um erro à frente da equipa.',
@@ -675,10 +666,11 @@ const TEMAS = [
     ['É melhor prometer menos e entregar mais.', 'A satisfação depende da diferença entre o que se esperava e o que se recebeu (modelo da desconfirmação das expectativas, de Oliver). Uma promessa não cumprida pesa mais do que uma boa surpresa.'],
     ['Quem atende ao público é a cara da organização.', 'Jan Carlzon, da companhia aérea SAS, chamou «momentos da verdade» a cada contacto entre um cliente e um funcionário: é nesses instantes, e não na publicidade, que o cliente forma a imagem da empresa.'],
     ['Não se deve discutir com um cliente, mesmo quando ele não tem razão.', 'Contrariar diretamente tende a pôr o cliente na defensiva. Uma técnica comum é reconhecer o ponto de vista («compreendo que tenha ficado com essa ideia») e só depois apresentar os factos, evitando o «mas».'],
+    ['Dizer «não se preocupe» tranquiliza o cliente.', 'Pedir para não pensar numa coisa torna-a mais presente (Wegner et al., 1987), e, ao ler uma negação, começamos por imaginar a situação negada e só depois a corrigimos (Kaup et al., 2006). É de esperar, por isso, que «não se preocupe» ponha a preocupação à frente, embora nenhum destes estudos tenha testado a frase.'],
   ], m: [
-    ['O cliente fica mais satisfeito com uma resposta concreta do que com uma resposta simpática mas vaga.', 'Em interações reais de apoio ao cliente, respostas com linguagem mais concreta (nomear o produto, o dia, a ação) deixaram os clientes mais satisfeitos, porque mostram que o atendedor ouviu (Packard & Berger, 2021).'],
-    ['Dizer «nós tratamos disto» soa melhor ao cliente do que «eu trato disto».', 'Quando o atendedor fala na primeira pessoa («eu trato disto»), os clientes sentem mais empatia e iniciativa do que com «nós» (Packard et al., 2018).'],
-    ['Dizer «não se preocupe» tranquiliza o cliente.', 'Pedir para não pensar numa coisa torna-a mais presente (Wegner et al., 1987). A frase negativa dá mais trabalho e põe a imagem errada à frente: «não se preocupe» chama a preocupação.'],
+    ['O cliente prefere uma resposta concreta a uma resposta simpática mas vaga.', 'Facto. Em interações reais de apoio ao cliente, respostas com linguagem mais concreta (nomear o produto, o dia, a ação) deixaram os clientes mais satisfeitos, porque mostram que o atendedor ouviu (Packard & Berger, 2021).'],
+    ['Dizer «nós tratamos disto» soa melhor ao cliente do que «eu trato disto».', 'Mito. Quando o atendedor fala na primeira pessoa («eu trato disto»), os clientes sentem mais empatia e iniciativa do que com «nós» (Packard et al., 2018).'],
+    ['Ao telefone, o cliente percebe se estamos a sorrir.', 'Facto. Tartter (1980) gravou pessoas a ler as mesmas palavras a sorrir e sem sorrir, e quem ouvia reconheceu as versões a sorrir acima do acaso: o sorriso muda o som da voz. Os ouvintes distinguem até tipos diferentes de sorriso só pela voz (Drahota et al., 2008).'],
   ], j: [
     'Eu já respondi mal a um cliente por estar num dia pior.',
     'Eu já disse «isso não é comigo» só para me livrar.',
@@ -724,9 +716,10 @@ const TEMAS = [
     ['Num processo de seleção, a aparência não devia contar.', 'Há um efeito conhecido como halo: uma característica positiva, como a boa aparência, leva a avaliar melhor outras qualidades da pessoa. As entrevistas estruturadas, com as mesmas perguntas e critérios para todos, reduzem-no.'],
     ['Quem não tem nada a esconder não precisa de privacidade.', 'A proteção de dados é um direito fundamental na União Europeia, haja ou não algo a esconder. O RGPD exige, por exemplo, que os dados sejam recolhidos para fins determinados e apenas na medida do necessário.'],
   ], m: [
-    ['O contacto entre pessoas de grupos diferentes reduz o preconceito.', 'Uma meta-análise de 515 estudos confirmou que o contacto entre grupos reduz o preconceito, e mais ainda quando há igualdade de estatuto, objetivos comuns, cooperação e apoio das instituições (Pettigrew & Tropp, 2006).'],
-    ['Os valores mudam por completo de cultura para cultura.', 'A teoria de Schwartz (1992), testada em dezenas de países, identifica dez valores reconhecidos em praticamente todas as culturas. O que distingue pessoas e culturas é a ordem em que os põem.'],
-    ['As falhas éticas no trabalho vêm de quem decide fazer mal.', 'Rest (1986) descreveu quatro passos do comportamento moral; o primeiro é perceber que a situação tem uma dimensão ética. Muitas falhas no trabalho acontecem logo aí, sem que ninguém decida fazer mal.'],
+    ['Conviver com pessoas diferentes de nós reduz o preconceito.', 'Facto. Uma meta-análise de 515 estudos confirmou que o contacto entre grupos reduz o preconceito, e mais ainda quando há igualdade de estatuto, objetivos comuns, cooperação e apoio das instituições (Pettigrew & Tropp, 2006).'],
+    ['Cada cultura tem valores completamente diferentes.', 'Mito. A teoria de Schwartz (1992), testada em dezenas de países, identifica dez valores reconhecidos em praticamente todas as culturas. O que distingue pessoas e culturas é a ordem em que os põem.'],
+    ['Quem faz uma coisa errada no trabalho sabe que a está a fazer.', 'Mito. Rest (1986) descreveu quatro passos do comportamento moral; o primeiro é perceber que a situação tem uma dimensão ética. Muitas falhas no trabalho acontecem logo aí, sem que ninguém decida fazer mal.'],
+    ['Basta dividir pessoas em duas equipas, por um motivo qualquer, para cada uma puxar pela sua.', 'Facto. Tajfel (1970) dividiu jovens em grupos por um critério irrelevante: a preferência por um de dois pintores. Mesmo sem se conhecerem, favoreceram de forma sistemática os do próprio grupo. Basta uma fronteira entre «nós» e «eles».'],
   ], j: [
     'Eu já cumpri uma regra com a qual não concordava.',
     'Eu já defendi alguém que não estava presente.',
@@ -748,9 +741,9 @@ const FECHO = {   // pergunta de fecho quando a ronda mistura temas
   c: 'Em que afirmação foi mais difícil escolher um lado? Porquê?',
   m: 'Que ideia vamos deixar de repetir a partir de hoje?',
   j: 'O que têm em comum as situações em que quase toda a gente disse «eu já»?',
-  x: 'Que afirmação dividiu mais a sala? Porquê?',
+  x: 'Que afirmação dividiu mais a sala? Porquê?',   // quando a ronda junta mais do que um jogo
 };
-const tipos = m => m === 'x' ? ['j', 'c', 'm'] : [m];   // «Tudo misturado» junta os três jogos, por esta ordem
+const tipos = () => ['j', 'c', 'm'].filter(k => document.querySelector(`[name=modo][value=${k}]`).checked);   // jogos escolhidos; juntos, entram à vez por esta ordem
 const CHAVE = 'de-que-lado:minhas';
 
 // Autoverificação: nada repetido, todos os temas com os quatro montes e a pergunta de fecho,
@@ -758,7 +751,8 @@ const CHAVE = 'de-que-lado:minhas';
 const texto = f => [].concat(f)[0];
 const todas = TEMAS.flatMap(t => [...t.c, ...t.m, ...t.j, ...t.s]).map(texto);
 console.assert(new Set(todas).size === todas.length && TEMAS.every(t => t.f && t.c.length && t.m.length && t.j.length
-  && [...t.j, ...t.s].every(f => f.startsWith('Eu já ')) && [...t.c, ...t.m].every(f => Array.isArray(f) && f.length === 2 && f[1])), 'afirmações repetidas, em falta ou sem nota');
+  && [...t.j, ...t.s].every(f => f.startsWith('Eu já ')) && [...t.c, ...t.m].every(f => Array.isArray(f) && f.length === 2 && f[1])
+  && t.m.every(f => /^(Facto|Mito|Em parte)[,.]/.test(f[1]))), 'afirmações repetidas, em falta, sem nota ou sem veredicto');
 
 const $ = id => document.getElementById(id);
 let fila = [], i = 0, fecho = '';
@@ -766,7 +760,6 @@ let fila = [], i = 0, fecho = '';
 $('temas').innerHTML = [...TEMAS, { n: 'As minhas' }].map((t, k) => `<label class="pil"><input type="checkbox" value="${k}"><span>${t.n}</span></label>`).join('');
 try { $('minhas').value = localStorage.getItem(CHAVE) || ''; } catch (e) {}
 
-const modo = () => document.querySelector('[name=modo]:checked').value;
 const quantas = () => +document.querySelector('[name=n]:checked').value;   // 0 = todas
 function minhas() {   // o que a formadora escreveu: «Eu já…» vai para um jogo, o resto para o outro
   const l = $('minhas').value.split('\n').map(x => x.trim()).filter(Boolean);
@@ -774,21 +767,21 @@ function minhas() {   // o que a formadora escreveu: «Eu já…» vai para um j
   return { n: 'As minhas', c: l.filter(x => !eJa(x)), m: [], j: l.filter(eJa), s: [] };
 }
 const monte = (t, k) => k === 'j' && $('delicadas').checked ? [...t.j, ...t.s] : t[k];
-const cabem = (t, m) => tipos(m).reduce((s, k) => s + monte(t, k).length, 0);   // quantas afirmações o tema tem para este jogo
+const cabem = t => tipos().reduce((s, k) => s + monte(t, k).length, 0);   // quantas afirmações o tema tem para os jogos escolhidos
 function escolhidos() {
-  const todos = [...TEMAS, minhas()], m = modo();
+  const todos = [...TEMAS, minhas()];
   const marcados = [...document.querySelectorAll('#temas input:checked')].map(x => todos[x.value]);
-  return (marcados.length ? marcados : todos).filter(t => cabem(t, m));
+  return (marcados.length ? marcados : todos).filter(t => cabem(t));
 }
 function atualizar() {
-  const m = modo(), chip = $('temas').lastElementChild;   // o tema «As minhas» só aparece se houver afirmações para este jogo
-  chip.hidden = !cabem(minhas(), m);
+  const ks = tipos(), chip = $('temas').lastElementChild;   // o tema «As minhas» só aparece se houver afirmações para estes jogos
+  chip.hidden = !cabem(minhas());
   if (chip.hidden) chip.firstElementChild.checked = false;
-  $('opMeio').hidden = m === 'j';
-  $('opDelicadas').hidden = !tipos(m).includes('j');
-  $('opMeio').lastElementChild.textContent = 'Com ' + tipos(m).filter(k => MEIO[k]).map(k => '«' + MEIO[k] + '»').join(' ou ') + ' ao meio';
-  const total = escolhidos().reduce((s, t) => s + cabem(t, m), 0), n = quantas();
-  $('conta').textContent = (n ? Math.min(n, total) + ' de ' : '') + total + (total === 1 ? ' afirmação' : ' afirmações');
+  $('opMeio').hidden = !ks.some(k => MEIO[k]);
+  $('opDelicadas').hidden = !ks.includes('j');
+  $('opMeio').lastElementChild.textContent = 'Com ' + ks.filter(k => MEIO[k]).map(k => '«' + MEIO[k] + '»').join(' ou ') + ' ao meio';
+  const total = escolhidos().reduce((s, t) => s + cabem(t), 0), n = quantas();
+  $('conta').textContent = !ks.length ? 'Escolhe pelo menos um jogo' : (n ? Math.min(n, total) + ' de ' : '') + total + (total === 1 ? ' afirmação' : ' afirmações');
   $('comecar').disabled = !total;
 }
 $('inicio').addEventListener('change', atualizar);
@@ -814,7 +807,7 @@ function abrirNota(sim) {
 const calmo = matchMedia('(prefers-reduced-motion: reduce)');
 function mostrar(d = 0) {   // d: 1 avançou, -1 recuou, 0 sem animação
   const a = fila[i], mexe = d && !calmo.matches, velha = mexe && $('notacx').hidden && $('frase').cloneNode(true);
-  if (a) {   // os lados e o nome da nota vão com o tipo da afirmação: no «Tudo misturado» mudam a meio da ronda
+  if (a) {   // os lados e o nome da nota vão com o tipo da afirmação: com vários jogos juntos, mudam a meio da ronda
     const [esq, dir] = LADOS[a.k], mudam = mexe && $('rotE').textContent !== esq;
     $('rotE').textContent = esq;
     $('rotD').textContent = dir;
@@ -851,18 +844,27 @@ function passo(d) {
   const j = Math.max(0, Math.min(fila.length, i + d));
   if (j !== i) { i = j; mostrar(d); }
 }
-$('comecar').onclick = () => {
-  const m = modo(), temas = escolhidos(), n = quantas() || Infinity;
-  const listas = tipos(m).map(k => {   // por tipo de jogo, uma de cada tema à vez, para a ronda curta ficar repartida pelos temas
+function ronda(temas, ks, n) {
+  const listas = ks.map(k => {   // por jogo, uma de cada tema à vez, para a ronda curta ficar repartida pelos temas
     const montes = temas.map(t => baralhar(monte(t, k).map(f => ({ t: t.n, k, f: texto(f), nota: [].concat(f)[1] })))), l = [];
     for (let p = 0; montes.some(x => x[p]); p++) for (const x of baralhar(montes.slice())) if (x[p]) l.push(x[p]);
     return l;
   });
-  fila = [];
-  for (let p = 0; fila.length < n && listas.some(l => l[p]); p++) for (const l of listas) if (l[p] && fila.length < n) fila.push(l[p]);
-  console.assert(fila.length === Math.min(n, listas.flat().length), 'ronda incompleta');
-  if (m !== 'x') baralhar(fila);   // no «Tudo misturado» os jogos ficam à vez: eu já, concordo ou discordo, mito ou facto
-  fecho = temas.length === 1 && temas[0].f || FECHO[m];
+  const r = [];
+  for (let p = 0; r.length < n && listas.some(l => l[p]); p++) for (const l of listas) if (l[p] && r.length < n) r.push(l[p]);
+  return ks.length > 1 ? r : baralhar(r);   // com vários jogos ficam à vez: eu já, concordo ou discordo, mito ou facto
+}
+$('comecar').onclick = () => {
+  const ks = tipos(), temas = escolhidos(), n = quantas() || Infinity;
+  const qg = temas.find(t => t.n === 'Quebra-gelo'), outros = temas.filter(t => t !== qg);
+  if (qg && outros.length) {   // o Quebra-gelo abre a ronda (a maior parte) e tem as 2 últimas; os outros temas ficam no meio
+    const q = ronda([qg], ks, Infinity);   // pelo menos 3 + 2 dele, sem passar de 2/3 da ronda
+    const meio = ronda(outros, ks, n - (n === Infinity ? q.length : Math.min(q.length, Math.max(5, Math.round(n / temas.length)), n - Math.ceil(n / 3))));
+    const nq = Math.min(q.length, n - meio.length);   // se os outros temas não chegarem, o Quebra-gelo completa a ronda
+    fila = [...q.slice(2, nq), ...meio, ...q.slice(0, 2)];
+  } else fila = ronda(temas, ks, n);
+  console.assert(fila.length === Math.min(n, temas.reduce((s, t) => s + cabem(t), 0)), 'ronda incompleta');
+  fecho = temas.length === 1 && temas[0].f || FECHO[ks.length > 1 ? 'x' : ks[0]];
   i = 0;
   $('inicio').hidden = true;
   $('jogo').hidden = false;
