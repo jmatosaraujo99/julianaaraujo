@@ -85,6 +85,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://julianaaraujo.pt/impostor.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://julianaaraujo.pt/bolinho-da-sorte.html</loc>
     <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
