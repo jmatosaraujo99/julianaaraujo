@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<!--
+  O Temporizador — julianaaraujo.pt
+  Criação original de Juliana Araújo. Copyright (c) 2026. Todos os direitos reservados.
+  Uso livre em sessões de formação e aulas. Não é permitido copiar, republicar
+  ou redistribuir este código nem as músicas sem autorização escrita.
+-->
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Temporizador: contagem decrescente com música | Juliana Araújo</title>
+<meta name="description" content="Temporizador gratuito para projetar na formação: números enormes, música de pressão, de contagem final ou calma, e uma janela pequena que fica por cima do PowerPoint.">
+<link rel="canonical" href="https://julianaaraujo.pt/temporizador.html">
+<meta property="og:title" content="O Temporizador: contagem decrescente com música | Juliana Araújo">
+<meta property="og:description" content="Temporizador gratuito para projetar na formação: números enormes, música de pressão, de contagem final ou calma, e uma janela pequena que fica por cima do PowerPoint.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://julianaaraujo.pt/temporizador.html">
+<meta property="og:site_name" content="Juliana Araújo">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:image" content="https://julianaaraujo.pt/media/og-cartao.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Juliana Araújo, formadora certificada e Learning Designer — cartão com fundo cobalto e o endereço julianaaraujo.pt.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="O Temporizador: contagem decrescente com música | Juliana Araújo">
+<meta name="twitter:description" content="Temporizador gratuito para projetar na formação: números enormes, música de pressão, de contagem final ou calma, e uma janela pequena que fica por cima do PowerPoint.">
+<meta name="twitter:image" content="https://julianaaraujo.pt/media/og-cartao.jpg">
+<meta name="twitter:image:alt" content="Juliana Araújo, formadora certificada e Learning Designer — cartão com fundo cobalto e o endereço julianaaraujo.pt.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"O Temporizador","applicationCategory":"EducationalApplication","operatingSystem":"Browser","inLanguage":"pt-PT","url":"https://julianaaraujo.pt/temporizador.html","description":"Temporizador para projetar na formação e na sala de aula: contagem decrescente com números enormes, quatro músicas originais, sinal sonoro no fim e uma janela pequena que fica por cima das outras.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Juliana Araújo","url":"https://julianaaraujo.pt/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://julianaaraujo.pt/"},{"@type":"ListItem","position":2,"name":"Recursos","item":"https://julianaaraujo.pt/recursos.html"},{"@type":"ListItem","position":3,"name":"O Temporizador","item":"https://julianaaraujo.pt/temporizador.html"}]}</script>
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css?v=20260915">
+<style>
+/* Esta folha também é copiada para a janela pequena (abrirMini), por isso serve as duas. */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--creme);color:var(--preto);font-family:var(--fonte-corpo);-webkit-font-smoothing:antialiased}
+.etiqueta,legend,summary{font-family:var(--fonte-etiqueta);font-size:12px;letter-spacing:var(--ls-etiqueta);text-transform:uppercase;color:var(--cinza-forte)}
+button,.pil span,select{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--linha-preta);background:transparent;color:inherit;font:500 15px var(--fonte-etiqueta);cursor:pointer;white-space:nowrap}
+button:disabled{opacity:.35;cursor:default}
+.azul{background:var(--cobalto);color:var(--creme);border-color:transparent}
+a{color:inherit;text-underline-offset:.2em;display:inline-block;padding:15px 0;margin:-15px 0} /* alvo de toque de 44px sem mexer no alinhamento */
+:focus-visible,.pil input:focus-visible+span{outline:3px solid var(--foco,var(--cobalto));outline-offset:2px}
+
+/* --- Escolher o tempo e a música --- */
+#inicio{min-height:100%;max-width:1500px;margin:0 auto;padding:clamp(20px,calc(2.6 * var(--fluido)),48px) clamp(20px,calc(3 * var(--fluido)),56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(24px,calc(4 * var(--fluido)),72px);align-content:center;align-items:center}
+.escolhas{display:grid;gap:clamp(14px,calc(1.5 * var(--fluido)),24px)}
+h1{margin:6px 0 0;font:400 clamp(38px,calc(5 * var(--fluido)),84px)/.98 var(--fonte-display);letter-spacing:var(--ls-display);text-transform:uppercase;color:var(--cobalto)}
+.sub{margin:0;font-size:clamp(17px,calc(1.5 * var(--fluido)),22px);max-width:30em}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;margin-bottom:8px}
+.linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pil{position:relative}
+.pil input{position:absolute;opacity:0;inset:0;margin:0}
+.pil input:checked+span{background:var(--cobalto);color:var(--creme);border-color:transparent}
+.medida{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.medida input{width:64px;min-height:44px;padding:0 10px;border:1px solid var(--linha-preta);border-radius:14px;background:#FBFAF7;color:inherit;font:500 17px var(--fonte-etiqueta);text-align:center}
+.ajuda{margin:8px 0 0;font-size:15px;line-height:1.45;color:var(--cinza-forte);max-width:38em}
+.volume{display:inline-flex;align-items:center;gap:10px;font:500 15px var(--fonte-etiqueta)}
+input[type=range]{width:140px;min-height:44px;accent-color:var(--cobalto);cursor:pointer}
+#comecar{min-height:56px;padding:0 36px;font-size:18px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}
+summary::after{content:"+";font-size:20px;line-height:1;color:var(--cobalto)}
+[open]>summary::after{content:"–"}
+details ul{margin:0;padding-left:1.2em;font-size:15px;line-height:1.55;max-width:44em}
+details li{margin-bottom:6px}
+kbd{font:600 12.5px/1 var(--fonte-etiqueta);border:1px solid var(--linha-preta);border-bottom-width:2px;border-radius:5px;padding:2px 6px}
+.direitos{margin:0;font-size:13px;line-height:1.5;color:var(--cinza-forte);max-width:60em}
+#amostra{aspect-ratio:16/10;border-radius:18px}
+.largo{grid-column:1/-1;display:grid;gap:10px}
+@media (max-width:860px){
+  #inicio{grid-template-columns:minmax(0,1fr);align-content:start}
+  #amostra{display:none}
+}
+
+/* --- O visor: os números repetem-se em duas faces de cores trocadas. A de cima («agua») é
+       cortada à altura do tempo que falta, e os números mudam de cor onde a linha passa. --- */
+@property --volta{syntax:'<angle>';inherits:false;initial-value:360deg}
+.visor{--fundo:var(--creme);--tinta:var(--cobalto);position:relative;container-type:size;overflow:hidden;min-height:0}
+.visor[data-fase=aperto]{--fundo:var(--preto);--tinta:var(--acento-amarelo)}
+.visor[data-fase=final],.visor[data-fase=fim]{--fundo:var(--preto);--tinta:var(--acento-coral)}
+.face{position:absolute;inset:0;display:grid;place-items:center;background:var(--fundo);color:var(--tinta)}
+.agua{background:var(--tinta);color:var(--fundo);clip-path:inset(calc(100% - var(--nivel,100) * 1%) 0 0 0)}
+.final .agua{clip-path:none;-webkit-mask-image:conic-gradient(#000 var(--volta),transparent 0);mask-image:conic-gradient(#000 var(--volta),transparent 0)}
+.n{display:flex;font:400 min(calc(94cqw / var(--c,2)),86cqh)/1 var(--fonte-display)}
+.n span{width:.49em;text-align:center}
+.n i{font-style:normal;width:.25em;text-align:center}
+.final .n{font-size:min(calc(94cqw / var(--c,2)),106cqh)}
+.n.frase{display:block;text-align:center;text-transform:uppercase;font-size:min(27cqw,40cqh);line-height:1.12}
+.sinal{position:absolute;top:3cqh;left:0;right:0;margin:0;text-align:center;font:600 max(12px,min(6cqh,4cqw))/1.1 var(--fonte-etiqueta);letter-spacing:var(--ls-etiqueta);text-transform:uppercase}
+.parado .n{opacity:.5}
+
+/* --- O ecrã para projetar --- */
+#palco{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100vh;height:100svh}
+.barra{--foco:var(--acento-amarelo);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px clamp(10px,calc(1.4 * var(--fluido)),24px);background:var(--preto);color:var(--creme)}
+.barra button,.barra select{border-color:var(--linha-creme)}
+.barra select{background:var(--preto)}
+.barra .azul{border-color:transparent;min-width:112px;justify-content:center}
+.barra input[type=range]{width:100px;accent-color:var(--creme)}
+.esp{flex:1}
+@media (max-width:860px){
+  .barra{justify-content:center}
+  .barra .esp{display:none}
+  .barra button,.barra select{padding:0 14px}
+}
+@media (max-width:640px){.barra [data-vol],#pequena{display:none}} /* no telemóvel há teclas de volume e não há janelas */
+
+/* --- A janela pequena --- */
+.mini{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100vh;overflow:hidden;background:var(--preto)}
+.mini .barra{flex-wrap:nowrap;justify-content:center;padding:6px}
+.mini .barra button{min-height:32px;padding:0 14px;font-size:13px}
+.mini .barra .azul{min-width:92px}
+@media (max-height:120px){.mini .barra{display:none}}
+
+@media (hover:hover){
+  #inicio button:not(.azul):hover,.pil:hover input:not(:checked)+span{background:var(--areia)}
+  .barra button:not(.azul):hover{background:rgba(242,239,234,.16)}
+}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){
+  button,.pil span{transition:background-color .18s,color .18s,border-color .18s,transform .12s}
+  button:not(:disabled):active,.pil:active span{transform:scale(.96)}
+  .agua{transition:clip-path .12s linear}
+  .acabou .agua{animation:acabou 3.2s ease-out}
+  .acabou .frase{animation:entra .5s cubic-bezier(.2,1.4,.4,1) backwards}
+}
+@keyframes acabou{0%,40%,80%{background-color:var(--acento-amarelo)}20%,60%{background-color:var(--creme)}100%{background-color:var(--tinta)}}
+@keyframes entra{from{transform:scale(.4);opacity:0}}
+</style>
+</head>
+<body>
+
+<form id="inicio">
+  <div class="escolhas">
+    <div>
+      <span class="etiqueta">Ferramenta de sala · <a href="recursos.html">Juliana Araújo</a></span>
+      <h1>O Temporizador</h1>
+    </div>
+    <p class="sub">Escolhe o tempo e a música. A sala vê o tempo a descer.</p>
+    <fieldset>
+      <legend>Tempo</legend>
+      <div class="linha">
+        <label class="pil"><input type="radio" name="t" value="1"><span>1 min</span></label>
+        <label class="pil"><input type="radio" name="t" value="2"><span>2 min</span></label>
+        <label class="pil"><input type="radio" name="t" value="3"><span>3 min</span></label>
+        <label class="pil"><input type="radio" name="t" value="5" checked><span>5 min</span></label>
+        <label class="pil"><input type="radio" name="t" value="10"><span>10 min</span></label>
+        <label class="pil"><input type="radio" name="t" value="15"><span>15 min</span></label>
+        <label class="pil"><input type="radio" name="t" value="" id="outro"><span>À medida</span></label>
+        <span class="medida" id="medida" hidden>
+          <input type="number" inputmode="numeric" id="min" min="0" max="99" value="7" aria-label="Minutos"> min
+          <input type="number" inputmode="numeric" id="seg" min="0" max="59" value="30" aria-label="Segundos"> s
+        </span>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Música</legend>
+      <div class="linha" id="musicas"></div>
+      <p class="ajuda" id="descricao" aria-live="polite"></p>
+    </fieldset>
+    <div class="linha">
+      <button id="comecar" class="azul">Começar</button>
+      <label class="volume">Volume <input type="range" min="0" max="100" value="70" data-vol></label>
+    </div>
+  </div>
+  <div class="visor" id="amostra" aria-hidden="true"></div>
+  <div class="largo">
+    <details>
+      <summary>Como se usa</summary>
+      <ul>
+        <li><b>Janela pequena:</b> carrega no botão com o tempo a contar e muda para o PowerPoint. No Chrome e no Edge, a janelinha fica por cima de tudo. Arrasta-a para o canto que quiseres e deixa este separador aberto. Com a Vista de Apresentador, arrasta-a para o ecrã que a sala vê. Nos outros navegadores abre-se uma janela normal, que pode ficar tapada.</li>
+        <li><b>Teclas:</b> a barra de espaços pausa e continua, <kbd>R</kbd> recomeça, <kbd>M</kbd> liga e desliga o som, <kbd>P</kbd> abre a janela pequena e <kbd>F</kbd> põe em ecrã inteiro.</li>
+        <li><b>Som:</b> nos últimos dez segundos ouve-se um sinal por segundo, e no fim outro mais forte, mesmo com «Sem música». Para não se ouvir nada, carrega em «Som» ou na tecla <kbd>M</kbd>.</li>
+        <li><b>Músicas:</b> são originais, feitas para esta ferramenta. Podes mudar de música com o tempo a contar.</li>
+      </ul>
+    </details>
+    <p class="direitos">© 2026 Juliana Araújo. Podes usar o temporizador nas tuas sessões e aulas e partilhar a ligação para esta página. Não é permitido copiar o código nem as músicas. <a href="recursos.html">Mais ferramentas de sala</a></p>
+  </div>
+</form>
+
+<main id="palco" hidden>
+  <div class="visor" id="grande" aria-hidden="true"></div>
+  <div class="barra">
+    <button id="pausa" class="azul">Pausar</button>
+    <button id="recomecar">Recomeçar</button>
+    <span class="esp"></span>
+    <select id="musica" aria-label="Música"></select>
+    <button id="mudo" aria-pressed="false">Som ligado</button>
+    <input type="range" min="0" max="100" value="70" data-vol aria-label="Volume">
+    <span class="esp"></span>
+    <button id="pequena">Janela pequena</button>
+    <button id="ecra">Ecrã inteiro</button>
+    <button id="mudar">Mudar o tempo</button>
+  </div>
+  <span class="so-leitor" role="timer" id="leitor"></span>
+  <span class="so-leitor" role="status" id="estado"></span>
+</main>
+
+<script id="relogio-logica">
+/* A lógica do tempo, sem página nem som, para o teste: _testes/temporizador.test.mjs
+   Guarda a hora a que acaba e subtrai: um separador escondido ou atrasado não altera o resultado. */
+globalThis.RELOGIO = {
+  criar(agora) {
+    let total = 0, resto = 0, fim = null;
+    const r = {
+      get total() { return total; },
+      get aCorrer() { return fim !== null; },
+      resto: () => fim === null ? resto : Math.max(0, fim - agora()),
+      definir(ms) { total = resto = ms; fim = null; },
+      iniciar() { if (fim === null && resto > 0) fim = agora() + resto; },
+      pausar() { resto = r.resto(); fim = null; },
+      recomecar() { r.definir(total); r.iniciar(); }
+    };
+    return r;
+  },
+  // minutos e segundos escritos à mão → milissegundos, entre 0 e 99:59
+  medida(min, seg) {
+    const inteiro = (v, max) => Math.min(max, Math.max(0, Math.floor(Number(v)) || 0));
+    return (inteiro(min, 99) * 60 + inteiro(seg, 59)) * 1000;
+  },
+  // quanto dura a parte tensa: o último minuto, ou 40 % do tempo quando ele é curto
+  aperto: total => Math.min(60000, total * .4),
+  fase(resto, total) {
+    return resto <= 0 ? 'fim' : resto <= 10000 ? 'final' : resto <= RELOGIO.aperto(total) ? 'aperto' : 'calma';
+  },
+  // 5:00 no início e 0:01 até ao último instante; nos dez segundos finais só o número
+  texto(resto) {
+    const s = Math.ceil(resto / 1000);
+    return s <= 10 ? String(s) : Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+};
+</script>
+
+<script>
+/* ---------- Som ------------------------------------------------------------
+   Tudo feito aqui com Web Audio. As quatro músicas são originais. Contam-se os passos que FALTAM
+   para o fim (k), nunca os que passaram: assim a música continua no sítio certo depois de uma
+   pausa e acaba sempre em cheio no zero. A frase de 16 segundos repete-se com arranjos diferentes
+   (volta), para 15 minutos não serem sempre iguais. «q» vai de 0 a 1 à medida que o tempo aperta. */
+const PASSO = .125, FRASE = 128;
+const daQui = k => (FRASE - k % FRASE) % FRASE;             // posição dentro da frase, 0 a 127
+const volta = k => Math.floor((k - 1) / FRASE);            // 0 é a última frase antes do fim
+
+const MUSICAS = {
+  pressao: { nome: 'Pressão', para: 'Tiquetaque, coração a bater e cordas que sobem. Para desafios contra o relógio.',
+    toca(s, k, t, q) {
+      const i = daQui(k), c = i >> 4, d = i % 16, v = volta(k) % 3;
+      if (i % 8 === 0) s.sopro(t, { f: 2600, q: 9, dur: .05, vol: .9 });
+      if (i % 8 === 4) s.sopro(t, { f: 1750, q: 9, dur: .05, vol: .7 });
+      if (d === 0 || (q > .4 && d === 8)) s.bombo(t, .8);
+      if (d === 3 || (q > .4 && d === 11)) s.bombo(t, .5);
+      if (i % 2 === 0 && (v !== 2 || q)) s.nota(t, [38, 38, 50, 38, 38, 50, 39, 38][d / 2] + (c > 5 ? 1 : 0), .2, { onda: 'sawtooth', vol: .11 + .05 * q, corte: 500 + 1500 * q });
+      if (i % 32 === 0) for (const n of [[50, 57, 62], [50, 56, 62], [51, 58, 63], [49, 57, 61]][i / 32]) s.nota(t, n + 12, 4, { onda: 'sawtooth', vol: .028 + .02 * q, ataque: .9, corte: 1400, segura: 1, eco: .5 });
+      if (q) s.sopro(t, { f: 8000, tipo: 'highpass', dur: .04, vol: (.05 + .12 * q) * (i % 2 ? .5 : 1) });
+      if (k <= 80) s.nota(t, 62 + Math.round((80 - k) * 12 / 80), .12, { onda: 'sawtooth', vol: .07, corte: 2400, eco: .3 });
+    } },
+  final: { nome: 'Contagem final', para: 'Hino de sintetizadores e bateria, com um final em grande. Para a última prova ou a entrega dos trabalhos.',
+    toca(s, k, t, q) {
+      const i = daQui(k), c = i >> 4, d = i % 16, v = volta(k) % 4;   // 0 cheio, 1 sem melodia, 2 só arpejo, 3 melodia sem bateria
+      const ac = [[50, 53, 57], [46, 50, 53], [48, 53, 57], [48, 52, 55], [50, 55, 58], [46, 50, 53], [49, 52, 57], [49, 52, 55]][c];
+      const bx = [38, 34, 41, 36, 43, 34, 33, 45][c];
+      if (d === 0) for (const n of ac) s.nota(t, n + 12, 2, { onda: 'sawtooth', vol: .045, ataque: .04, corte: 1700, segura: 1, eco: .4 });
+      if (i % 2 === 0) s.nota(t, bx + (d % 4 === 2 ? 12 : 0), .21, { onda: 'sawtooth', vol: .15, corte: 900 });
+      if (v === 1 || v === 2 || q) s.nota(t, ac[[0, 1, 2, 1][i % 4]] + 24, .16, { onda: 'square', vol: .025, corte: 3200, eco: .3 });
+      if (v < 2 || q) {
+        if (d % 4 === 0) s.bombo(t, .85);
+        if (d % 8 === 4) s.tarola(t, .5);
+        if (d % 4 === 2) s.sopro(t, { f: 7500, tipo: 'highpass', dur: .06, vol: .2 });
+        if (c === 7 && d > 7) s.tarola(t, .12 + .035 * (d - 8));
+      }
+      // melodia: [passo, nota, duração em passos]
+      if (v === 0 || v === 3) for (const [p, n, dur] of MELODIA) if (p === i) for (const des of [-8, 8]) s.nota(t, n, dur * PASSO * .95, { onda: 'sawtooth', vol: .085, ataque: .02, corte: 3000, segura: 1, des, eco: .45 });
+    } },
+  calma: { nome: 'Trabalho de grupo', para: 'Piano lento e discreto, para conversar por cima.', suave: true,
+    toca(s, k, t) {
+      const i = daQui(k), c = i >> 5, d = i % 32, v = volta(k) % 3;    // quatro acordes de 4 segundos
+      const ac = [[38, 62, 66, 69, 73], [35, 62, 66, 69, 73], [31, 59, 62, 66, 69], [33, 59, 62, 64, 69]][c];
+      const piano = (n, vol, dur) => { s.nota(t, n, dur, { onda: 'sine', vol, ataque: .012, eco: .5 }); s.nota(t, n + 12, dur * .5, { onda: 'triangle', vol: vol * .18, ataque: .006, eco: .5 }); };
+      if (d === 0) { s.nota(t, ac[0], 3.6, { onda: 'triangle', vol: .2, ataque: .05 }); s.nota(t, ac[0] + 12, 3.2, { onda: 'sine', vol: .12, ataque: .05 }); }
+      const ordem = [[1, 3, 2, 4, 3, 2, 4, 3], [1, 2, 4, 3, 2, 4, 3, 1], [2, 4, 1, 3, 4, 2, 3, 4]][v];
+      if (i % 4 === 0 && !(v === 1 && d % 8 === 4)) piano(ac[ordem[d / 4]], d % 8 ? .085 : .12, 1.8);
+      if (v !== 2 && (d === 8 || d === 22)) piano([[78, 81], [76, 78], [78, 74], [76, 73]][c][d === 8 ? 0 : 1], .07, 2.4);
+    } },
+  concurso: { nome: 'Concurso', para: 'Baixo a andar, marimba e estalidos. Para quizzes e jogos em equipas.',
+    toca(s, k, t, q) {
+      const i = daQui(k), c = i >> 4, d = i % 16, v = volta(k) % 2;
+      const r = [38, 38, 43, 43, 38, 35, 40, 45][c];
+      if (d % 4 === 0) s.nota(t, r + [0, 4, 7, 9][d / 4] - (c === 5 || c === 6 ? [0, 1, 0, -1][d / 4] : 0), .3, { onda: 'triangle', vol: .34, corte: 900 });
+      if (d % 8 === 4) s.sopro(t, { f: 2100, q: 3, dur: .07, vol: .75 });
+      if (d % 4 === 2) s.sopro(t, { f: 6500, tipo: 'highpass', dur: .05, vol: .14 });
+      if (d === 0 || d === 10) s.bombo(t, .5);
+      const mar = v ? [0, , , 7, , , 4, , 0, , , 7, , 9, , ,] : [0, , 4, , 7, , , 6, 7, , , 4, , , , ,];
+      const x = mar[d];
+      if (x !== undefined && !(c === 7 && d > 8)) { const n = r + 36 + x - (c === 5 || c === 6 ? ({ 4: 1, 9: -1 }[x] || 0) : 0); s.nota(t, n, .28, { onda: 'sine', vol: .2, ataque: .002, eco: .25 }); s.nota(t, n + 24, .07, { onda: 'sine', vol: .07, ataque: .001 }); }
+      if (q > .3 && i % 2) s.sopro(t, { f: 8000, tipo: 'highpass', dur: .03, vol: .1 * q });
+    } },
+  nenhuma: { nome: 'Sem música', para: 'Só se ouvem os sinais dos últimos dez segundos e do fim.' }
+};
+const MELODIA = [[0, 69, 6], [6, 74, 2], [8, 76, 4], [12, 77, 4], [16, 74, 8], [24, 70, 4], [28, 72, 4], [32, 69, 6], [38, 72, 2], [40, 77, 8],
+  [48, 76, 6], [54, 74, 2], [56, 72, 4], [60, 76, 4], [64, 74, 6], [70, 79, 2], [72, 77, 4], [76, 74, 4], [80, 77, 8], [88, 74, 4], [92, 77, 4],
+  [96, 76, 6], [102, 73, 2], [104, 76, 4], [108, 81, 4], [112, 79, 4], [116, 76, 4], [120, 73, 4], [124, 76, 4]];
+
+function criarSom(ctx) {
+  const mestre = ctx.createGain(), limite = ctx.createDynamicsCompressor(), eco = ctx.createConvolver();
+  limite.threshold.value = -10; limite.ratio.value = 12; limite.attack.value = .003; limite.release.value = .15;
+  // no fim, uma curva suave que nunca deixa passar do máximo: o remate não distorce as colunas
+  const metade = ctx.createGain(), teto = ctx.createWaveShaper();
+  metade.gain.value = .5; teto.curve = Float32Array.from({ length: 2049 }, (_, i) => Math.tanh(2 * (i / 1024 - 1)) * .98);
+  mestre.connect(limite).connect(metade).connect(teto).connect(ctx.destination);
+  const ruido = (dur, f) => {
+    const b = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate), x = b.getChannelData(0);
+    for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * f(i / x.length);
+    return b;
+  };
+  const chiado = ruido(2, () => 1);
+  eco.buffer = ruido(1.8, p => (1 - p) ** 3);
+  let saida, sala, fimCtx = 0, kProx = 0, sProx = 0, posto = true, musica = {}, aperto = 1;
+
+  const env = (g, t, dur, vol, ataque, segura) => {
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t + ataque);
+    if (segura) g.gain.setValueAtTime(vol, t + Math.max(ataque, dur * .75));
+    g.gain.exponentialRampToValueAtTime(.0004, t + dur);
+  };
+  const s = {
+    nota(t, n, dur, { onda = 'triangle', vol = .2, ataque = .005, corte = 0, segura = 0, des = 0, eco: e = 0 } = {}) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = onda; o.frequency.value = 440 * 2 ** ((n - 69) / 12); o.detune.value = des;
+      env(g, t, dur, vol, ataque, segura);
+      let x = o;
+      if (corte) { x = ctx.createBiquadFilter(); x.frequency.automationRate = 'k-rate'; x.frequency.setValueAtTime(corte, t); x.frequency.exponentialRampToValueAtTime(corte * .4, t + dur); o.connect(x); }
+      x.connect(g).connect(saida);
+      if (e) { const m = ctx.createGain(); m.gain.value = e; g.connect(m).connect(sala); }
+      o.start(t); o.stop(t + dur + .02);
+    },
+    bombo(t, vol) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.setValueAtTime(170, t); o.frequency.exponentialRampToValueAtTime(48, t + .11);
+      env(g, t, .24, vol, .002);
+      o.connect(g).connect(saida); o.start(t); o.stop(t + .26);
+    },
+    sopro(t, { f, tipo = 'bandpass', q = .8, dur, vol }) {
+      const o = ctx.createBufferSource(), x = ctx.createBiquadFilter(), g = ctx.createGain();
+      o.buffer = chiado; x.type = tipo; x.frequency.value = f; x.Q.value = q;
+      env(g, t, dur, vol, .001);
+      o.connect(x).connect(g).connect(saida); o.start(t, t % 1); o.stop(t + dur + .02);
+    },
+    tarola(t, vol) { s.sopro(t, { f: 1900, q: .6, dur: .16, vol }); s.nota(t, 55, .1, { vol: vol * .4 }); },
+    sino(t, n, vol, dur) { [[0, 1], [12, .45], [19.02, .3], [28.1, .16]].forEach(([h, p]) => s.nota(t, n + h, dur * (1 - h / 50), { onda: 'sine', vol: vol * p, ataque: .002, eco: .5 })); }
+  };
+  function bip(t, falta) {
+    if (musica.suave) return s.sino(t, falta <= 3 ? 81 : 74, .14, .9);
+    s.nota(t, falta <= 3 ? 86 : 81, falta <= 3 ? .3 : .13, { onda: 'square', vol: .16, corte: 5000, segura: 1 });
+  }
+  function remate(t) {
+    if (!musica.suave) {
+      s.bombo(t, 1); s.bombo(t + .02, .6);
+      s.sopro(t, { f: 4000, tipo: 'highpass', dur: 1.6, vol: .28 });
+      for (const n of [38, 50, 57, 62, 66, 69, 74]) for (const des of [-7, 7]) s.nota(t, n, 2.6, { onda: 'sawtooth', vol: .042, ataque: .01, corte: 3600, des, segura: 1, eco: .5 });
+    }
+    [74, 78, 81, 86].forEach((n, j) => s.sino(t + j * .16, n, .24, 2.6));
+    [0, 1].forEach(j => [81, 86].forEach((n, l) => s.sino(t + 1.1 + j * .55 + l * .12, n, .2, 2.4)));
+  }
+  return {
+    ctx,
+    volume(v) { mestre.gain.setTargetAtTime(2.4 * v * v, ctx.currentTime, .02); },
+    // liga a música escolhida, a faltar r milissegundos para o fim
+    tocar(nome, r, total) {
+      this.calar();
+      saida = ctx.createGain(); saida.connect(mestre);
+      sala = ctx.createGain(); sala.connect(eco); eco.disconnect(); eco.connect(saida);
+      musica = MUSICAS[nome]; aperto = RELOGIO.aperto(total) / 1000;
+      fimCtx = ctx.currentTime + r / 1000;
+      kProx = Math.floor(r / 1000 / PASSO); sProx = Math.min(10, Math.floor(r / 1000)); posto = false;
+    },
+    calar() {
+      if (!saida) return;
+      const velha = saida, velhaSala = sala;
+      velha.gain.setTargetAtTime(0, ctx.currentTime, .03);
+      setTimeout(() => { velha.disconnect(); velhaSala.disconnect(); }, 250);
+      saida = null; posto = true;
+    },
+    // põe na fila o que se ouve nos próximos instantes; o relógio do som é o que marca o compasso
+    agendar(r, avanco = 1.5) {
+      if (!saida) return;
+      const agora = ctx.currentTime, certo = agora + r / 1000;
+      if (Math.abs(certo - fimCtx) > .12) fimCtx = certo;      // o som atrasou-se (arranque, computador a dormir): acerta
+      for (let t; kProx > 0 && (t = fimCtx - kProx * PASSO) < agora + avanco; kProx--) {
+        const falta = kProx * PASSO, q = Math.min(1, Math.max(0, (aperto - falta) / Math.max(1, aperto - 10)));
+        if (t >= agora && musica.toca) musica.toca(s, kProx, t, q);
+      }
+      for (let t; sProx > 0 && (t = fimCtx - sProx) < agora + avanco; sProx--) if (t >= agora - .05) bip(Math.max(t, agora), sProx);
+      if (!posto && fimCtx < agora + avanco) { posto = true; remate(Math.max(agora, fimCtx)); }
+    }
+  };
+}
+
+/* ---------- Página ---------------------------------------------------------- */
+const $ = id => document.getElementById(id);
+const rel = RELOGIO.criar(Date.now);
+const menosMovimento = matchMedia('(prefers-reduced-motion: reduce)');
+let som = null, mudo = false, mini = null, acabou = false, botoesMini = [];
+
+for (const [id, m] of Object.entries(MUSICAS)) {
+  $('musicas').insertAdjacentHTML('beforeend', `<label class="pil"><input type="radio" name="m" value="${id}"><span>${m.nome}</span></label>`);
+  $('musica').add(new Option(m.nome, id));
+}
+
+/* Cada visor (amostra, palco e janela pequena) tem duas faces iguais de cores trocadas. */
+const visores = new Set();
+function montarVisor(el) {
+  el.innerHTML = '<div class="face"><div class="n"></div><p class="sinal"></p></div><div class="face agua"><div class="n"></div><p class="sinal"></p></div>';
+  visores.add(el);
+  return el;
+}
+function pintar(v, texto, fase, nivel, sinal, r) {
+  const novo = v.dataset.t !== texto, agua = v.querySelector('.agua');
+  v.dataset.fase = fase;
+  v.classList.toggle('final', fase === 'final');
+  v.classList.toggle('acabou', fase === 'fim');
+  v.classList.toggle('parado', !!sinal && sinal === 'Em pausa');
+  v.style.setProperty('--nivel', nivel);
+  for (const p of v.querySelectorAll('.sinal')) if (p.textContent !== sinal) p.textContent = sinal;
+  if (novo) {
+    v.dataset.t = texto;
+    const nums = fase !== 'fim', html = nums ? texto.replace(/./g, c => c === ':' ? '<i>:</i>' : `<span>${c}</span>`) : 'Acabou<br>o tempo';
+    v.style.setProperty('--c', nums ? Math.max(1, texto.replace(':', '').length * .49 + (texto.includes(':') ? .25 : 0)) : 1);
+    for (const n of v.querySelectorAll('.n')) { n.className = nums ? 'n' : 'n frase'; n.innerHTML = html; }
+  }
+  if (menosMovimento.matches || !rel.aCorrer || fase === 'calma' || fase === 'fim') { if (agua.giro) { agua.giro.cancel(); agua.giro = null; } return; }
+  if (!novo && (fase !== 'final' || agua.giro)) return;
+  // um salto por segundo, mais forte nos últimos dez; e o setor que varre o ecrã como na contagem do cinema
+  if (novo) for (const n of v.querySelectorAll('.n')) n.animate({ transform: [`scale(${fase === 'final' ? 1.22 : 1.05})`, 'none'] }, { duration: fase === 'final' ? 420 : 260, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  if (fase === 'final') {
+    agua.giro?.cancel();
+    agua.giro = agua.animate({ '--volta': ['360deg', '0deg'] }, { duration: 1000, fill: 'forwards' });
+    agua.giro.currentTime = 1000 - (r % 1000 || 1000);
+  }
+}
+function desenhar() {
+  const r = rel.resto(), total = rel.total, fase = acabou ? 'fim' : RELOGIO.fase(r, total), texto = RELOGIO.texto(r);
+  const emJogo = !$('palco').hidden;
+  const sinal = emJogo && !rel.aCorrer && !acabou ? 'Em pausa' : fase === 'aperto' && emJogo ? 'Falta pouco' : '';
+  for (const v of visores) pintar(v, texto, fase, acabou ? 100 : total ? r / total * 100 : 100, sinal, r);
+  const rotulo = acabou ? 'Recomeçar' : rel.aCorrer ? 'Pausar' : 'Continuar';
+  for (const [p, r] of [[$('pausa'), $('recomecar')], botoesMini]) if (p) { if (p.textContent !== rotulo) p.textContent = rotulo; r.hidden = acabou; }
+  $('leitor').textContent = acabou ? '' : texto;
+  const aviso = acabou ? 'Acabou o tempo' : sinal;
+  if ($('estado').textContent !== aviso) $('estado').textContent = aviso;
+  document.title = emJogo ? (acabou ? 'Acabou o tempo' : texto) + ' · O Temporizador' : TITULO;
+}
+const TITULO = document.title;
+
+/* O compasso vem de um Worker: os temporizadores da página abrandam com o separador escondido
+   (até um por minuto) e os do Worker não. */
+new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 100)'], { type: 'text/javascript' }))).onmessage = () => {
+  if (!rel.aCorrer) return;
+  const r = rel.resto();
+  som?.agendar(r);
+  if (r <= 0) { rel.pausar(); acabou = true; }
+  desenhar();
+};
+
+const escolhida = () => $('musica').value;
+function acordarSom() {
+  if (!window.AudioContext) return;
+  som ??= criarSom(new AudioContext({ latencyHint: 'playback' }));   // mais folga: num portátil ocupado, o som não falha
+  som.ctx.resume();
+  acertarVolume();
+}
+function ligarSom() { acordarSom(); som?.tocar(escolhida(), rel.resto(), rel.total); }
+function acertarVolume() { som?.volume(mudo ? 0 : document.querySelector('[data-vol]').value / 100); }
+
+/* Com o palco à vista, o ecrã não se apaga a meio do tempo. */
+let acordado = null;
+async function manterAcordado() {
+  if (document.hidden || !rel.aCorrer) return;
+  try { acordado = await navigator.wakeLock?.request('screen'); } catch { /* bateria fraca ou sem suporte: segue sem isto */ }
+}
+document.addEventListener('visibilitychange', manterAcordado);
+
+function correr() { acabou = false; rel.iniciar(); ligarSom(); manterAcordado(); desenhar(); }
+function alternar() {
+  if (acabou) return recomecar();
+  if (!rel.aCorrer) return correr();
+  rel.pausar(); som?.calar(); acordado?.release(); desenhar();
+}
+function recomecar() { rel.definir(rel.total); correr(); }
+function alternarSom() {
+  mudo = !mudo;
+  $('mudo').textContent = mudo ? 'Sem som' : 'Som ligado';
+  $('mudo').setAttribute('aria-pressed', mudo);
+  acertarVolume();
+}
+
+/* A janela pequena. Document Picture-in-Picture (Chrome e Edge) fica por cima das outras janelas;
+   sem ela, uma janela normal, que pode ficar tapada. */
+async function abrirMini() {
+  if (mini) return mini.close();
+  let w;
+  try {
+    w = window.documentPictureInPicture ? await documentPictureInPicture.requestWindow({ width: 380, height: 260 })
+      : open('', 'temporizador', 'popup,width=380,height=260');
+  } catch { /* recusada pelo navegador */ }
+  if (!w) { $('pequena').textContent = 'Janela bloqueada'; setTimeout(() => $('pequena').textContent = 'Janela pequena', 2500); return; }
+  mini = w;
+  const d = w.document;
+  d.title = 'O Temporizador';
+  for (const f of document.querySelectorAll('link[rel=stylesheet],style')) { const c = d.importNode(f, true); if (f.href) c.href = f.href; d.head.append(c); }
+  d.documentElement.lang = 'pt';
+  d.body.className = 'mini';
+  d.body.innerHTML = '<div class="visor" aria-hidden="true"></div><div class="barra"><button class="azul"></button><button>Recomeçar</button></div>';
+  const v = montarVisor(d.querySelector('.visor')), [p, r] = botoesMini = [...d.querySelectorAll('button')];
+  p.onclick = alternar; r.onclick = recomecar;
+  w.addEventListener('keydown', teclas);
+  w.addEventListener('pagehide', () => { visores.delete(v); mini = null; botoesMini = []; $('pequena').textContent = 'Janela pequena'; });
+  $('pequena').textContent = 'Fechar a pequena';
+  desenhar();
+}
+addEventListener('pagehide', () => mini?.close());
+
+function ecraInteiro() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+$('ecra').hidden = !document.documentElement.requestFullscreen;
+
+/* --- Escolhas --- */
+function preparar() {
+  const t = new FormData($('inicio')).get('t');
+  $('medida').hidden = t !== '';
+  const ms = t ? t * 60000 : RELOGIO.medida($('min').value, $('seg').value);
+  $('comecar').disabled = !ms;
+  acabou = false;
+  if (ms) rel.definir(ms);
+  desenhar();
+}
+function escolherMusica(id) {
+  $('musica').value = id;
+  document.querySelector(`[name=m][value=${id}]`).checked = true;
+  $('descricao').textContent = MUSICAS[id].para;
+  if (rel.aCorrer && som) som.tocar(id, rel.resto(), rel.total);
+}
+$('inicio').addEventListener('input', e => {
+  if (!som) acordarSom();   // as colunas podem levar um ou dois segundos a arrancar: adianta-se já na primeira escolha
+  if (e.target.name === 'm') escolherMusica(e.target.value);
+  else if (!('vol' in e.target.dataset)) { preparar(); if (e.target.id === 'outro') $('min').select(); }
+});
+$('inicio').onsubmit = e => {
+  e.preventDefault();
+  if ($('comecar').disabled) return;
+  $('inicio').hidden = true; $('palco').hidden = false;
+  correr();
+  $('pausa').focus();
+};
+$('inicio').noValidate = true;   // os valores fora do limite são acertados por RELOGIO.medida
+$('musica').onchange = e => escolherMusica(e.target.value);
+for (const v of document.querySelectorAll('[data-vol]')) v.oninput = () => {
+  for (const o of document.querySelectorAll('[data-vol]')) o.value = v.value;
+  acertarVolume();
+};
+$('pausa').onclick = alternar;
+$('recomecar').onclick = recomecar;
+$('mudo').onclick = alternarSom;
+$('pequena').onclick = abrirMini;
+$('ecra').onclick = ecraInteiro;
+$('mudar').onclick = () => {
+  rel.pausar(); som?.calar(); acordado?.release(); mini?.close();
+  $('palco').hidden = true; $('inicio').hidden = false;
+  preparar();
+};
+// depois de um clique com o rato num botão da barra, a barra de espaços volta a ser a pausa
+document.querySelector('.barra').addEventListener('click', e => { if (e.detail && e.target.tagName === 'BUTTON' && !$('palco').hidden) $('pausa').focus(); });
+
+function teclas(e) {
+  if ($('palco').hidden || e.ctrlKey || e.metaKey || e.altKey || e.repeat || /^(INPUT|SELECT)$/.test(e.target.tagName)) return;
+  const k = e.key.toLowerCase();
+  if (k === ' ' && e.target.tagName === 'BUTTON') return;      // o botão focado trata do espaço
+  const faz = { ' ': alternar, r: recomecar, m: alternarSom, p: abrirMini, f: ecraInteiro }[k];
+  if (faz) { e.preventDefault(); faz(); }
+}
+addEventListener('keydown', teclas);
+
+montarVisor($('amostra')); montarVisor($('grande'));
+escolherMusica('pressao');
+preparar();
+</script>
+</body>
+</html>
