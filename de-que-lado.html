@@ -983,6 +983,7 @@ function receber(m) {
       const nova = sala.v !== m.v || $('jogo').hidden;
       if (m.eu) eu = m.eu;
       const p = gente.get(eu);
+      if (!p) return;   // um aviso para todos que chegou antes das boas-vindas
       if (m.eu) p.x = m.x;
       else if (!nova) p.x = sala.x;   // revelação: a minha seta mais recente pode ainda vir a caminho
       Object.assign(sala, { v: m.v, x: p.x, ok: p.ok });
