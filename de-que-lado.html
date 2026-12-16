@@ -115,6 +115,11 @@ textarea{width:100%;padding:12px 14px;border:1px solid var(--linha-preta);border
   #inicio>:nth-child(n+7){animation-delay:.14s}
   #jogo .esq{animation:daEsq .55s cubic-bezier(.2,.7,.2,1) backwards}
   #jogo .dir{animation:daDir .55s cubic-bezier(.2,.7,.2,1) backwards}
+  .av{transition:transform .45s cubic-bezier(.35,.1,.3,1)}
+  .av svg{animation:entra .4s cubic-bezier(.2,1.5,.4,1) backwards}
+  .av.fala svg{animation:salto .5s cubic-bezier(.3,0,.5,1) 4 alternate}
+  .anda .mA{animation:perna .2s ease-in-out 3 alternate}
+  .anda .mB{animation:perna .2s ease-in-out 3 alternate-reverse}
   #jogo .meio{animation:aparece .45s .2s backwards}
   #nota{animation:sobe .4s cubic-bezier(.2,.7,.2,1) backwards}
   .comnota .frase{animation:aparece .35s backwards}
@@ -123,6 +128,90 @@ textarea{width:100%;padding:12px 14px;border:1px solid var(--linha-preta);border
 @keyframes aparece{from{opacity:0}}
 @keyframes daEsq{from{transform:translateX(-100%)}}
 @keyframes daDir{from{transform:translateX(100%)}}
+@keyframes entra{from{opacity:0;transform:translateY(-30%) scale(.6)}}
+@keyframes salto{from{transform:none}to{transform:translateY(-16%)}}
+@keyframes perna{from{transform:rotate(20deg)}to{transform:rotate(-20deg)}}
+
+/* --- À distância: a afirmação em cima; em baixo, o chão com os dois lados, onde andam os avatares --- */
+#jogo.online{grid-template:minmax(0,9fr) minmax(0,12fr)/1fr 1fr 1fr}
+.online .meio{grid-area:1/1/2/-1}
+.online .lado{justify-content:flex-start;flex-direction:row;align-items:flex-start;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:0 .4em;font-size:clamp(17px,calc(2.3 * var(--fluido)),46px)}
+.online .esq{grid-area:2/1}
+.online .dir{grid-area:2/3}
+.online .lado b{font-weight:400;opacity:.72}
+.online .dir .seta{order:1}
+#chao{grid-area:2/2;background:var(--areia);padding:12px 6px;text-align:center}
+#chao .etiqueta{font-size:clamp(11px,calc(1.2 * var(--fluido)),20px)}
+#gente{grid-area:2/1/3/-1;position:relative;overflow:hidden;pointer-events:none}
+.av{position:absolute;left:0;top:0;width:var(--lc);display:grid;justify-items:center}
+.av svg{display:block;width:calc(var(--lc) * .62);overflow:visible;transform-origin:50% 100%}
+.contorno *{fill:var(--creme);stroke:var(--creme);stroke-width:5;stroke-linejoin:round}
+.mA,.mB{transform-box:fill-box;transform-origin:50% 6%}
+.av span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:.12em .5em;border-radius:99px;background:var(--creme);color:var(--preto);font:600 clamp(11px,calc(var(--lc) * .16),19px)/1.3 var(--fonte-etiqueta)}
+.av.ok::before{content:'✓';position:absolute;z-index:1;left:62%;top:0;width:1.5em;border-radius:99px;background:#0B7A37;color:#fff;font:700 clamp(10px,calc(var(--lc) * .16),18px)/1.5 var(--fonte-corpo);text-align:center}
+.av.eu{z-index:2}
+.av.eu span{background:var(--acento-amarelo);max-width:none}
+.apertado .av:not(.eu) span{display:none}
+.apertado .av.eu svg{scale:1.5}
+#porta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 32px}
+#porta p{margin:0 0 8px;font-size:clamp(15px,calc(1.4 * var(--fluido)),22px);max-width:30em}
+#porta input{width:100%;min-height:44px;margin-bottom:8px}
+#qr{padding:8px;background:#fff;line-height:0}
+#qr img{width:clamp(110px,18vh,220px);height:auto}
+#rede{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9;margin:0;padding:8px 18px;border-radius:99px;background:var(--acento-amarelo);color:var(--preto);font:500 15px var(--fonte-etiqueta)}
+.online #nota{max-width:54em}   /* há menos altura do que na sala: a nota alarga */
+.online #notacx{padding:4px 0}
+#jogo.online:has(.comnota){grid-template-rows:minmax(0,12fr) minmax(0,10fr)}
+.av.fala{z-index:3}
+.av.fala svg{scale:1.35}
+.av.fala span{display:block!important;max-width:none;background:var(--preto);color:var(--creme);outline:2px solid var(--creme)}
+#comvez{justify-self:center;align-self:center;padding:8px 18px;border-radius:99px;background:var(--acento-amarelo);font:600 clamp(14px,calc(1.5 * var(--fluido)),26px)/1.2 var(--fonte-etiqueta);text-align:center;margin:0 auto 8px}
+@media (max-height:480px){   /* telemóvel deitado: a faixa sobe para a linha do número, para não tapar a afirmação */
+  .online .meio{position:relative;padding:8px 14px}
+  #comvez{position:absolute;top:4px;left:50%;transform:translateX(-50%);z-index:1;margin:0;padding:4px 14px;font-size:13px;white-space:nowrap}
+}
+.pessoa .nav,.pessoa #prog,.online #centro{display:none}
+#jogo.online.pessoa{grid-template-rows:minmax(0,9fr) minmax(0,12fr) auto}
+#setas{grid-area:3/1/4/-1;display:flex;flex-wrap:wrap;gap:8px 10px;padding:8px 10px 10px;background:var(--creme)}
+#pos{flex:1 0 100%;margin:0;text-align:center;font:500 15px/1.3 var(--fonte-etiqueta)}
+#setas .linha{flex:1 0 100%;justify-content:center}
+#setas #passar{min-height:44px;border:1px solid var(--linha-preta);color:var(--preto);font:500 15px var(--fonte-etiqueta);letter-spacing:0;text-transform:none}
+#setas>button{flex:1 1 0;min-width:0;white-space:nowrap}
+#setas button{justify-content:center;gap:.5em;min-height:64px;border:0;color:var(--creme);font:400 clamp(20px,calc(2 * var(--fluido)),34px)/1 var(--fonte-display);letter-spacing:var(--ls-display);text-transform:uppercase;touch-action:manipulation}
+#paraE{background:var(--cobalto)!important}
+#paraD{background:var(--preto)!important}
+#setas button:disabled{opacity:.3}
+#paraM{background:var(--areia);color:var(--preto)!important}
+#setas i{font:400 1.3em/1 var(--fonte-corpo)}
+input[type=text],#porta input{padding:0 14px;border:1px solid var(--linha-preta);border-radius:14px;background:#FBFAF7;color:inherit;font:400 17px var(--fonte-corpo)}
+input[type=text]:focus-visible,#porta input:focus-visible{outline:3px solid var(--cobalto);outline-offset:2px}
+#entrar{max-width:560px;margin:0 auto;padding:24px;display:grid;gap:16px}
+#entrar form{display:grid;gap:16px}
+#entrar h1{font-size:clamp(34px,calc(4.4 * var(--fluido)),64px)}
+#entrar label{display:grid;gap:6px;font:500 16px var(--fonte-etiqueta)}
+#nome{min-height:52px}
+#eu{display:flex;align-items:center;gap:20px;padding:16px 20px;border-radius:20px;background:var(--cobalto);color:var(--creme)}
+#previa svg{display:block;width:104px}
+#eu .linha{flex-direction:column;align-items:stretch;flex:1}
+#eu button{justify-content:center;border-color:var(--linha-creme)}
+#eu button:hover{background:transparent}
+#entrar .cheio{min-height:56px;justify-content:center;font-size:18px}
+#erro{margin:0;font-weight:600}
+@media (max-width:700px){
+  .online .meio{padding:12px 14px}
+  .online .lado{padding:8px 4px}
+  .pessoa .seta{display:none}   /* as setas estão nos botões */
+  #jogo.online.pessoa{grid-template-rows:minmax(0,7fr) minmax(0,14fr) auto}
+  .online .nav{gap:6px}
+  .online .nav button{padding:0 9px;font-size:13px}
+  .online #ecra{display:none}
+  #setas button{padding:0 8px}
+  #setas.tres>button{padding:0 4px;gap:.2em;font-size:17px}
+  #jogo.online{grid-template-rows:minmax(0,11fr) minmax(0,12fr)}
+  #jogo.online:has(#porta:not([hidden])){grid-template-rows:minmax(0,15fr) minmax(0,7fr)}   /* a ligação tem de caber */
+  .online:not(.pessoa) .esp{flex:1 0 100%;height:0}
+  .online #ant,.online #seg{flex:1;justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -133,6 +222,7 @@ textarea{width:100%;padding:12px 14px;border:1px solid var(--linha-preta);border
     <h1>De que lado estás?</h1>
   </div>
   <p class="sub">Uma afirmação no ecrã. Cada pessoa escolhe um lado da sala.</p>
+  <div class="par">
   <fieldset>
     <legend>Jogos (podes juntar dois ou três)</legend>
     <div class="linha">
@@ -141,6 +231,15 @@ textarea{width:100%;padding:12px 14px;border:1px solid var(--linha-preta);border
       <label class="pil"><input type="checkbox" name="modo" value="j"><span>Eu já, eu nunca</span></label>
     </div>
   </fieldset>
+  <fieldset>
+    <legend>Onde jogam</legend>
+    <div class="linha">
+      <label class="pil"><input type="radio" name="onde" checked><span>Na sala</span></label>
+      <label class="pil"><input type="radio" name="onde" id="online"><span>À distância</span></label>
+    </div>
+  </fieldset>
+  </div>
+  <p class="ajuda" id="ajudaOnline" hidden>À distância, cada pessoa entra com uma ligação, escolhe um avatar com o seu nome e usa as setas para ir para um dos lados. As escolhas ficam escondidas até carregares em «Revelar».</p>
   <fieldset>
     <legend>Temas (sem escolha, entram todos)</legend>
     <div class="linha" id="temas"></div>
@@ -175,23 +274,52 @@ textarea{width:100%;padding:12px 14px;border:1px solid var(--linha-preta);border
   <p class="direitos">© 2026 Juliana Araújo. Podes usar o jogo nas tuas sessões e aulas e partilhar a ligação para esta página. Não é permitido copiar o código nem as afirmações. <a href="recursos.html">Mais ferramentas de sala</a></p>
 </main>
 
+<main id="entrar" hidden>
+  <div>
+    <span class="etiqueta">Atividade à distância · Juliana Araújo</span>
+    <h1>De que lado estás?</h1>
+  </div>
+  <form id="ficha">
+    <label>Primeiro nome <input type="text" id="nome" maxlength="18" autocomplete="given-name" required></label>
+    <div id="eu">
+      <div id="previa"></div>
+      <div class="linha"><button type="button" data-av="0">Mudar o cabelo</button><button type="button" data-av="1">Mudar o tom de pele</button><button type="button" data-av="2">Mudar a roupa</button></div>
+    </div>
+    <p id="erro" role="alert" hidden></p>
+    <button class="cheio">Entrar</button>
+    <p class="ajuda">O nome aparece por baixo do avatar, à vista do grupo. Não fica guardado na sala: desaparece ao fechar a página.</p>
+  </form>
+</main>
+
 <section id="jogo" hidden>
-  <div class="lado esq"><span class="seta" aria-hidden="true">←</span><span id="rotE"></span></div>
+  <div class="lado esq"><span class="seta" aria-hidden="true">←</span><span id="rotE"></span><b id="nE" hidden></b></div>
   <div class="meio" id="meio">
     <div class="topo"><span class="etiqueta" id="tema"></span><span class="etiqueta" id="centro" hidden></span><span class="etiqueta" id="num"></span></div>
     <div id="prog" aria-hidden="true"><i></i></div>
-    <div id="caixa"><p id="frase" class="frase" aria-live="polite"></p></div>
+    <div id="caixa"><p id="frase" class="frase" aria-live="polite"></p>
+      <div id="porta" hidden><div id="qr"></div><div><p>Cola esta ligação no chat da reunião. Quando estiverem todos, carrega em «Seguinte».</p><input id="url" readonly aria-label="Ligação para o grupo"><button class="cheio copiar">Copiar ligação</button></div></div></div>
     <div id="notacx" hidden><p id="nota"></p></div>
+    <p id="comvez" role="status" hidden></p>
     <div class="nav">
       <button id="voltar">Temas</button>
       <button id="ecra">Ecrã inteiro</button>
       <button id="sabe" aria-expanded="false" hidden></button>
+      <button id="palavra" hidden>Dar a palavra</button>
+      <button class="copiar" id="ligacao" hidden>Copiar ligação</button>
       <span class="esp"></span>
       <button id="ant">← Anterior</button>
       <button id="seg" class="cheio">Seguinte →</button>
     </div>
   </div>
-  <div class="lado dir"><span class="seta" aria-hidden="true">→</span><span id="rotD"></span></div>
+  <div class="lado dir"><span class="seta" aria-hidden="true">→</span><span id="rotD"></span><b id="nD" hidden></b></div>
+  <div id="chao" hidden><span class="etiqueta" id="rotM"></span></div>
+  <div id="gente" role="img" hidden></div>
+  <div id="setas" hidden>
+    <p id="pos" role="status"></p>
+    <button id="paraE"><i aria-hidden="true">←</i><span>Esquerda</span></button><button id="paraM" hidden></button><button id="paraD"><span>Direita</span><i aria-hidden="true">→</i></button>
+    <div class="linha" id="vez" hidden><button id="passar">Passar a vez</button></div>
+  </div>
+  <p id="rede" role="status" hidden>Sem ligação. A tentar outra vez…</p>
 </section>
 
 <script>
@@ -223,14 +351,14 @@ const TEMAS = [
     ['O dia devia ter 25 horas.', 'Está a caminho, mas devagar: a Lua trava a rotação da Terra e os dias ficam cerca de 2 milésimos de segundo mais longos em cada século.'],
     ['Quem canta seus males espanta.', 'Cantar em grupo aproxima depressa pessoas que não se conhecem: num estudo, as turmas de canto criaram laços mais cedo do que as de outras atividades (Pearce et al., 2015).'],
     ['Rir é o melhor remédio.', 'Rir em conjunto aumenta a tolerância à dor, o que os investigadores atribuem à libertação de endorfinas (Dunbar et al., 2012).'],
-    ['Conhece-se uma pessoa pela secretária que tem.', 'Em estudos, desconhecidos avaliaram com algum acerto traços da personalidade de alguém só por verem o seu gabinete ou o seu quarto (Gosling et al., 2002).'],
+    ['Vê-se como uma pessoa é pela mesa de trabalho que tem.', 'Em estudos, desconhecidos avaliaram com algum acerto traços da personalidade de alguém só por verem o seu gabinete ou o seu quarto (Gosling et al., 2002).'],
     ['Um aperto de mão diz muito sobre uma pessoa.', 'Num estudo, um aperto de mão firme ficou associado a uma primeira impressão mais favorável (Chaplin et al., 2000).'],
     ['O melhor de uma formação é o intervalo do café.', 'As pausas também ensinam: estudar a mesma matéria em sessões espaçadas leva a recordar mais do que estudá-la toda de seguida (Cepeda et al., 2006).'],
     ['É possível ser amigo de toda a gente.', 'O antropólogo Robin Dunbar propôs que conseguimos manter cerca de 150 relações estáveis, das quais só umas cinco são muito próximas.'],
     ['Falar sozinho é sinal de que algo não está bem.', 'Numa experiência, dizer em voz alta o nome do objeto que se procurava ajudou as pessoas a encontrá-lo mais depressa (Lupyan & Swingley, 2012).'],
     ['Bocejar à frente dos outros é falta de educação.', 'O bocejo é contagioso: ver, ouvir ou até ler sobre bocejos faz muita gente bocejar. É provável que alguém na sala esteja a bocejar agora.'],
   ], m: [
-    ['Bastam 30 segundos, sem som, para adivinhar se um professor vai agradar aos alunos.', 'Facto. Estudantes viram 30 segundos de vídeo, sem som, de professores que não conheciam. Os seus juízos anteciparam as avaliações que os alunos desses professores fizeram no fim do semestre (Ambady & Rosenthal, 1993).'],
+    ['Bastam 30 segundos de vídeo, sem som, para adivinhar se os alunos vão gostar de um professor.', 'Facto. Estudantes viram 30 segundos de vídeo, sem som, de professores que não conheciam. Os seus juízos anteciparam as avaliações que os alunos desses professores fizeram no fim do semestre (Ambady & Rosenthal, 1993).'],
     ['Simpatizamos mais com quem imita os nossos gestos, mesmo sem darmos por isso.', 'Facto. Em experiências, quem foi imitado sem dar por isso simpatizou mais com a outra pessoa e achou que a conversa tinha corrido melhor (Chartrand & Bargh, 1999).'],
     ['Quando um colega chega atrasado, culpamos mais depressa o feitio dele do que o trânsito.', 'Facto. Tendemos a explicar o que os outros fazem pelo seu carácter e a dar pouco peso às circunstâncias. Ross (1977) chamou-lhe erro fundamental de atribuição. Que outras explicações pode haver para o atraso?'],
     ['Se nos pedirem para não pensar num elefante cor-de-rosa, conseguimos.', 'Mito. Em experiências em que se pedia às pessoas que não pensassem num urso branco, o urso continuava a aparecer; e, depois, quem o tinha tentado afastar pensava mais nele (Wegner et al., 1987).'],
@@ -261,16 +389,16 @@ const TEMAS = [
     ['Um assunto delicado nunca se trata por mensagem.', 'A teoria da riqueza dos meios (Daft & Lengel, 1986) defende que as mensagens ambíguas ou sensíveis pedem canais mais ricos, como a conversa presencial, que dão tom de voz, expressão e resposta imediata.'],
     ['Uma mensagem escrita evita mais mal-entendidos do que uma conversa.', 'A escrita deixa registo e dá tempo para pensar, mas perde o tom de voz. Em experiências, quem escreve um e-mail sobrestima a clareza com que o seu tom vai ser entendido (Kruger et al., 2005).'],
     ['Um e-mail profissional pode levar emojis.', 'Depende da relação e do contexto. Num estudo, um smiley num primeiro e-mail de trabalho não fez o remetente parecer mais simpático e fê-lo parecer menos competente (Glikson et al., 2018).'],
-    ['É impossível não comunicar.', 'É o primeiro axioma de Watzlawick: todo o comportamento comunica, incluindo o silêncio, a roupa e as expressões. Isso não quer dizer que se comunique bem: a mensagem pode chegar diferente do que se queria.'],
+    ['Mesmo calados, estamos sempre a comunicar.', 'É o primeiro axioma de Watzlawick, «é impossível não comunicar»: todo o comportamento comunica, incluindo o silêncio, a roupa e as expressões. Isso não quer dizer que se comunique bem: a mensagem pode chegar diferente do que se queria.'],
     ['Ouvir é mais difícil do que falar.', 'Pensamos bastante mais depressa do que alguém consegue falar. É nesse tempo livre que a atenção foge: para a resposta que estamos a preparar ou para outro assunto.'],
-    ['Dar conselhos é uma forma de ouvir.', 'Thomas Gordon pôs o conselho entre as doze barreiras à comunicação: dado cedo, desloca a conversa para quem aconselha. Na escuta ativa, primeiro confirma-se o que a pessoa disse e sente.'],
+    ['Quem ouve um desabafo deve dar logo um conselho.', 'Thomas Gordon pôs o conselho entre as doze barreiras à comunicação: dado cedo, desloca a conversa para quem aconselha. Na escuta ativa, primeiro confirma-se o que a pessoa disse e sente. Em conversas experimentais, quem recebeu escuta ativa sentiu-se mais compreendido do que quem recebeu conselhos (Weger et al., 2014).'],
     ['Quem interrompe está interessado na conversa.', 'A linguista Deborah Tannen distingue a sobreposição cooperativa, em que se fala por cima para mostrar entusiasmo, da interrupção que tira a palavra. O mesmo gesto é lido de forma diferente consoante a cultura e a pessoa.'],
     ['A primeira impressão é a que fica.', 'Formamos impressões em frações de segundo (Willis & Todorov, 2006) e depois tendemos a procurar o que as confirma. Podem mudar, mas pedem informação nova e repetida.'],
     ['O corpo nunca mente.', 'Não há um sinal corporal fiável de mentira. Em média, as pessoas distinguem a verdade da mentira pouco acima do acaso: cerca de 54 % de acertos (Bond & DePaulo, 2006).'],
     ['A roupa que visto diz quem sou.', 'A roupa pesa na forma como os outros nos avaliam nos primeiros segundos. Mas o que cada um lê nela depende do contexto e das suas expectativas: a mesma roupa passa mensagens diferentes em sítios diferentes.'],
     ['Braços cruzados querem dizer que a pessoa está fechada.', 'Um gesto isolado não tem um significado único: braços cruzados podem ser frio, conforto ou hábito. Na comunicação não verbal lê-se o conjunto dos sinais, o contexto e as mudanças face ao habitual da pessoa.'],
     ['Ter medo de falar em público é sinal de falta de preparação.', 'O nervosismo antes de falar em público é uma reação normal e muito comum, mesmo em oradores experientes. A preparação e a prática reduzem-no, mas raramente o eliminam por completo.'],
-    ['Uma boa apresentação não precisa de diapositivos.', 'Os diapositivos ajudam quando mostram o que as palavras não conseguem: imagens, esquemas, dados. Texto longo projetado e lido em voz alta ao mesmo tempo sobrecarrega quem ouve (princípio da redundância, de Mayer).'],
+    ['Uma boa apresentação não precisa de PowerPoint.', 'Os diapositivos ajudam quando mostram o que as palavras não conseguem: imagens, esquemas, dados. Texto longo projetado e lido em voz alta ao mesmo tempo sobrecarrega quem ouve (princípio da redundância, de Mayer).'],
     ['Quem fala muito comunica bem.', 'Comunicar bem mede-se pelo que a outra pessoa compreendeu, não pela quantidade de palavras. Mensagens curtas, com uma ideia de cada vez, são mais fáceis de reter.'],
     ['O silêncio também é uma resposta.', 'O silêncio comunica, mas é ambíguo: pode ser acordo, dúvida, desconforto ou respeito. O significado muda com a cultura e com a relação, e por isso convém confirmar em vez de adivinhar.'],
     ['Dizer as coisas «sem filtros» é sinal de honestidade.', 'A honestidade está no conteúdo; a forma é uma escolha. Na comunicação assertiva diz-se o que se pensa respeitando a outra pessoa, e é isso que a distingue do estilo agressivo.'],
@@ -279,7 +407,7 @@ const TEMAS = [
     ['Quem não pergunta é porque percebeu.', 'Muitas pessoas não fazem perguntas por receio de parecerem pouco competentes. «Perceberam?» costuma receber um «sim»; pedir para explicar por palavras próprias mostra o que foi de facto entendido.'],
     ['As mensagens de voz não têm lugar no trabalho.', 'Uma mensagem de voz é rápida para quem a grava, mas obriga quem a recebe a ouvi-la toda: não se pesquisa nem se lê de relance. A escolha do canal deve ter em conta quem recebe.'],
     ['O humor ajuda sempre a passar a mensagem.', 'O humor pode aproximar e ajudar a recordar, mas depende do público e do momento. Quando é feito à custa de alguém, ou em assuntos sensíveis, tende a prejudicar a relação e a credibilidade.'],
-    ['Os gestos distraem de quem fala.', 'Os gestos que acompanham o que se diz ajudam quem ouve a compreender e quem fala a organizar o pensamento. Distraem sobretudo os gestos repetitivos, sem relação com a mensagem.'],
+    ['Quem gesticula muito distrai quem está a ouvir.', 'Os gestos que acompanham o que se diz ajudam quem ouve a compreender e quem fala a organizar o pensamento. Distraem sobretudo os gestos repetitivos, sem relação com a mensagem.'],
     ['O mais importante de uma apresentação é o fim.', 'Numa sequência, recordamos melhor os primeiros e os últimos elementos do que os do meio: é o efeito de posição serial (primazia e recência). Daí o cuidado com a abertura e com o fecho.'],
     ['Escrever de forma simples é escrever de forma pobre.', 'A linguagem clara procura que o leitor encontre, compreenda e use a informação à primeira leitura. Frases curtas e palavras comuns não tiram rigor: reduzem os erros e os pedidos de esclarecimento.'],
     ['Usar termos técnicos mostra competência.', 'O jargão é eficiente entre especialistas e uma barreira para os restantes. Quem domina um assunto tende a esquecer como é não o saber: chama-se a isso a «maldição do conhecimento».'],
@@ -298,7 +426,6 @@ const TEMAS = [
     ['Quem não olha nos olhos está a mentir.', 'Mito. É a crença mais espalhada sobre a mentira, em 75 países (Global Deception Research Team, 2006). Mas, ao juntar os estudos que mediram o contacto visual, a diferença entre mentir e dizer a verdade foi praticamente nula (DePaulo et al., 2003).'],
     ['Os gestos querem dizer o mesmo em todo o lado.', 'Mito. Num estudo com pessoas de seis regiões do mundo, o mesmo gesto teve significados diferentes de região para região, e houve gestos que só existiam numa delas. Só um pequeno grupo foi entendido da mesma maneira em todas (Matsumoto & Hwang, 2013).'],
     ['Fazer pose de super-herói antes de uma apresentação dá mais confiança.', 'Em parte. É a chamada «postura de poder». Os efeitos nas hormonas não se replicaram (Ranehill et al., 2015). Pode haver um efeito pequeno na sensação de confiança (Cuddy et al., 2018).'],
-    ['Quem recebe atenção e perguntas sente-se mais compreendido do que quem recebe conselhos.', 'Facto. Em primeiras conversas experimentais, quem recebeu respostas de escuta ativa (reformular, perguntar, mostrar atenção) sentiu-se mais compreendido do que quem recebeu conselhos ou simples sinais de acompanhamento (Weger et al., 2014). Parafrasear sozinho, sem o resto, não teve esse efeito (Weger et al., 2010).'],
   ], j: [
     'Eu já respondi a um e-mail a quente e logo me arrependi.',
     'Eu já escrevi «conforme o meu último e-mail» com vontade de dizer outra coisa.',
@@ -313,6 +440,8 @@ const TEMAS = [
     'Eu já revirei os olhos numa reunião.',
     'Eu já escolhi a roupa a pensar na impressão que ia causar.',
     'Eu já fiquei com as mãos a tremer por ter de falar em público.',
+    'Eu já recebi a mesma instrução que um colega e fizemos coisas diferentes.',
+    'Eu já publiquei uma coisa nas redes sociais e apaguei-a depois.',
   ], s: [
     'Eu já julguei alguém pela aparência e enganei-me.',
     'Eu já falei de alguém que afinal estava a ouvir.',
@@ -349,11 +478,14 @@ const TEMAS = [
     ['Um bom ambiente de trabalho depende mais dos colegas do que da chefia.', 'O clima de uma equipa resulta dos dois: a chefia pesa nas regras, no exemplo e na forma como trata os erros; os colegas, no dia a dia das relações e da entreajuda.'],
     ['Há assuntos de que não se fala no trabalho: política, religião e futebol.', 'É uma regra informal de convivência, não uma lei. O que a lei portuguesa proíbe é a discriminação no trabalho por convicções políticas ou religiosas; discutir esses temas com respeito é uma escolha de cada equipa.'],
     ['Rir de si próprio aproxima os outros.', 'O humor sobre os próprios erros pode mostrar à-vontade e tornar a pessoa mais acessível. Usado em excesso, ou por quem ainda não tem a confiança do grupo, pode ser lido como insegurança.'],
-    ['Somos a média das pessoas com quem passamos mais tempo.', 'A frase é atribuída ao orador Jim Rohn e não é um resultado científico. O que a investigação mostra é que comportamentos e emoções se propagam nas redes de relações, mas de forma mais difusa do que a frase sugere.'],
+    ['Ficamos parecidos com as pessoas com quem passamos mais tempo.', 'A ideia vem de uma frase atribuída ao orador Jim Rohn, «somos a média das pessoas com quem passamos mais tempo», e não é um resultado científico. O que a investigação mostra é que comportamentos e emoções se propagam nas redes de relações, mas de forma mais difusa do que a frase sugere.'],
     ['Um «obrigado» por mensagem vale o mesmo que dito pessoalmente.', 'Quem agradece tende a subestimar o quanto o gesto é valorizado por quem o recebe (Kumar & Epley, 2018). O canal conta menos do que ser específico: dizer o que a pessoa fez e que diferença fez.'],
+    ['O stress faz parte de qualquer trabalho.', 'A OIT estima que os riscos psicossociais no trabalho, como as horas longas, a insegurança ou o assédio, sejam responsáveis por mais de 840 000 mortes por ano e custem o equivalente a 1,37 % do PIB mundial (OIT, 2026).'],
+    ['A solidão é um problema dos mais velhos.', 'Segundo a OMS, 1 em cada 6 pessoas no mundo é afetada pela solidão. Entre os 13 e os 29 anos, 17 % a 21 % dizem sentir-se sós (OMS, 2025).'],
+    ['Apontar um erro a um colega mais experiente é falta de respeito.', 'Falar perante um erro treina-se. Numa meta-análise com enfermeiros, depois de um treino de assertividade, a percentagem dos que intervinham ao ver um erro passou de 38 % para 78 % (Chen et al., 2023).'],
   ], m: [
     ['Esconder o que se sente é a melhor forma de lidar com as emoções no trabalho.', 'Mito. Suprimir a expressão do que se sente sai caro. A estratégia com melhores resultados é mudar a forma de interpretar a situação, antes de a emoção disparar (Gross, 1998).'],
-    ['A inteligência emocional conta mais do que o QI.', 'Mito. A relação entre inteligência emocional e desempenho no trabalho depende da função: é positiva nas que têm muita exigência emocional e negativa nas que têm pouca (Joseph & Newman, 2010). «Vale mais do que o QI» não tem suporte.'],
+    ['A inteligência emocional conta mais do que o QI para ter sucesso no trabalho.', 'Mito. A relação entre inteligência emocional e desempenho no trabalho depende da função: é positiva nas que têm muita exigência emocional e negativa nas que têm pouca (Joseph & Newman, 2010). «Vale mais do que o QI» não tem suporte.'],
     ['Dar feedback pode piorar o trabalho de quem o recebe.', 'Facto. Em média, o feedback melhora o desempenho, mas em cerca de um terço dos casos piorou-o. Quanto mais desvia a atenção da tarefa para a própria pessoa («és desorganizado»), menos ajuda (Kluger & DeNisi, 1996).'],
     ['Elogiar a pessoa («és ótimo!») é a melhor forma de a fazer melhorar.', 'Mito. O feedback sobre a tarefa, o processo e a forma de se verificar a si próprio faz aprender; o elogio pessoal, sozinho, quase não tem efeito (Hattie & Timperley, 2007).'],
     ['Quem se sente ouvido defende-se menos e muda de opinião com mais facilidade.', 'Facto. Uma revisão sobre a escuta no trabalho mostra que ser bem ouvido está associado a menos defensividade, mais abertura a mudar de opinião, mais confiança na chefia e melhor desempenho (Kluger & Itzchakov, 2022).'],
@@ -400,7 +532,7 @@ const TEMAS = [
     ['Sublinhar e reler são boas formas de estudar.', 'São das técnicas mais usadas e das menos eficazes: uma revisão de dez técnicas de estudo classificou-as como de baixa utilidade, e a autoavaliação e a prática distribuída como as melhores (Dunlosky et al., 2013).'],
     ['A melhor idade para aprender uma língua é em criança.', 'As crianças têm vantagem na pronúncia e a longo prazo, mas os adultos progridem mais depressa no início, porque usam o que já sabem de outras línguas. É possível atingir um nível elevado em qualquer idade.'],
     ['A inteligência artificial vai substituir os formadores.', 'As ferramentas de IA já explicam, resumem e criam exercícios, e também erram com toda a confiança. As orientações da UNESCO (2023) para a IA generativa na educação pedem supervisão humana e validação pedagógica.'],
-    ['Usar IA para fazer um trabalho é copiar.', 'Depende das regras e do que se pede. Muitas instituições distinguem usar a IA como apoio, declarando-o, de apresentar como próprio um texto que não se escreveu. Quando as regras não existem, vale a pena combiná-las.'],
+    ['Usar inteligência artificial para fazer um trabalho é copiar.', 'Depende das regras e do que se pede. Muitas instituições distinguem usar a IA como apoio, declarando-o, de apresentar como próprio um texto que não se escreveu. Quando as regras não existem, vale a pena combiná-las.'],
     ['Os jogos na formação são perda de tempo.', 'Um jogo é útil quando está ligado a um objetivo de aprendizagem e é seguido de reflexão sobre o que aconteceu. As revisões sobre gamificação apontam efeitos positivos, mas pequenos a moderados e dependentes do desenho.'],
     ['Um certificado prova que a pessoa sabe.', 'Um certificado atesta que a pessoa frequentou a formação ou cumpriu os critérios de avaliação definidos. Saber aplicar no trabalho é outra coisa, a que se chama transferência, e depende também das condições do local de trabalho.'],
     ['Quem ensina aprende duas vezes.', 'Preparar-se para ensinar e explicar a outros melhora a compreensão de quem explica: é o chamado efeito do protegido. Explicar obriga a organizar as ideias e a detetar o que ainda não se percebeu.'],
@@ -409,6 +541,13 @@ const TEMAS = [
     ['Uma turma pequena aprende sempre melhor.', 'As turmas mais pequenas permitem mais interação e feedback, mas o efeito depende de o formador mudar de facto a forma de ensinar. Nas sínteses de Hattie, reduzir a turma tem um efeito positivo, mas pequeno.'],
     ['O formador deve corrigir os erros na hora.', 'Depende da tarefa: o feedback imediato ajuda quem está a começar e em tarefas de procedimento. Em tarefas de fluência, como falar em público ou numa língua estrangeira, interromper pode prejudicar, e corrige-se no fim.'],
     ['Se foi fácil, não se aprendeu.', 'Algum esforço ajuda: Bjork chama «dificuldades desejáveis» às condições que tornam o estudo mais difícil no momento, como espaçar e testar, mas melhoram a memória a longo prazo. Dificuldade a mais, sem apoio, bloqueia.'],
+    ['Hoje em dia, toda a gente sabe ler e interpretar um texto.', 'No inquérito da OCDE às competências dos adultos (2022-23), 42 % dos adultos portugueses ficaram nos níveis mais baixos de literacia, contra 26 % na média da OCDE: compreendem textos curtos, mas têm dificuldade com textos longos ou com várias etapas (OCDE, 2024).'],
+    ['Chumbar faz bem a quem não estudou.', 'Em Portugal, 17 % dos alunos de 15 anos já repetiram pelo menos um ano; na média da OCDE são 9 % (OCDE, 2023). O número mostra quanto se chumba, não se chumbar ajuda: essa parte fica para a conversa.'],
+    ['Os mais novos já nascem a saber mexer na tecnologia.', 'Em Portugal, em 2025, 83 % dos jovens dos 16 aos 24 anos tinham pelo menos competências digitais básicas, acima da média da UE (75 %); dos 55 aos 74 anos eram 32 % (Eurostat, 2026). Mesmo entre os mais novos, cerca de um em cada seis não chega ao básico.'],
+    ['Ser professor é uma profissão respeitada em Portugal.', 'No inquérito TALIS 2024 da OCDE, só 9 % dos professores portugueses do 3.º ciclo concordam que a profissão é valorizada pela sociedade (média da OCDE: 22 %). Ao mesmo tempo, 98 % dizem que professores e alunos se dão bem (OCDE, 2025).'],
+    ['Quem usa inteligência artificial deixa de pensar pela própria cabeça.', 'Uma meta-análise de 39 estudos com estudantes universitários encontrou, em média, um efeito positivo da IA generativa no pensamento crítico (Jiang, 2026). Depende do uso: ajuda mais quando a IA serve para discutir ideias do que quando só dá respostas feitas.'],
+    ['Se a resposta da inteligência artificial vem bem arrumada, é porque está certa.', 'Num questionário a 931 estudantes universitários de Portugal e da Polónia, o «pensamento» do ChatGPT foi visto sobretudo como organizado e sistemático; quanto a procurar a verdade, as opiniões foram mais neutras (Oliveira et al., 2025). Parecer organizado não é o mesmo que estar certo.'],
+    ['O bullying faz parte de crescer.', 'No mundo, quase 1 em cada 3 alunos sofreu bullying pelo menos uma vez no último mês. Quem o sofre com frequência tem quase três vezes mais probabilidade de se sentir de fora na escola e mais do dobro de faltar às aulas (UNESCO, 2019).'],
   ], m: [
     ['Cada pessoa aprende melhor à sua maneira: a ver, a ouvir ou a fazer.', 'Mito. É a ideia dos «estilos de aprendizagem» (visual, auditivo, cinestésico). Não há provas de que ensinar no estilo preferido de cada pessoa melhore a aprendizagem (Pashler et al., 2008).'],
     ['Lembramo-nos de 10 % do que lemos e de 90 % do que fazemos.', 'Mito. Nenhum estudo produziu estes números (Letrud & Hernes, 2018). Os números redondos são um sinal de alarme.'],
@@ -423,13 +562,18 @@ const TEMAS = [
     'Eu já fiz uma pergunta «parva» que afinal era a dúvida de todos.',
     'Eu já mudei a forma de fazer uma coisa por causa de uma formação.',
     'Eu já aprendi uma coisa nova só com vídeos da internet.',
+    'Eu já pedi à inteligência artificial para me explicar uma coisa.',
+    'Eu já voltei a estudar depois de adulto.',
+    'Eu já ensinei alguém mais velho a mexer no telemóvel.',
+    'Eu já fui ao telemóvel a meio de uma aula ou formação.',
   ], s: [
     'Eu já copiei num teste.',
     'Eu já desisti de um curso a meio.',
+    'Eu já chumbei um ano.',
   ] },
   { n: 'Projetos educativos', f: 'O que distingue um projeto que chega ao fim de um que fica pelo caminho?', c: [
     ['Um projeto sem prazo é só uma ideia.', 'Por definição, um projeto é temporário: tem início e fim, e é isso que o distingue de uma atividade contínua. O prazo é também um dos elementos de um objetivo SMART (o «T», de temporal).'],
-    ['Num projeto, primeiro vem a ideia e depois o diagnóstico.', 'Nas metodologias de projeto, o diagnóstico de necessidades vem antes do desenho da solução: confirma se o problema existe, para quem e com que dimensão. Na prática, a ideia inicial é muitas vezes o ponto de partida para o diagnóstico.'],
+    ['Num projeto, primeiro tem-se a ideia e só depois se estuda o problema.', 'Nas metodologias de projeto, o diagnóstico de necessidades vem antes do desenho da solução: confirma se o problema existe, para quem e com que dimensão. Na prática, a ideia inicial é muitas vezes o ponto de partida para o diagnóstico.'],
     ['O plano é para cumprir à risca.', 'O plano serve de referência para decidir, não de guião fixo. Os ciclos de melhoria contínua, como o PDCA (planear, fazer, verificar, agir), preveem rever o plano à medida que se aprende.'],
     ['O que não se mede não se consegue melhorar.', 'Os indicadores ajudam a ver o progresso, mas nem tudo o que importa cabe num número. E há o risco descrito pela lei de Goodhart: quando uma medida se torna um objetivo, deixa de ser uma boa medida.'],
     ['Mais vale um projeto pequeno acabado do que um grande a meio.', 'Começar pequeno permite testar a ideia com menos risco: é a lógica do projeto-piloto. Um piloto concluído e avaliado dá argumentos para alargar o projeto ou para o corrigir.'],
@@ -451,15 +595,17 @@ const TEMAS = [
     ['Um projeto que acaba quando acaba o financiamento falhou.', 'A sustentabilidade é um dos critérios habituais de avaliação: o que fica depois de o apoio terminar. Pode ficar a atividade, mas também competências, materiais, parcerias ou práticas adotadas por outros.'],
     ['Mais vale começar já do que planear demasiado.', 'Há dois riscos opostos: agir sem diagnóstico e ficar preso na análise. As abordagens ágeis propõem ciclos curtos: planear o suficiente, experimentar em pequeno, avaliar e ajustar.'],
     ['Fazer um cronograma é perder tempo: muda sempre.', 'O cronograma (por exemplo, um gráfico de Gantt) mostra as tarefas, a sua duração e as dependências entre elas. Mudar faz parte: é ao compará-lo com a realidade que se percebe o atraso e se decide o que ajustar.'],
-    ['Os destinatários sabem melhor do que os técnicos aquilo de que precisam.', 'Bradshaw distinguiu quatro tipos de necessidade: a sentida pelas pessoas, a expressa em pedidos, a definida por especialistas e a que resulta da comparação com outros grupos. Um bom diagnóstico cruza-as.'],
+    ['As pessoas sabem melhor do que os profissionais aquilo de que precisam.', 'Bradshaw distinguiu quatro tipos de necessidade: a sentida pelas pessoas, a expressa em pedidos, a definida por especialistas e a que resulta da comparação com outros grupos. Um bom diagnóstico cruza-as.'],
     ['Um projeto com muitos objetivos é um projeto sem foco.', 'É habitual definir um objetivo geral e poucos objetivos específicos, cada um com os seus indicadores. Quanto mais objetivos, mais recursos e mais avaliação são precisos: a dispersão é um risco reconhecido.'],
     ['Um projeto que falha é tempo perdido.', 'Um projeto que não atinge as metas pode produzir informação útil, se for avaliado: o que não funcionou, porquê e em que condições. Por isso muitas organizações registam as «lições aprendidas» no fecho de cada projeto.'],
     ['Um bom projeto cabe numa página.', 'Resumir o projeto numa página obriga a clarificar o essencial: problema, destinatários, objetivos, atividades, recursos e resultados esperados. Ferramentas como o quadro lógico ou o canvas de projeto fazem esse exercício.'],
     ['As candidaturas a financiamento premeiam quem escreve bem, não quem faz bem.', 'Uma candidatura é avaliada pelo que está escrito, com critérios e pontuações publicados no aviso de concurso. Ler a grelha de avaliação antes de escrever é uma das recomendações mais repetidas.'],
     ['A parte mais importante de um projeto é a ideia.', 'Uma boa ideia é o ponto de partida, mas a execução decide o resultado: planeamento, equipa, recursos e acompanhamento. Ideias semelhantes dão projetos com resultados muito diferentes.'],
     ['Cada tarefa de um projeto deve ter um só responsável.', 'A matriz RACI distingue quem executa, quem responde pelo resultado, quem é consultado e quem é informado. A regra habitual é que cada tarefa tenha uma única pessoa a responder por ela, para não ficar «de todos e de ninguém».'],
-    ['Num projeto educativo, o processo conta mais do que o produto final.', 'Na aprendizagem baseada em projetos, o produto final dá sentido ao trabalho, mas as aprendizagens acontecem durante o processo: pesquisar, decidir, errar e rever. Por isso se avaliam os dois.'],
+    ['Num projeto, o caminho conta mais do que o resultado final.', 'Na aprendizagem baseada em projetos, o produto final dá sentido ao trabalho, mas as aprendizagens acontecem durante o processo: pesquisar, decidir, errar e rever. Por isso se avaliam os dois.'],
     ['Divulgar os resultados é tão importante como alcançá-los.', 'Em programas financiados, como o Erasmus+, a disseminação dos resultados é uma obrigação e um critério de avaliação: o que se aprendeu deve chegar a quem o possa usar.'],
+    ['A formação chega a quem mais precisa dela.', 'Em Portugal, em 2022, participaram em educação ou formação 68 % dos adultos com ensino superior e 27 % dos que têm até ao 9.º ano; entre os empregados foram 51 % e entre os inativos 18 % (INE, 2024).'],
+    ['O que aprendemos hoje serve para a vida toda.', 'Num inquérito a mais de 1000 empregadores de 55 economias, estes esperam que 39 % das competências centrais dos trabalhadores mudem até 2030; em Portugal, 44 % (Fórum Económico Mundial, 2025).'],
   ], m: [
     ['Aprende-se mais com um projeto do que com aulas tradicionais.', 'Facto. Numa meta-análise de estudos que compararam a aprendizagem por projeto com o ensino tradicional, o efeito médio no rendimento académico foi de 0,71, a favor do projeto (Chen & Yang, 2019).'],
     ['Dizer «faz o teu melhor» motiva tanto como dar um objetivo concreto.', 'Mito. Objetivos específicos e exigentes rendem mais do que «faz o teu melhor» (Locke & Latham, 2002).'],
@@ -472,6 +618,8 @@ const TEMAS = [
     'Eu já participei num projeto de voluntariado ou da comunidade.',
     'Eu já fiz uma lista de tarefas só pelo gosto de riscar a primeira.',
     'Eu já organizei uma festa, uma viagem ou um evento para mais de dez pessoas.',
+    'Eu já aprendi uma coisa nova para não ficar para trás no trabalho.',
+    'Eu já respondi a um questionário de satisfação sem pensar muito.',
   ], s: [
     'Eu já disse que estava «quase pronto» sem ter começado.',
     'Eu já deixei um colega fazer a minha parte do trabalho.',
@@ -481,18 +629,18 @@ const TEMAS = [
     ['Ceder é perder.', 'No modelo de Thomas e Kilmann, ceder (acomodar) é um dos cinco modos de lidar com o conflito. É adequado quando o assunto importa mais ao outro, ou quando a relação vale mais do que a questão.'],
     ['Há conflitos que não têm solução.', 'Há conflitos, sobretudo de valores, que não se resolvem por completo. Nesses casos fala-se em gerir o conflito: combinar regras de convivência que permitam trabalhar em conjunto apesar da divergência.'],
     ['Quem levanta a voz perde a razão.', 'O tom não altera os factos, mas altera a conversa: quando alguém se sente atacado, o corpo entra em modo de defesa e a capacidade de ouvir e de ponderar diminui. A razão fica, mas deixa de ser ouvida.'],
-    ['O melhor é resolver logo, a quente.', 'Com emoções intensas, o raciocínio fica mais estreito e reativo. Fazer uma pausa antes de responder é uma estratégia recomendada; convém marcar logo quando se retoma a conversa, para a pausa não se tornar evitamento.'],
+    ['Num conflito, o melhor é resolver logo, a quente.', 'Com emoções intensas, o raciocínio fica mais estreito e reativo. Fazer uma pausa antes de responder é uma estratégia recomendada; convém marcar logo quando se retoma a conversa, para a pausa não se tornar evitamento.'],
     ['É possível discordar de alguém sem estragar a relação.', 'Distingue-se o conflito sobre a tarefa (ideias, formas de fazer) do conflito de relação (ataques pessoais). É o segundo que mais prejudica: por isso se recomenda «separar as pessoas do problema».'],
     ['Num conflito há sempre um culpado.', 'A maioria dos conflitos resulta de uma sequência de ações e reações, em que cada parte vê o seu comportamento como resposta ao do outro. Procurar o culpado tende a escalar; procurar as causas e os interesses abre soluções.'],
-    ['Quem está de fora vê melhor.', 'É a lógica da mediação: uma pessoa imparcial ajuda as partes a ouvirem-se e a encontrarem a sua própria solução. O mediador não decide nem dá razão a ninguém. Em Portugal, a mediação está regulada pela Lei n.º 29/2013.'],
+    ['Num conflito, quem está de fora vê melhor.', 'É a lógica da mediação: uma pessoa imparcial ajuda as partes a ouvirem-se e a encontrarem a sua própria solução. O mediador não decide nem dá razão a ninguém. Em Portugal, a mediação está regulada pela Lei n.º 29/2013.'],
     ['Num conflito, o mais importante é ter razão.', 'Ter razão e resolver são objetivos diferentes. Quem se foca em provar que tem razão tende a ouvir menos; perguntar «de que é que cada um de nós precisa?» leva a conversa das posições para os interesses.'],
-    ['A melhor solução é ficar a meio caminho.', 'O compromisso é rápido, mas cada parte abdica de algo. Na colaboração procura-se uma solução que responda aos interesses de ambos. O exemplo clássico é o da laranja: uma irmã queria o sumo e a outra só a casca.'],
+    ['Num conflito, a melhor solução é ficar a meio caminho.', 'O compromisso é rápido, mas cada parte abdica de algo. Na colaboração procura-se uma solução que responda aos interesses de ambos. O exemplo clássico é o da laranja: uma irmã queria o sumo e a outra só a casca.'],
     ['Os conflitos no trabalho são quase sempre problemas de comunicação.', 'A comunicação é uma causa frequente, mas não a única: há conflitos por recursos escassos, objetivos incompatíveis, papéis mal definidos ou valores diferentes. Nesses casos, comunicar melhor ajuda, mas não basta.'],
     ['Quem primeiro propõe um valor numa negociação fica em desvantagem.', 'Muitas vezes é o contrário: o primeiro número funciona como âncora e puxa o resultado final na sua direção (efeito de ancoragem). Compensa sobretudo a quem está bem informado sobre os valores em causa.'],
     ['Numa negociação, mostrar o que se sente é mostrar fraqueza.', 'Depende da emoção e da forma. Dizer o que se sente sem acusar («fico preocupado quando…») dá informação útil à outra parte; as explosões de raiva podem obter cedências no momento, mas prejudicam a relação.'],
     ['Em caso de conflito, a chefia deve decidir quem tem razão.', 'Decidir pelas partes (arbitrar) é rápido, mas tende a deixar um vencedor e um vencido. Ajudá-las a chegarem à sua própria solução (mediar) demora mais e costuma dar acordos mais cumpridos.'],
     ['Há pessoas que são conflituosas por natureza.', 'Tendemos a explicar o comportamento dos outros pela personalidade e o nosso pelas circunstâncias: chama-se erro fundamental de atribuição. Muitos «feitios difíceis» mudam quando mudam as condições.'],
-    ['Mais vale um mau acordo do que uma boa demanda.', 'Antes de aceitar um acordo, a teoria da negociação recomenda conhecer a melhor alternativa caso não haja acordo (em inglês, BATNA). Um acordo só compensa se for melhor do que essa alternativa.'],
+    ['Mais vale um mau acordo do que uma boa briga em tribunal.', 'Antes de aceitar um acordo, a teoria da negociação recomenda conhecer a melhor alternativa caso não haja acordo (em inglês, BATNA). Um acordo só compensa se for melhor do que essa alternativa.'],
     ['Um conflito resolve-se melhor por escrito do que cara a cara.', 'Por escrito há tempo para pensar e fica registo, mas perde-se o tom e é mais fácil ler hostilidade onde não havia. Em assuntos com carga emocional, a recomendação habitual é falar e depois confirmar por escrito.'],
     ['Quando um não quer, dois não discutem.', 'A escalada precisa de resposta: se uma das partes não responde na mesma moeda, o conflito tende a abrandar. Mas não responder não elimina a divergência; apenas muda a forma como ela se manifesta.'],
     ['Quem cede sempre acaba por explodir.', 'Ceder repetidamente contra a própria vontade é típico do estilo passivo. A insatisfação acumula-se e pode sair mais tarde de forma desproporcionada ou indireta. A assertividade procura evitar os dois extremos.'],
@@ -503,7 +651,7 @@ const TEMAS = [
     ['Negociar é uma arte: não se aprende.', 'Negociar ensina-se e treina-se: preparar os interesses e as alternativas, fazer perguntas, ouvir e propor opções. É matéria de ensino universitário e de formação profissional em todo o mundo.'],
     ['Um ultimato é uma boa forma de desbloquear uma negociação.', 'Um ultimato só resulta se for credível e se a outra parte tiver mais a perder com a rutura. No «jogo do ultimato», usado em experiências, as pessoas rejeitam propostas que consideram injustas, mesmo perdendo com isso.'],
     ['A raiva é má conselheira.', 'A raiva sinaliza que algo importante foi posto em causa, e essa informação é útil. O problema está em agir no pico: nesse momento tende-se a correr mais riscos e a ver a outra parte de forma mais negativa.'],
-    ['Quem pede ajuda para resolver um conflito não o sabe resolver sozinho.', 'Recorrer a uma terceira pessoa é um passo previsto quando a conversa direta não resulta. Em Portugal há julgados de paz e sistemas públicos de mediação (familiar, laboral e penal) para resolver conflitos fora dos tribunais.'],
+    ['Pedir ajuda de fora para resolver um conflito é sinal de fraqueza.', 'Recorrer a uma terceira pessoa é um passo previsto quando a conversa direta não resulta. Em Portugal há julgados de paz e sistemas públicos de mediação (familiar, laboral e penal) para resolver conflitos fora dos tribunais.'],
     ['Discutir à frente dos outros é sempre de evitar.', 'Uma divergência sobre ideias, discutida com respeito, pode mostrar à equipa que discordar é seguro. O que convém levar para privado são os assuntos pessoais e as conversas com muita carga emocional.'],
     ['Uma pessoa calma nunca entra em conflito.', 'Conflito não é o mesmo que discussão: existe sempre que há interesses ou necessidades incompatíveis, mesmo que ninguém levante a voz. As pessoas calmas também têm conflitos; tendem é a geri-los de outra forma.'],
     ['Para negociar bem é preciso desconfiar do outro.', 'A desconfiança protege de ser explorado, mas dificulta a troca de informação de que os bons acordos precisam. Uma estratégia muito estudada é começar por cooperar e depois responder na mesma moeda (Axelrod, «tit for tat»).'],
@@ -511,9 +659,9 @@ const TEMAS = [
     ['Uma boa discussão limpa o ar.', 'Dizer o que incomoda pode aliviar e esclarecer. Já a ideia de que «descarregar» a raiva a reduz não se confirma: nos estudos, desabafar com agressividade tende a mantê-la ou a aumentá-la (Bushman, 2002).'],
     ['Antes de uma conversa difícil, deve preparar-se o que se vai dizer.', 'Preparar ajuda: definir o objetivo da conversa, os factos concretos e o que se quer pedir. A comunicação não violenta (Rosenberg) propõe quatro passos: observação, sentimento, necessidade e pedido.'],
     ['Numa negociação, é melhor esconder o que realmente queremos.', 'Partilhar interesses e prioridades (não necessariamente o limite) é o que permite encontrar trocas vantajosas. Sem isso, é comum cada parte assumir que os interesses são opostos, mesmo quando não são: o viés do «bolo fixo».'],
+    ['Um conflito a sério só se resolve em tribunal.', 'Em Portugal, os julgados de paz tratam disputas civis até 15 000 €, como as de condomínio, arrendamento ou contratos. O custo máximo é de 70 € (50 € se o caso se resolver por mediação) e, segundo o portal gov.pt, um processo demora cerca de dois meses e meio (DGPJ, 2024; gov.pt, 2026).'],
   ], m: [
     ['Um conflito é sempre mau para a equipa.', 'Mito. Uma primeira meta-análise encontrou efeitos negativos no desempenho (De Dreu & Weingart, 2003). Uma posterior mostrou que o conflito sobre a tarefa pode ajudar quando há confiança e não se mistura com o conflito pessoal (de Wit et al., 2012).'],
-    ['Numa negociação, quem cede depressa consegue os melhores acordos.', 'Mito. Os acordos que criam valor para os dois lados surgem quando as partes têm motivação cooperativa e, ao mesmo tempo, firmeza nos seus interesses. Ceder depressa não chega (De Dreu et al., 2000).'],
     ['Na mediação, é o mediador que decide quem tem razão.', 'Mito. Na lei portuguesa, o mediador é um terceiro imparcial e independente, sem poder para impor uma decisão: são as partes que procuram, de forma voluntária, chegar a um acordo (Lei n.º 29/2013, artigo 2.º).'],
     ['Um objetivo comum aproxima dois grupos rivais.', 'Facto. Num estudo clássico, dois grupos postos a competir passaram a evitar-se, mesmo em atividades agradáveis. A tensão só baixou quando lhes deram objetivos partilhados que precisavam da colaboração de todos (Sherif, 1958).'],
     ['Bater numa almofada ajuda a passar a raiva.', 'Mito. Numa experiência, pessoas irritadas bateram num saco de boxe a pensar em quem as irritou. Ficaram mais zangadas e mais agressivas do que as que não fizeram nada (Bushman, 2002).'],
@@ -525,6 +673,10 @@ const TEMAS = [
     'Eu já fiquei no meio de uma discussão entre dois colegas.',
     'Eu já negociei um preço, um prazo ou um horário e consegui o que queria.',
     'Eu já discuti por causa de uma coisa de que já nem me lembro.',
+    'Eu já escrevi uma mensagem zangada e não a enviei.',
+    'Eu já resolvi um problema com um vizinho só a conversar.',
+    'Eu já ouvi a outra versão de uma história e mudei de opinião.',
+    'Eu já tratei como competição uma coisa em que podíamos ganhar os dois.',
   ], s: [
     'Eu já deixei de falar a alguém por causa de um mal-entendido.',
     'Eu já disse, no calor da discussão, uma coisa de que me arrependi.',
@@ -550,7 +702,7 @@ const TEMAS = [
     ['Um líder deve conhecer a vida pessoal de quem lidera.', 'Conhecer o que afeta as pessoas ajuda a ajustar as expectativas e o apoio. Mas a vida privada é protegida: o Código do Trabalho português limita as informações que o empregador pode exigir sobre ela.'],
     ['Quem não sabe obedecer não sabe mandar.', 'A frase é antiga e costuma ser atribuída a Aristóteles. A ideia atual é a de «seguidor ativo»: os bons membros de equipa questionam, propõem e assumem responsabilidade, e isso também prepara para liderar.'],
     ['Um líder carismático é sempre um bom líder.', 'O carisma mobiliza, mas não garante bons fins nem bons resultados. A investigação fala no «lado sombrio» do carisma: excesso de confiança, dependência do líder e pouca tolerância à discordância.'],
-    ['Liderar é servir.', 'É a ideia da liderança servidora, proposta por Robert Greenleaf em 1970: o líder põe em primeiro lugar as necessidades e o desenvolvimento das pessoas. Está associada a mais confiança e a mais entreajuda nas equipas.'],
+    ['Um líder está lá para servir a equipa.', 'É a ideia da liderança servidora, proposta por Robert Greenleaf em 1970: o líder põe em primeiro lugar as necessidades e o desenvolvimento das pessoas. Está associada a mais confiança e a mais entreajuda nas equipas.'],
     ['Um bom líder forma quem o vai substituir.', 'Preparar sucessores é uma prática de gestão recomendada: reduz a dependência de uma só pessoa e dá perspetivas de crescimento à equipa. Os líderes que concentram o conhecimento tornam a organização mais frágil.'],
     ['A equipa é o espelho de quem a lidera.', 'A chefia direta pesa muito no envolvimento da equipa: nos estudos da Gallup, explica uma grande parte das diferenças entre equipas. Mas contam também a organização, os recursos e as próprias pessoas.'],
     ['Um líder deve ser otimista, mesmo quando as coisas estão mal.', 'O otimismo da chefia contagia, mas tem de ser credível. Negar dificuldades que a equipa vê custa confiança; reconhecer o problema e mostrar um caminho costuma resultar melhor do que só tranquilizar.'],
@@ -564,6 +716,8 @@ const TEMAS = [
     ['Liderar é, sobretudo, comunicar.', 'Os estudos clássicos de Mintzberg sobre o dia a dia dos gestores mostraram que passam a maior parte do tempo a comunicar: reuniões, conversas, chamadas. Decidir e planear a sós ocupa uma parte bem menor.'],
     ['Um bom líder protege a equipa das pressões de cima.', 'Filtrar ruído e urgências desnecessárias protege o foco da equipa. Mas esconder informação relevante impede as pessoas de perceberem as prioridades: a fronteira está entre proteger e deixar às escuras.'],
     ['Quem lidera deve ser o último a falar numa reunião.', 'Quando a pessoa com mais autoridade fala primeiro, os outros tendem a alinhar com ela. Falar no fim, ou pedir opiniões por escrito antes da discussão, é uma técnica usada para reduzir esse efeito.'],
+    ['Um chefe ou é exigente ou é próximo: as duas coisas não dá.', 'A liderança que mantém em equilíbrio coisas que parecem opostas, como exigir resultados e dar espaço, chama-se «paradoxal». Numa meta-análise, associou-se a melhor desempenho, a mais entreajuda e a mais ideias novas (Lee et al., 2023). O conceito é recente.'],
+    ['Uma crítica vale pelo que diz, não por quem a diz.', 'Numa meta-análise de 24 estudos sobre o feedback da chefia, a credibilidade de quem o dá esteve entre as características mais ligadas à forma como é recebido, a par do tom, da qualidade e do apoio (Zyberaj, 2026).'],
   ], m: [
     ['Líder nasce-se.', 'Mito. A personalidade conta, mas de forma moderada (Judge et al., 2002), e a formação em liderança tem efeitos reais no comportamento e nos resultados (Lacerenza et al., 2017). A liderança treina-se.'],
     ['Os prémios são a melhor forma de criar gosto pelo trabalho.', 'Mito. O elogio verbal tende a aumentar a motivação intrínseca; as recompensas materiais esperadas e dependentes da tarefa tendem a diminuí-la (Deci et al., 1999).'],
@@ -576,6 +730,9 @@ const TEMAS = [
     'Eu já tomei uma decisão que ninguém queria tomar.',
     'Eu já aprendi a liderar com um mau exemplo.',
     'Eu já tive de dar uma má notícia a alguém.',
+    'Eu já disse a um chefe que não concordava com ele.',
+    'Eu já deleguei uma tarefa e fui espreitar a toda a hora.',
+    'Eu já recebi de um chefe um elogio que nunca esqueci.',
   ], s: [
     'Eu já pensei «se eu mandasse, isto era diferente».',
     'Eu já tive um chefe de quem tinha medo.',
@@ -596,7 +753,7 @@ const TEMAS = [
     ['Para trabalhar bem em equipa, é preciso estar no mesmo espaço.', 'As equipas à distância podem ter bons resultados, mas a confiança e a comunicação informal dão mais trabalho a construir. Compensam com regras claras, contactos regulares e informação partilhada por escrito.'],
     ['A competição entre colegas melhora os resultados.', 'A competição pode aumentar o esforço em tarefas individuais. Quando o trabalho depende de cooperação e de partilha de informação, tende a prejudicar: as sínteses de estudos favorecem, em geral, a cooperação.'],
     ['Numa equipa, as decisões devem ser tomadas por maioria.', 'Votar é rápido, mas deixa uma minoria vencida. O consenso procura uma solução que todos possam apoiar, e demora mais. Muitas equipas combinam à partida que decisões se tomam de cada maneira.'],
-    ['As atividades de «team building» não mudam nada no dia a dia.', 'Depende do que se faz: uma meta-análise encontrou efeitos positivos, sobretudo quando o trabalho incide na definição de objetivos e na clarificação de papéis (Klein et al., 2009). Só convívio tem menos efeito.'],
+    ['Os convívios e jogos de equipa da empresa não mudam nada no dia a dia.', 'Depende do que se faz nessas atividades (o «team building»): uma meta-análise encontrou efeitos positivos, sobretudo quando o trabalho incide na definição de objetivos e na clarificação de papéis (Klein et al., 2009). Só convívio tem menos efeito.'],
     ['Numa equipa, o salário de cada um devia ser conhecido por todos.', 'A transparência salarial tende a reduzir diferenças injustificadas. Uma diretiva europeia de 2023 dá aos trabalhadores o direito de conhecer os níveis salariais médios, por sexo, de quem faz trabalho igual ou de valor igual.'],
     ['Quem trabalha mais horas é mais dedicado.', 'Horas e resultado não são a mesma coisa: com jornadas muito longas, a produtividade por hora desce e os erros aumentam. A OMS e a OIT associam semanas de 55 horas ou mais a maior risco de AVC e de doença cardíaca.'],
     ['Uma equipa deve almoçar junta.', 'Os momentos informais ajudam as pessoas a conhecerem-se e facilitam pedir ajuda depois. Mas devem ser voluntários: o intervalo de descanso é tempo do trabalhador.'],
@@ -608,12 +765,14 @@ const TEMAS = [
     ['Numa reunião, quem fala mais contribui mais.', 'Num estudo sobre inteligência coletiva, os grupos com melhor desempenho eram aqueles em que as pessoas falavam em proporções semelhantes, e não os dominados por uma ou duas vozes (Woolley et al., 2010).'],
     ['Uma equipa nunca deve mostrar divergências para fora.', 'Discutir dentro e falar a uma só voz fora é uma regra comum em equipas de direção: dá coerência a quem recebe a decisão. O risco é passar a esconder problemas que outros precisavam de conhecer.'],
     ['Celebrar pequenos resultados é perda de tempo.', 'Num estudo com diários de trabalho, o que mais pesava num bom dia era a sensação de ter avançado em algo com significado, mesmo que pouco: Amabile e Kramer chamaram-lhe o «princípio do progresso».'],
-    ['A rotação de tarefas prejudica a qualidade.', 'Rodar tarefas tem um custo inicial de aprendizagem, mas aumenta a polivalência, reduz a monotonia e torna a equipa menos dependente de uma só pessoa. Também é usada para reduzir lesões por esforços repetitivos.'],
+    ['Trocar de tarefas entre colegas prejudica a qualidade.', 'Rodar tarefas tem um custo inicial de aprendizagem, mas aumenta a polivalência, reduz a monotonia e torna a equipa menos dependente de uma só pessoa. Também é usada para reduzir lesões por esforços repetitivos.'],
     ['Um colega tóxico estraga uma equipa inteira.', 'Há evidência do efeito «maçã podre»: um membro que não se esforça, é pessimista ou desrespeita os outros pode baixar o desempenho de todo o grupo (Felps et al., 2006).'],
     ['Os prémios deviam ser dados à equipa, e não às pessoas.', 'Os prémios de equipa incentivam a cooperação, mas podem favorecer quem se esforça menos; os prémios individuais fazem o contrário. Muitas organizações combinam os dois.'],
     ['Uma equipa não deve mudar de elementos.', 'A estabilidade ajuda: as equipas que trabalham juntas há mais tempo coordenam-se melhor e cometem menos erros, como mostram estudos com tripulações de aviação. Em contrapartida, a entrada de pessoas novas traz ideias.'],
     ['O que se diz na equipa fica na equipa.', 'A confidencialidade interna facilita falar de erros e de dúvidas. Tem limites: situações de assédio, de risco para a segurança ou de ilegalidade devem ser comunicadas pelos canais próprios.'],
     ['Sem prazos apertados, uma equipa não rende.', 'A relação entre pressão e desempenho costuma ser descrita como um U invertido (lei de Yerkes-Dodson): pouca pressão desmobiliza, pressão a mais prejudica, sobretudo em tarefas complexas.'],
+    ['Em Portugal trabalha-se mais em equipa do que no resto da Europa.', 'No inquérito europeu às condições de trabalho de 2024, 59 % dos trabalhadores da UE disseram trabalhar numa equipa com objetivos comuns e que planeia o seu trabalho. Em Portugal são cerca de 40 %, um dos valores mais baixos (Eurofound, 2026).'],
+    ['Na maioria das equipas, as pessoas dizem à vontade o que está mal.', 'No inquérito europeu às condições de trabalho de 2024, 48 % dos trabalhadores disseram sentir-se bastante à vontade para falar dos problemas da equipa, 39 % mais ou menos e 5 % nada à vontade (Eurofound, 2026).'],
   ], m: [
     ['As equipas onde se pode admitir um erro sem medo aprendem mais.', 'Facto. Nas equipas onde se pode perguntar, discordar e errar sem ser humilhado (segurança psicológica), aprende-se mais e o desempenho é melhor (Edmondson, 1999).'],
     ['Uma boa equipa faz-se juntando os melhores talentos.', 'Mito. A partir do estudo de equipas reais, Hackman (2002) concluiu que o desempenho depende menos do talento individual e mais das condições criadas à volta da equipa: uma direção clara, uma estrutura que facilite o trabalho e um contexto de apoio.'],
@@ -627,6 +786,9 @@ const TEMAS = [
     'Eu já fiz parte de uma equipa de que ainda hoje tenho saudades.',
     'Eu já fiquei com a tarefa que ninguém queria.',
     'Eu já festejei com a equipa um trabalho bem feito.',
+    'Eu já trabalhei com colegas que nunca vi em pessoa.',
+    'Eu já disse em voz alta o problema que toda a equipa via.',
+    'Eu já entrei numa equipa onde todos já se conheciam.',
   ], s: [
     'Eu já vi outra pessoa ficar com os louros do meu trabalho.',
     'Eu já me calei para não estragar o ambiente.',
@@ -659,7 +821,7 @@ const TEMAS = [
     ['O fim de um atendimento conta mais do que o princípio.', 'Lembramo-nos de uma experiência sobretudo pelo momento mais intenso e pelo final: é a regra do pico-fim (Kahneman). Um bom fecho, com o resumo do que ficou combinado, pesa na memória que o cliente leva.'],
     ['Quem atende deve seguir o guião à risca.', 'Os guiões dão consistência e segurança a quem começa. Aplicados palavra a palavra, fazem o cliente sentir que não foi ouvido: a prática recomendada é fixar os pontos obrigatórios e deixar liberdade na forma.'],
     ['Um cliente zangado precisa primeiro de ser ouvido e só depois de uma solução.', 'Enquanto a pessoa não sente que foi ouvida, tende a repetir a queixa e a subir o tom. Deixar falar sem interromper, resumir o que disse e só depois propor a solução é a sequência mais recomendada.'],
-    ['O cliente interno merece o mesmo cuidado do que o cliente externo.', '«Cliente interno» é o colega ou o serviço que depende do nosso trabalho. A ideia vem da gestão da qualidade: a qualidade que chega ao cliente final depende de cada passo da cadeia dentro da organização.'],
+    ['Um colega de outro setor merece o mesmo cuidado do que um cliente.', '«Cliente interno» é o colega ou o serviço que depende do nosso trabalho. A ideia vem da gestão da qualidade: a qualidade que chega ao cliente final depende de cada passo da cadeia dentro da organização.'],
     ['Pedir a opinião dos clientes só serve se depois se mudar alguma coisa.', 'Os inquéritos de satisfação criam expectativas: quem responde espera ser ouvido. Dizer aos clientes o que mudou por causa das suas respostas é uma prática recomendada para manter a participação.'],
     ['Num bom atendimento, o cliente nunca ouve «isso não é comigo».', 'Ser passado de pessoa em pessoa e ter de repetir a história está entre as queixas mais frequentes dos clientes. Uma alternativa é acompanhar a passagem: explicar o caso ao colega antes de transferir.'],
     ['Atender bem é uma questão de feitio.', 'A simpatia natural ajuda, mas o atendimento tem técnicas que se aprendem: acolher, fazer perguntas, reformular, lidar com objeções e fechar o contacto. São conteúdos habituais da formação profissional na área.'],
@@ -667,10 +829,11 @@ const TEMAS = [
     ['Quem atende ao público é a cara da organização.', 'Jan Carlzon, da companhia aérea SAS, chamou «momentos da verdade» a cada contacto entre um cliente e um funcionário: é nesses instantes, e não na publicidade, que o cliente forma a imagem da empresa.'],
     ['Não se deve discutir com um cliente, mesmo quando ele não tem razão.', 'Contrariar diretamente tende a pôr o cliente na defensiva. Uma técnica comum é reconhecer o ponto de vista («compreendo que tenha ficado com essa ideia») e só depois apresentar os factos, evitando o «mas».'],
     ['Dizer «não se preocupe» tranquiliza o cliente.', 'Pedir para não pensar numa coisa torna-a mais presente (Wegner et al., 1987), e, ao ler uma negação, começamos por imaginar a situação negada e só depois a corrigimos (Kaup et al., 2006). É de esperar, por isso, que «não se preocupe» ponha a preocupação à frente, embora nenhum destes estudos tenha testado a frase.'],
+    ['Aturar clientes mal-educados faz parte do trabalho.', 'Num inquérito a mais de 41 000 locais de trabalho de 30 países europeus, 56 % disseram ter de lidar com clientes, doentes ou alunos difíceis. Entre esses, nos que têm 20 ou mais pessoas, só 54 % tinham um procedimento para ameaças, abusos ou agressões (EU-OSHA, 2025).'],
+    ['Pagar uma fatura uns dias depois do prazo não tem mal.', 'Em Portugal, só 20 % das empresas pagam aos fornecedores dentro do prazo; a média da UE é de 52 %. Os atrasos passam de empresa em empresa, em efeito dominó, e pesam mais nas pequenas e médias (Informa D&B, 2026).'],
   ], m: [
     ['O cliente prefere uma resposta concreta a uma resposta simpática mas vaga.', 'Facto. Em interações reais de apoio ao cliente, respostas com linguagem mais concreta (nomear o produto, o dia, a ação) deixaram os clientes mais satisfeitos, porque mostram que o atendedor ouviu (Packard & Berger, 2021).'],
     ['Dizer «nós tratamos disto» soa melhor ao cliente do que «eu trato disto».', 'Mito. Quando o atendedor fala na primeira pessoa («eu trato disto»), os clientes sentem mais empatia e iniciativa do que com «nós» (Packard et al., 2018).'],
-    ['Ao telefone, o cliente percebe se estamos a sorrir.', 'Facto. Tartter (1980) gravou pessoas a ler as mesmas palavras a sorrir e sem sorrir, e quem ouvia reconheceu as versões a sorrir acima do acaso: o sorriso muda o som da voz. Os ouvintes distinguem até tipos diferentes de sorriso só pela voz (Drahota et al., 2008).'],
   ], j: [
     'Eu já respondi mal a um cliente por estar num dia pior.',
     'Eu já disse «isso não é comigo» só para me livrar.',
@@ -679,29 +842,32 @@ const TEMAS = [
     'Eu já reclamei e fiquei mais cliente do que era.',
     'Eu já desisti de uma chamada por estar à espera há demasiado tempo.',
     'Eu já escrevi no livro de reclamações.',
+    'Eu já voltei a um sítio só por causa de quem lá atende.',
+    'Eu já me esqueci de pagar uma conta.',
+    'Eu já desejei falar com uma pessoa em vez de uma máquina.',
   ], s: [
     'Eu já fingi que não vi um cliente para não ter de o atender.',
+    'Eu já ouvi um insulto de um cliente.',
   ] },
   { n: 'Ética e diversidade', f: 'Como decidimos quando a regra e a consciência não dizem o mesmo?', c: [
     ['O que é legal é ético.', 'A lei marca o mínimo exigível; a ética pergunta o que é correto. Houve práticas legais que hoje consideramos inaceitáveis, e há comportamentos pouco éticos que nenhuma lei proíbe, como quebrar uma promessa.'],
     ['Uma mentira pequena pode ser a atitude mais correta.', 'É um debate clássico: para Kant, mentir é sempre errado; para as éticas das consequências, depende dos efeitos. As «mentiras piedosas» são comuns no dia a dia, e muitas pessoas veem-nas como uma gentileza.'],
     ['As regras são para todos, sem exceção.', 'A igualdade perante a lei está no artigo 13.º da Constituição portuguesa. Isso não impede regras diferentes para situações diferentes, como a proteção na parentalidade ou os apoios a pessoas com deficiência.'],
-    ['Em Roma, sê romano.', 'Adaptar-se aos costumes locais facilita a convivência e mostra respeito. O limite costuma pôr-se nos direitos humanos: a Declaração Universal de 1948 afirma direitos que valem para todas as pessoas, em qualquer cultura.'],
     ['Tratar todos por igual é tratar todos de forma justa.', 'Distingue-se igualdade (dar o mesmo a todos) de equidade (dar a cada pessoa o que precisa para ter as mesmas oportunidades). Uma rampa de acesso é um exemplo: não serve todos da mesma maneira, mas torna o acesso justo.'],
     ['Ver um colega fazer algo errado e calar é ser cúmplice.', 'Calar é frequente: por medo de represálias, por lealdade ou por se achar que nada vai mudar. Em Portugal, a Lei n.º 93/2021 protege quem denuncia infrações e obriga as organizações com 50 ou mais trabalhadores a ter um canal de denúncia.'],
     ['Todos temos preconceitos.', 'Categorizar é uma forma normal de o cérebro simplificar o mundo (Allport, 1954), e é daí que nascem os estereótipos. Ter um estereótipo na cabeça não obriga a agir de acordo com ele: é aí que entra a escolha.'],
     ['Uma piada é só uma piada.', 'A intenção de quem diz e o efeito em quem ouve podem não coincidir. A lei portuguesa define assédio como o comportamento indesejado que tem o objetivo ou o efeito de afetar a dignidade da pessoa ou de criar um ambiente hostil.'],
-    ['No trabalho, o mérito é o único critério que conta.', 'O mérito é o critério desejável, mas é avaliado por pessoas. Em estudos com currículos iguais, enviados com nomes diferentes, os candidatos com nomes associados a minorias receberam menos convites para entrevista.'],
-    ['As quotas são uma forma de injustiça.', 'É um debate em aberto. Em Portugal há quotas legais: a paridade nas listas eleitorais, a representação equilibrada nos órgãos das empresas públicas e cotadas em bolsa, e quotas de emprego para pessoas com deficiência.'],
+    ['No trabalho, só o mérito devia contar.', 'O mérito é o critério desejável, mas é avaliado por pessoas. Em estudos com currículos iguais, enviados com nomes diferentes, os candidatos com nomes associados a minorias receberam menos convites para entrevista.'],
+    ['As quotas para mulheres ou para pessoas com deficiência são uma injustiça.', 'É um debate em aberto. Em Portugal há quotas legais: a paridade nas listas eleitorais, a representação equilibrada nos órgãos das empresas públicas e cotadas em bolsa, e quotas de emprego para pessoas com deficiência.'],
     ['Aceitar uma prenda de um cliente ou fornecedor não tem mal nenhum.', 'Muitas organizações, e a administração pública, têm códigos de conduta com regras sobre ofertas, por causa dos conflitos de interesses. Mesmo as pequenas ofertas criam vontade de retribuir: é a norma da reciprocidade.'],
     ['Usar a impressora do trabalho para coisas pessoais é roubar.', 'As pequenas apropriações são muitas vezes vistas como normais («toda a gente faz»). Em experiências sobre honestidade, muitas pessoas fazem um pouco de batota, mas só até ao ponto em que ainda se veem como honestas (Mazar et al., 2008).'],
     ['Os fins justificam os meios.', 'A frase é atribuída a Maquiavel, mas não aparece assim em «O Príncipe». Na ética, quem julga as ações pelos resultados chama-se consequencialista; quem defende que há atos errados em si mesmos, deontologista.'],
-    ['Cumprir ordens iliba quem as cumpre.', 'Nas experiências de Milgram (1963), a maioria dos participantes obedeceu até aplicar choques que julgava perigosos. Para os funcionários do Estado, a Constituição portuguesa diz que o dever de obediência cessa quando a ordem implica um crime (artigo 271.º).'],
+    ['Quem só cumpriu ordens não tem culpa.', 'Nas experiências de Milgram (1963), a maioria dos participantes obedeceu até aplicar choques que julgava perigosos. Para os funcionários do Estado, a Constituição portuguesa diz que o dever de obediência cessa quando a ordem implica um crime (artigo 271.º).'],
     ['Uma pessoa honesta é honesta em todas as situações.', 'Os estudos clássicos de Hartshorne e May (1928), com milhares de crianças, mostraram que a honestidade variava muito de situação para situação: quem não copiava num teste podia fazer batota num jogo. O contexto pesa.'],
     ['O respeito tem de se merecer.', 'Distingue-se o respeito devido a qualquer pessoa, pela sua dignidade, do respeito que se ganha pelo que se faz (estima ou admiração). O primeiro está na base dos direitos humanos e não depende do mérito.'],
     ['Os mais velhos merecem mais respeito do que os mais novos.', 'O respeito pelos mais velhos é um valor forte em muitas culturas. A discriminação pela idade, chamada idadismo, atinge tanto os mais velhos como os mais novos, e a lei do trabalho portuguesa proíbe-a.'],
     ['Homens e mulheres já têm as mesmas oportunidades no trabalho.', 'Em Portugal, segundo os dados oficiais, as mulheres continuam a ganhar, em média, menos do que os homens e estão em minoria nos cargos de direção, apesar de terem, em média, mais escolaridade.'],
-    ['A linguagem inclusiva é um exagero.', 'É um tema em debate. Há estudos em que o masculino genérico («os candidatos») leva as pessoas a imaginar sobretudo homens. Vários organismos públicos, em Portugal e na União Europeia, publicaram guias de linguagem inclusiva.'],
+    ['Dizer «todos e todas» é um exagero.', 'É um tema em debate. Há estudos em que o masculino genérico («os candidatos») leva as pessoas a imaginar sobretudo homens. Vários organismos públicos, em Portugal e na União Europeia, publicaram guias de linguagem inclusiva.'],
     ['O trabalho e a religião não se devem misturar.', 'A liberdade religiosa está protegida pela Constituição e por lei própria. A Lei da Liberdade Religiosa prevê, em certas condições, a dispensa do trabalho no dia de descanso e nas festividades da confissão do trabalhador.'],
     ['Quem vem de fora deve adaptar-se a quem cá está.', 'Os modelos de integração falam num processo de dois sentidos: quem chega aprende a língua e as regras, e quem acolhe ajusta-se e abre espaço. Berry chamou «integração» a manter a cultura de origem e participar na nova.'],
     ['Publicar uma fotografia de colegas nas redes sociais sem lhes perguntar não tem mal.', 'A imagem de uma pessoa é um direito protegido: o Código Civil português estabelece que o retrato de alguém não pode ser exposto ou publicado sem o seu consentimento, salvo exceções.'],
@@ -711,10 +877,12 @@ const TEMAS = [
     ['É aceitável copiar um texto da internet se não for para vender.', 'O direito de autor protege a obra desde que é criada, sem necessidade de registo, e usá-la exige autorização, salvo exceções como a citação com indicação da fonte. Não cobrar pelo uso não altera isso.'],
     ['A ética aprende-se em casa, não numa formação.', 'Os valores começam na infância, mas o raciocínio moral continua a desenvolver-se na idade adulta (Kohlberg). A formação não muda o carácter; ajuda a reconhecer dilemas, a conhecer as regras e a saber a quem recorrer.'],
     ['Ser tolerante é aceitar tudo.', 'Tolerar é conviver com o que não se aprova, dentro de limites. Karl Popper chamou «paradoxo da tolerância» à ideia de que uma sociedade que tolera tudo, incluindo a intolerância, acaba por perder a própria tolerância.'],
-    ['Não ver cores nem diferenças é a melhor forma de não discriminar.', 'Ignorar as diferenças («para mim são todos iguais») parte de uma boa intenção, mas pode esconder desigualdades reais. Vários estudos associam a valorização das diferenças a melhores relações entre grupos.'],
+    ['Para não discriminar, o melhor é tratar todos como se fossem iguais.', 'Ignorar as diferenças («para mim são todos iguais») parte de uma boa intenção, mas pode esconder desigualdades reais. Vários estudos associam a valorização das diferenças a melhores relações entre grupos.'],
     ['Uma boa ação conta, mesmo que seja feita por interesse.', 'É outra divisão clássica: para Kant, o valor moral de um ato está na intenção; para os utilitaristas, como Stuart Mill, está nas consequências. As duas tradições dariam respostas diferentes a esta afirmação.'],
     ['Num processo de seleção, a aparência não devia contar.', 'Há um efeito conhecido como halo: uma característica positiva, como a boa aparência, leva a avaliar melhor outras qualidades da pessoa. As entrevistas estruturadas, com as mesmas perguntas e critérios para todos, reduzem-no.'],
     ['Quem não tem nada a esconder não precisa de privacidade.', 'A proteção de dados é um direito fundamental na União Europeia, haja ou não algo a esconder. O RGPD exige, por exemplo, que os dados sejam recolhidos para fins determinados e apenas na medida do necessário.'],
+    ['A formação sobre diversidade devia ser obrigatória.', 'Uma meta-análise de 12 estudos encontrou um efeito pequeno, mas real, da formação em diversidade no comportamento no trabalho. Ser obrigatória não fez diferença; o que mais ajudou foi planear, ainda na formação, como aplicar o que se aprendeu (Zirn & Wisshak, 2025).'],
+    ['Se houvesse assédio na minha equipa, eu saberia.', 'Num inquérito mundial de 2021, quase 23 % das pessoas empregadas disseram já ter sofrido violência ou assédio no trabalho, e só cerca de metade das vítimas tinha contado a alguém (OIT, 2022).'],
   ], m: [
     ['Conviver com pessoas diferentes de nós reduz o preconceito.', 'Facto. Uma meta-análise de 515 estudos confirmou que o contacto entre grupos reduz o preconceito, e mais ainda quando há igualdade de estatuto, objetivos comuns, cooperação e apoio das instituições (Pettigrew & Tropp, 2006).'],
     ['Cada cultura tem valores completamente diferentes.', 'Mito. A teoria de Schwartz (1992), testada em dezenas de países, identifica dez valores reconhecidos em praticamente todas as culturas. O que distingue pessoas e culturas é a ordem em que os põem.'],
@@ -728,10 +896,13 @@ const TEMAS = [
     'Eu já devolvi troco que me deram a mais.',
     'Eu já tive de explicar um costume da minha terra a alguém de fora.',
     'Eu já provei uma comida de outro país que passou a ser das minhas preferidas.',
+    'Eu já fui a única pessoa «diferente» numa sala.',
+    'Eu já vivi ou trabalhei noutro país.',
   ], s: [
     'Eu já fiz de conta que não vi uma coisa errada.',
     'Eu já percebi que tinha um preconceito.',
     'Eu já contei uma mentira para proteger um colega.',
+    'Eu já me ri de uma piada que ofendeu alguém.',
   ] },
 ];
 const LADOS = { c: ['Concordo', 'Discordo'], m: ['Facto', 'Mito'], j: ['Eu já', 'Eu nunca'] };
@@ -755,10 +926,216 @@ console.assert(new Set(todas).size === todas.length && TEMAS.every(t => t.f && t
   && t.m.every(f => /^(Facto|Mito|Em parte)[,.]/.test(f[1]))), 'afirmações repetidas, em falta, sem nota ou sem veredicto');
 
 const $ = id => document.getElementById(id);
-let fila = [], i = 0, fecho = '';
+let fila = [], i = 0, fecho = '';   // i = -1: a sala à distância está aberta e ainda não há afirmação
 
 $('temas').innerHTML = [...TEMAS, { n: 'As minhas' }].map((t, k) => `<label class="pil"><input type="checkbox" value="${k}"><span>${t.n}</span></label>`).join('');
 try { $('minhas').value = localStorage.getItem(CHAVE) || ''; } catch (e) {}
+
+// ---------- À distância: a sala ----------
+// O servidor (à parte) guarda a afirmação do momento; os nomes e as posições só existem enquanto cada página está aberta.
+const SALAS = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:8808' : 'https://de-que-lado-salas.jmatosaraujo99.workers.dev';
+const convite = (new URLSearchParams(location.search).get('sala') || '').toUpperCase();   // a página aberta pela ligação é a de quem participa
+const GUARDA = 'de-que-lado:' + (convite || 'sala'), PASSOS = 4;   // PASSOS: quantas vezes se anda do meio até à ponta
+const gente = new Map(), bonecos = new Map();   // pid → { id, nome, av, x, s, ok } (ok: já escolheu) · pid → elemento
+let aberto = true, comVez = [], falaram = new Set();   // aberto: os lugares estão à vista · comVez: quem tem a palavra · falaram: para não chamar sempre as mesmas pessoas
+let longe = false, sala = null, eu = null, ws = null, viva = true;
+const conta = a => a.d ?? ($('meioTermo').checked && !!MEIO[a.k]);   // ficar ao meio também é uma resposta
+const aoMeio = a => a.m || (conta(a) ? MEIO[a.k] : 'Por decidir');
+// fica só neste separador: recarregar a página não fecha a sala nem muda o avatar
+function guardar() { try { sessionStorage.setItem(GUARDA, JSON.stringify(sala.chave ? { ...sala, fila, i, fecho } : sala)); } catch (e) {} }
+function esquecer() { try { sessionStorage.removeItem(GUARDA); } catch (e) {} }
+const enviar = m => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); };
+
+function ligar() {
+  const w = ws = new WebSocket(SALAS.replace('http', 'ws') + '/api/s/' + sala.codigo);
+  viva = true;
+  w.onopen = () => enviar({ o: 'ola', chave: sala.chave, seg: sala.seg, nome: sala.nome, av: sala.av, x: sala.x, ok: sala.ok, v: sala.v });
+  w.onmessage = e => { if (w === ws) { viva = true; if (e.data !== 'pong') receber(JSON.parse(e.data)); } };
+  w.onclose = e => { if (w === ws) cair(e.code); };
+}
+const FIM = { 4000: 'Falta o nome.', 4001: 'A atividade foi aberta noutro separador.', 4003: 'Esta sala já não está disponível.', 4004: 'Esta sala já não existe. Confirmar a ligação com quem conduz a atividade.', 4009: 'A sala está cheia.' };
+function cair(codigo) {
+  ws = null;
+  if (!FIM[codigo]) { $('rede').hidden = false; setTimeout(() => ws || ligar(), 1500); return; }
+  esquecer();
+  sala = null;
+  $('jogo').hidden = $('rede').hidden = true;
+  if (convite) { $('entrar').hidden = $('erro').hidden = false; $('erro').textContent = FIM[codigo]; }
+  else { $('inicio').hidden = false; $('conta').textContent = 'A sala fechou-se. Carrega em «Começar» para abrir outra.'; }
+}
+// um telemóvel que perde a rede nem sempre dá por isso: sem resposta ao sinal, liga-se outra vez
+setInterval(() => {
+  if (!ws || ws.readyState !== 1) return;
+  if (!viva) { const velha = ws; cair(); velha.close(); return; }
+  viva = false;
+  ws.send('ping');
+}, 20000);
+
+function receber(m) {
+  if (m.o === 'sala') {
+    $('rede').hidden = true;
+    gente.clear();
+    for (const p of m.gente) gente.set(p.id, p);
+    aberto = !m.a || !m.a.k || m.a.r;
+    comVez = m.a && m.a.p || [];
+    if (sala.chave) { if (m.eu === 'anf' && (m.a ? m.a.f : '') !== (i < 0 ? '' : (fila[i] || { f: fecho }).f)) dizerFrase(); }   // a rede caiu a meio de um «Seguinte»
+    else {
+      const nova = sala.v !== m.v || $('jogo').hidden;
+      if (m.eu) eu = m.eu;
+      const p = gente.get(eu);
+      if (m.eu) p.x = m.x;
+      else if (!nova) p.x = sala.x;   // revelação: a minha seta mais recente pode ainda vir a caminho
+      Object.assign(sala, { v: m.v, x: p.x, ok: p.ok });
+      guardar();
+      if (nova) {
+        [fila, i, fecho] = m.a ? [m.a.k ? [m.a] : [], 0, m.a.f] : [[], -1, ''];
+        if ($('jogo').hidden) { longe = true; $('jogo').classList.add('pessoa'); $('setas').hidden = false; abrirJogo(); } else mostrar(1);
+      }
+    }
+  } else if (m.o === 'p') {
+    if (m.p.id === eu) { m.p.x = sala.x; sala.ok = m.p.ok; }   // a seta já andou aqui; a resposta pode vir atrasada
+    gente.set(m.p.id, m.p);
+  } else if (m.o === 'palavra') comVez = m.ids;
+  else if (m.o === 'passo') { if (comVez.includes(m.id)) chamar(m.id); return; }
+  else gente.delete(m.id);
+  arrumar();
+}
+function dizerFrase() {
+  const a = fila[i];
+  enviar({ o: 'frase', a: i < 0 ? null : a ? { f: a.f, t: a.t, k: a.k, num: (i + 1) + ' / ' + fila.length, m: aoMeio(a), d: conta(a) } : { f: fecho, t: 'Para fechar' } });
+}
+// Dar a palavra: uma pessoa de cada lado, ao acaso, primeiro quem ainda não falou. passou: quem passou a vez, para chamar outra do mesmo lado
+function chamar(passou) {
+  const lado = p => Math.sign(p.x), todos = [...gente.values()], deFora = new Set(passou ? [...comVez] : []);
+  const sortear = z => {
+    const l = baralhar(todos.filter(p => lado(p) === z && !deFora.has(p.id))), p = l.find(p => !falaram.has(p.id)) || (passou ? null : l[0]);
+    if (p) falaram.add(p.id);
+    return p ? [p.id] : [];
+  };
+  const quem = passou && gente.get(passou);
+  comVez = passou ? [...comVez.filter(id => id !== passou), ...(quem ? sortear(lado(quem)) : [])] : [-1, ...(conta(fila[i]) ? [0] : []), 1].flatMap(sortear);
+  enviar({ o: 'palavra', ids: comVez });
+  arrumar();
+}
+$('palavra').onclick = () => chamar();
+$('passar').onclick = () => enviar({ o: 'passo' });
+function mover(d) {   // d: -1 ou 1, um passo; 0, voltar ao meio
+  const p = gente.get(eu), x = p && (d ? Math.max(-PASSOS, Math.min(PASSOS, p.x + d)) : 0);
+  if (!p || (d && x === p.x) || (!fila[i] && i >= 0)) return;   // na pergunta de fecho não há lados
+  p.x = sala.x = x;
+  p.s = Infinity;   // chegou agora: quem já lá está não sai do sítio
+  guardar();
+  enviar({ o: 'x', x, v: sala.v });
+  arrumar();
+}
+
+// Cada pessoa vai para a casa livre mais perto de onde quer estar, sempre do lado que escolheu: ninguém fica tapado
+function arrumar() {
+  const cx = $('gente'), W = cx.clientWidth / 3, n = Math.max(gente.size, 1), a = fila[i];
+  const topo = $('chao').getBoundingClientRect().top, rot = Math.max(...['rotE', 'rotD', 'rotM'].map(id => $(id).getBoundingClientRect().bottom - topo));
+  const y0 = Math.max(rot, 20) + 6, H = cx.clientHeight - y0 - 4;
+  if (H < 10) return;
+  let lc = 140, C, L;   // lado da casa, colunas e linhas: as maiores casas em que a sala toda cabe num só lado
+  do { lc -= 2; C = Math.floor((W - 6) / lc); L = Math.floor(H / (lc * 1.3)); } while (C * L < n && lc > 24);
+  C = Math.max(C, 1); L = Math.max(L, 1);
+  cx.style.setProperty('--lc', lc + 'px');
+  cx.classList.toggle('apertado', lc < 46);   // sem espaço para os nomes: fica só o da própria pessoa
+  const ocupadas = new Set(), lados = [[], [], []];
+  for (const p of [...gente.values()].sort((p, q) => p.s - q.s)) {
+    const z = Math.sign(p.x) + 1, soma = [...p.id].reduce((s, c) => s * 31 + c.charCodeAt(0) & 0xffff, 7);
+    const longeDoMeio = (Math.abs(p.x) - 1) / (PASSOS - 1) * (C - 1), c0 = [C - 1 - longeDoMeio, (C - 1) / 2, longeDoMeio][z], l0 = soma % L;
+    let melhor = [0, l0, Infinity];
+    for (let c = 0; c < C; c++) for (let l = 0; l < L; l++) {
+      const custo = Math.abs(c - c0) * 2 + Math.abs(l - l0);
+      if (custo < melhor[2] && !ocupadas.has(z + ',' + c + ',' + l)) melhor = [c, l, custo];
+    }
+    const [c, l] = melhor, perto = z !== 1 && Math.abs(c - c0) <= .5 ? c0 - c : 0;   // o passo que não chega a mudar de coluna também se vê
+    ocupadas.add(z + ',' + c + ',' + l);
+    lados[z].push(p.nome);
+    let el = bonecos.get(p.id);
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'av' + (p.id === eu ? ' eu' : '');
+      el.innerHTML = desenhar(p.av) + '<span></span>';   // desenhar só usa números; o nome entra como texto
+      cx.append(el);
+      bonecos.set(p.id, el);
+    }
+    if (el.lastChild.textContent !== p.nome) el.lastChild.textContent = p.nome;
+    el.classList.toggle('ok', !aberto && p.ok);
+    el.classList.toggle('fala', comVez.includes(p.id));
+    const x = z * W + (W - C * lc) / 2 + (c + perto * .3) * lc + (soma % 7 - 3) / 3 * lc * .05, y = y0 + H - (L - l) * lc * 1.3 + (soma % 5 - 2) / 2 * lc * .04;
+    const onde = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+    if (el.style.transform && el.style.transform !== onde) { el.classList.add('anda'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('anda'), 600); }
+    el.style.transform = onde;
+  }
+  for (const [id, el] of bonecos) if (!gente.has(id)) { el.remove(); bonecos.delete(id); }
+  const ok = [...gente.values()].filter(p => p.ok).length, rotulos = a ? [LADOS[a.k][0], aoMeio(a), LADOS[a.k][1]] : ['À esquerda', 'Ao meio', 'À direita'];
+  $('nE').textContent = a && aberto ? lados[0].length : '';
+  $('nD').textContent = a && aberto ? lados[2].length : '';
+  if (a) $('rotM').textContent = aberto ? rotulos[1] + ' · ' + lados[1].length : ok + ' de ' + gente.size + (ok === 1 ? ' já escolheu' : ' já escolheram');
+  cx.setAttribute('aria-label', aberto ? rotulos.map((r, z) => r + ': ' + (lados[z].join(', ') || 'ninguém')).join('. ') : 'As escolhas estão escondidas até à revelação');
+  const nomes = comVez.map(id => gente.get(id)).filter(Boolean).map(p => p.nome), diz = nomes.length ? 'Com a palavra: ' + nomes.join(', ').replace(/, ([^,]*)$/, ' e $1') : '';
+  if ($('comvez').textContent !== diz) { $('comvez').textContent = diz; $('comvez').hidden = !diz; ajustar(); return arrumar(); }   // a faixa tira altura à afirmação
+  if (!convite) {
+    $('palavra').hidden = !a || !aberto || !lados[0].length && !lados[2].length;
+    $('seg').textContent = a && !aberto ? 'Revelar' : 'Seguinte →';
+    return;
+  }
+  const parado = !a && i >= 0, meio = !!a && conta(a), vez = comVez.includes(eu);
+  for (const [id, r] of [['paraE', a ? rotulos[0] : 'Esquerda'], ['paraD', a ? rotulos[2] : 'Direita']]) { $(id).querySelector('span').textContent = r; $(id).disabled = parado; }
+  $('paraM').hidden = !meio;
+  $('paraM').textContent = meio ? rotulos[1] : '';
+  $('setas').classList.toggle('tres', meio);
+  $('vez').hidden = !vez;
+  const onde = !a ? '' : vez ? 'Tem a palavra. Quem não quiser falar pode passar a vez.' : sala.x || (meio && sala.ok) ? 'Escolha: ' + rotulos[Math.sign(sala.x) + 1] + (aberto ? '' : ' · escondida até à revelação') : aberto ? 'Sem escolha' : 'Escolher um lado: ninguém vê até à revelação';
+  if ($('pos').textContent !== onde) $('pos').textContent = onde;
+}
+$('paraE').onclick = () => mover(-1);
+$('paraD').onclick = () => mover(1);
+$('paraM').onclick = () => mover(0);
+
+function mostrarLigacao() {
+  const url = location.href.split(/[?#]/)[0] + '?sala=' + sala.codigo;
+  if ($('url').value === url) return;
+  $('url').value = url;
+  const por = () => { $('qr').innerHTML = ''; new QRCode($('qr'), { text: url, width: 440, height: 440, correctLevel: QRCode.CorrectLevel.M }); $('qr').title = ''; };
+  if (window.QRCode) return por();
+  $('qr').hidden = true;   // sem o código QR, a ligação chega
+  const s = Object.assign(document.createElement('script'), { src: 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js', integrity: 'sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==', crossOrigin: 'anonymous' });
+  s.onload = () => { $('qr').hidden = false; por(); };
+  document.head.append(s);
+}
+for (const b of document.querySelectorAll('.copiar')) b.onclick = async () => {
+  try { await navigator.clipboard.writeText($('url').value); }
+  catch (e) { $('url').select(); document.execCommand('copy'); }
+  b.textContent = 'Copiada ✓';
+  setTimeout(() => b.textContent = 'Copiar ligação', 2000);
+};
+
+// ---------- À distância: avatares ----------
+// av = [cabelo, pele, roupa]. Cada cabelo é [cor, o que fica atrás da cabeça, o que fica à frente]
+const CAPA = 'M18.6 21C17 9 24 5 32 5s15 4 13.4 16c-1.6-4.6-4-7-8-8-5 2.2-11 1.6-14.2 2.4-2.4.8-3.8 3-4.6 5.6z';
+const CABELOS = [
+  ['#3B2417', '', `<path d="${CAPA}"/>`],
+  ['#1B1512', '<rect x="16.5" y="6" width="31" height="38" rx="14"/>', `<path d="${CAPA}"/>`],
+  ['#C98A2B', '<rect x="16.5" y="6" width="31" height="29" rx="13"/>', '<path d="M18.6 21C17 9 24 5 32 5s15 4 13.4 16c-.6-3-1.4-5-2.4-6.6-7 1.6-15 1.6-22 0-1 1.6-1.8 3.6-2.4 6.600z"/>'],
+  ['#241611', '<circle cx="32" cy="16" r="17"/>', '<path d="M19 20c0-9 5-13 13-13s13 4 13 13c-2-4-5-6.5-13-6.500S21 16 19 20z"/>'],
+  ['#8A3B1D', '<circle cx="32" cy="2.5" r="6.5"/>', `<path d="${CAPA}"/>`],
+  ['#5B4636', '', '<path d="M19.2 23c0 9 5.5 12.5 12.8 12.500S44.8 32 44.8 23c-1.5 3-3.8 4.6-6.5 4.600h-12.600c-2.7 0-5-1.6-6.5-4.600z"/>'],
+  ['#00857A', '<circle cx="32" cy="20" r="17"/><path d="M16 22h32l3 20a28 20 0 0 1-38 0z"/>', '<path d="M18.5 21C18.5 10 25 6.5 32 6.5S45.5 10 45.5 21C43.5 14.5 39 12 32 12s-11.5 2.5-13.5 9z"/><path d="M19 24c2.5 7.5 7 10 13 10s10.5-2.5 13-10c3 9 3 14 0 19H19c-3-5-3-10 0-19z"/>'],
+  ['#8E8A86', '', `<path d="${CAPA}"/>`],
+  ['#E3B85B', '<rect x="16.5" y="6" width="31" height="38" rx="14"/>', `<path d="${CAPA}"/>`],
+];
+const PELES = ['#F6D3B8', '#E8B48E', '#C98B5E', '#9A6240', '#6B4029'];
+const ROUPAS = ['#FFC400', '#FF5747', '#00BFA6', '#FF4D8D', '#FF6B35', '#00B4D8', '#7BC950', '#B79CFF'];
+function desenhar([c, p, r]) {
+  const [cor, tras, frente] = CABELOS[c % CABELOS.length], pele = PELES[p % PELES.length], roupa = ROUPAS[r % ROUPAS.length];
+  const corpo = `<g fill="${cor}">${tras}</g><g fill="#3A4152"><rect class="mA" x="22" y="60" width="9.5" height="30" rx="4.7"/><rect class="mB" x="32.5" y="60" width="9.5" height="30" rx="4.7"/></g>
+    <g fill="${pele}"><g class="mB"><rect x="11" y="42" width="8" height="25" rx="4"/><rect x="11" y="42" width="8" height="18" rx="4" fill="${roupa}"/></g><g class="mA"><rect x="45" y="42" width="8" height="25" rx="4"/><rect x="45" y="42" width="8" height="18" rx="4" fill="${roupa}"/></g><rect x="28" y="30" width="8" height="12"/></g>
+    <rect x="17" y="39" width="30" height="30" rx="11" fill="${roupa}"/><path d="M27.5 39h9a4.5 4.5 0 0 1-9 0z" fill="${pele}"/><circle cx="32" cy="21.5" r="13" fill="${pele}"/><g fill="${cor}">${frente}</g>`;
+  // o corpo desenha-se duas vezes: por baixo, só o contorno creme, para se ver bem no azul e no preto
+  return `<svg viewBox="0 -8 64 102" aria-hidden="true"><g class="contorno">${corpo}</g>${corpo}<g fill="#221A16"><circle cx="27.3" cy="21.5" r="1.7"/><circle cx="36.7" cy="21.5" r="1.7"/></g><path d="M28 27.200q4 3.4 8 0" fill="none" stroke="#221A16" stroke-width="1.7" stroke-linecap="round"/></svg>`;
+}
 
 const quantas = () => +document.querySelector('[name=n]:checked').value;   // 0 = todas
 function minhas() {   // o que a formadora escreveu: «Eu já…» vai para um jogo, o resto para o outro
@@ -779,6 +1156,7 @@ function atualizar() {
   if (chip.hidden) chip.firstElementChild.checked = false;
   $('opMeio').hidden = !ks.some(k => MEIO[k]);
   $('opDelicadas').hidden = !ks.includes('j');
+  $('ajudaOnline').hidden = !$('online').checked;
   $('opMeio').lastElementChild.textContent = 'Com ' + ks.filter(k => MEIO[k]).map(k => '«' + MEIO[k] + '»').join(' ou ') + ' ao meio';
   const total = escolhidos().reduce((s, t) => s + cabem(t), 0), n = quantas();
   $('conta').textContent = !ks.length ? 'Escolhe pelo menos um jogo' : (n ? Math.min(n, total) + ' de ' : '') + total + (total === 1 ? ' afirmação' : ' afirmações');
@@ -803,10 +1181,13 @@ function abrirNota(sim) {
   $('meio').classList.toggle('comnota', sim);
   $('sabe').setAttribute('aria-expanded', String(sim));
   ajustar();
+  if (longe) arrumar();   // com a nota aberta, o chão encolhe
 }
 const calmo = matchMedia('(prefers-reduced-motion: reduce)');
 function mostrar(d = 0) {   // d: 1 avançou, -1 recuou, 0 sem animação
-  const a = fila[i], mexe = d && !calmo.matches, velha = mexe && $('notacx').hidden && $('frase').cloneNode(true);
+  const a = fila[i], porta = i < 0, mexe = d && !calmo.matches, velha = mexe && $('notacx').hidden && $('frase').cloneNode(true);
+  if (longe && sala.chave) { aberto = !a; comVez = []; }   // afirmação nova: lugares escondidos e a palavra volta ao grupo
+  if (longe && !a) $('rotE').textContent = $('rotD').textContent = $('rotM').textContent = '';   // na entrada e no fecho não há lados
   if (a) {   // os lados e o nome da nota vão com o tipo da afirmação: com vários jogos juntos, mudam a meio da ronda
     const [esq, dir] = LADOS[a.k], mudam = mexe && $('rotE').textContent !== esq;
     $('rotE').textContent = esq;
@@ -814,18 +1195,22 @@ function mostrar(d = 0) {   // d: 1 avançou, -1 recuou, 0 sem animação
     $('sabe').textContent = $('nota').dataset.rot = SABE[a.k] || '';
     $('centro').hidden = !MEIO[a.k] || !$('meioTermo').checked;
     $('centro').textContent = '↓ Ao meio: ' + (MEIO[a.k] || '').toLowerCase();
+    $('rotM').textContent = aoMeio(a);
     if (mudam) for (const el of [$('rotE'), $('rotD')]) el.animate({ opacity: [0, 1], transform: ['translateY(.4em)', 'none'] }, { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
   }
-  $('tema').textContent = a ? a.t : 'Para fechar';
-  $('num').textContent = a ? (i + 1) + ' / ' + fila.length : '';
-  $('frase').textContent = a ? a.f : fecho;
+  $('tema').textContent = a ? a.t : porta ? 'Sala aberta' : 'Para fechar';
+  $('num').textContent = a ? a.num || (i + 1) + ' / ' + fila.length : '';
+  $('frase').textContent = a ? a.f.replace(/-(?=\p{L})/gu, '-\u2060') : !porta ? fecho : sala.chave ? '' : 'À espera da primeira afirmação. Entretanto, é possível experimentar as setas.';
+  $('porta').hidden = !porta || !sala.chave;
+  $('ligacao').hidden = !longe || porta;
   $('nota').textContent = a && a.nota || '';
   $('sabe').hidden = !(a && a.nota);
-  $('ant').disabled = i === 0;
-  $('seg').disabled = !a;
+  $('ant').disabled = i === (longe ? -1 : 0);
+  $('seg').disabled = !a && !porta;
   $('meio').classList.toggle('fim', !a);
   $('prog').style.setProperty('--p', Math.min(i + 1, fila.length) / fila.length);
   abrirNota(false);
+  if (longe && sala.chave) { guardar(); dizerFrase(); }
   document.querySelectorAll('.fantasma').forEach(g => g.remove());
   if (!mexe) return;
   if (velha) {   // a afirmação anterior sai para um lado enquanto a nova entra pelo outro
@@ -841,7 +1226,8 @@ function mostrar(d = 0) {   // d: 1 avançou, -1 recuou, 0 sem animação
   $('frase').animate({ opacity: [0, 1], transform: [`translateX(${6 * d}%)`, 'none'] }, { duration: 420, delay: velha ? 100 : 0, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
 }
 function passo(d) {
-  const j = Math.max(0, Math.min(fila.length, i + d));
+  if (d > 0 && longe && fila[i] && !aberto) return enviar({ o: 'revelar' });   // primeiro «Revelar», depois «Seguinte»
+  const j = Math.max(longe ? -1 : 0, Math.min(fila.length, i + d));
   if (j !== i) { i = j; mostrar(d); }
 }
 function ronda(temas, ks, n) {
@@ -854,7 +1240,7 @@ function ronda(temas, ks, n) {
   for (let p = 0; r.length < n && listas.some(l => l[p]); p++) for (const l of listas) if (l[p] && r.length < n) r.push(l[p]);
   return ks.length > 1 ? r : baralhar(r);   // com vários jogos ficam à vez: eu já, concordo ou discordo, mito ou facto
 }
-$('comecar').onclick = () => {
+$('comecar').onclick = async () => {
   const ks = tipos(), temas = escolhidos(), n = quantas() || Infinity;
   const qg = temas.find(t => t.n === 'Quebra-gelo'), outros = temas.filter(t => t !== qg);
   if (qg && outros.length) {   // o Quebra-gelo abre a ronda (a maior parte) e tem as 2 últimas; os outros temas ficam no meio
@@ -865,27 +1251,73 @@ $('comecar').onclick = () => {
   } else fila = ronda(temas, ks, n);
   console.assert(fila.length === Math.min(n, temas.reduce((s, t) => s + cabem(t), 0)), 'ronda incompleta');
   fecho = temas.length === 1 && temas[0].f || FECHO[ks.length > 1 ? 'x' : ks[0]];
-  i = 0;
-  $('inicio').hidden = true;
-  $('jogo').hidden = false;
-  mostrar();
+  longe = $('online').checked;
+  i = longe && !sala ? -1 : 0;   // com a sala já aberta (voltou aos temas), o grupo continua lá dentro
+  if (longe && !sala) {
+    $('comecar').disabled = true;
+    try { sala = await (await fetch(SALAS + '/api/salas', { method: 'POST' })).json(); ligar(); }
+    catch (e) { $('conta').textContent = 'Não foi possível abrir a sala. Confirma a internet e tenta outra vez.'; return; }
+    finally { $('comecar').disabled = false; }
+  }
+  if (!longe) esquecer();
+  abrirJogo();
   $('seg').focus();
 };
+function abrirJogo() {
+  $('inicio').hidden = $('entrar').hidden = true;
+  $('jogo').hidden = false;
+  $('jogo').classList.toggle('online', longe);
+  for (const id of ['chao', 'gente', 'nE', 'nD']) $(id).hidden = !longe;
+  if (longe && sala.chave) mostrarLigacao();
+  mostrar();
+}
 $('voltar').onclick = () => { $('jogo').hidden = true; $('inicio').hidden = false; };
 $('ant').onclick = () => passo(-1);
 $('seg').onclick = () => passo(1);
 $('sabe').onclick = () => abrirNota($('notacx').hidden);
 if (document.documentElement.requestFullscreen) $('ecra').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 else $('ecra').hidden = true;
-addEventListener('resize', () => { if (!$('jogo').hidden) ajustar(); });
+addEventListener('resize', () => { if (!$('jogo').hidden) { ajustar(); if (longe) arrumar(); } });
 // Setas, espaço e as teclas dos comandos de apresentação (PageDown / PageUp). Seta para baixo abre a nota, seta para cima fecha-a.
 addEventListener('keydown', e => {
-  if ($('jogo').hidden) return;
+  if ($('jogo').hidden || e.target === $('url')) return;
+  if (convite) {   // quem participa anda com o avatar
+    const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (d) { e.preventDefault(); mover(d); }
+    return;
+  }
   const noBotao = e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter');
   if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key) && !noBotao) { e.preventDefault(); passo(1); }
   else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); passo(-1); }
   else if (['ArrowDown', 'ArrowUp'].includes(e.key) && !$('sabe').hidden) { e.preventDefault(); abrirNota(e.key === 'ArrowDown'); }
 });
+
+// Ao abrir: quem vem pela ligação escolhe o avatar; quem recarregou a página volta à sala onde estava
+let guardada = null;
+try { guardada = JSON.parse(sessionStorage.getItem(GUARDA)); } catch (e) {}
+if (convite) {
+  $('inicio').hidden = true;
+  $('entrar').hidden = false;
+  const av = guardada ? guardada.av : [CABELOS, PELES, ROUPAS].map(l => Math.floor(Math.random() * l.length));
+  const prever = () => { $('previa').innerHTML = desenhar(av); };
+  prever();
+  for (const b of document.querySelectorAll('[data-av]')) b.onclick = () => { const k = b.dataset.av; av[k] = (av[k] + 1) % [CABELOS, PELES, ROUPAS][k].length; prever(); };
+  $('ficha').onsubmit = e => {
+    e.preventDefault();
+    if (ws || !$('nome').value.trim()) return;
+    $('erro').hidden = true;
+    sala = { codigo: convite, seg: [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join(''), nome: $('nome').value, av, x: 0, v: -1 };
+    ligar();
+  };
+  if (guardada) { $('nome').value = guardada.nome; sala = guardada; ligar(); }
+} else if (guardada) {
+  ({ fila, i, fecho } = guardada);
+  sala = { codigo: guardada.codigo, chave: guardada.chave };
+  longe = $('online').checked = true;
+  atualizar();
+  ligar();
+  abrirJogo();
+}
 </script>
 </body>
 </html>
