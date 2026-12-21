@@ -152,6 +152,9 @@ h1 {
 }
 @keyframes surgir { from { transform: translateY(60px) scale(.7); opacity: 0; } }
 .vale .sobrancelha { color: var(--cobalto); }
+/* a máscara dos recortes corta tudo o que fica fora da caixa: o realce tem de ser por dentro */
+.vale[data-raridade="raro"] { box-shadow: inset 0 0 0 4px var(--acento-turquesa); }
+.vale[data-raridade="lendario"] { box-shadow: inset 0 0 0 5px var(--acento-amarelo); background: linear-gradient(160deg, #FFF3C4, var(--creme) 55%); }
 .vale h2 {
   font-family: var(--fonte-display);
   font-weight: 400;
@@ -208,12 +211,12 @@ h1 {
     </button>
 
     <article class="vale" id="vale" tabindex="-1" aria-live="polite" hidden>
-      <p class="sobrancelha">Vale · 2027</p>
+      <p class="sobrancelha" id="vale-rotulo">Vale · 2027</p>
       <h2 id="vale-titulo"></h2>
       <p class="texto" id="vale-texto"></p>
       <hr>
       <div class="regras">
-        <p>Válido uma vez, numa sessão de formação com Juliana Araújo, durante 2027.</p>
+        <p>Válido uma vez, numa sessão de formação com Juliana Araújo, durante 2027, em data combinada com a formadora.</p>
         <p>Para o usar, basta mostrar este vale (ou uma captura de ecrã) no início da sessão.</p>
       </div>
       <p class="codigo"><span>N.º do vale</span><strong id="vale-codigo"></strong></p>
@@ -237,8 +240,19 @@ h1 {
     ['Passo a vez', 'Numa dinâmica de participação oral, a pessoa portadora deste vale pode passar a vez uma vez. Não se aplica a momentos de avaliação.'],
     ['Mão na roleta', 'A pessoa portadora deste vale é quem gira a roleta da sessão, para sortear grupos, perguntas ou a ordem das apresentações.'],
     ['Caso à escolha', 'A pessoa portadora deste vale propõe o exemplo ou a situação do dia a dia que a turma vai analisar num exercício.'],
-    ['Última palavra', 'A pessoa portadora deste vale escolhe a frase ou a pergunta com que a sessão termina.']
+    ['Última palavra', 'A pessoa portadora deste vale escolhe a frase ou a pergunta com que a sessão termina.'],
+    ['Sessão de cinema', 'Este vale dá à turma uma sessão de cinema durante a formação: um filme escolhido pela formadora e ligado aos temas em estudo. As pipocas ficam por conta da turma.', 'lendario'],
+    ['Intervalo dourado', 'Este vale dá à turma inteira mais 10 minutos de intervalo numa sessão.', 'raro'],
+    ['Jogo da turma', 'Numa sessão, a turma escolhe um dos jogos da formadora para jogar em equipa: Impostor entre nós, Desenha e Adivinha, O Navio Fantasma ou outro.', 'raro'],
+    ['Turma contra formadora', 'A turma prepara dez perguntas sobre os temas da formação e desafia a formadora num quiz. O resultado fica registado para a posteridade.', 'raro'],
+    ['Formador/a por 5 minutos', 'A pessoa portadora deste vale ocupa o lugar da formadora durante 5 minutos, para partilhar com a turma um tema, uma curiosidade ou um talento à sua escolha.'],
+    ['Três perguntas à formadora', 'A pessoa portadora deste vale pode fazer três perguntas à formadora, sobre o tema que quiser, e ela responde à frente da turma (com direito a passar uma).'],
+    ['Dia do dress code', 'A pessoa portadora deste vale escolhe um tema de vestuário para uma sessão: uma cor, um chapéu, uma camisola divertida. A participação da turma é livre.']
   ];
+  // Os vales da turma toda saem menos vezes, para não se repetirem na mesma turma.
+  var PESO = { comum: 4, raro: 3, lendario: 2 };
+  var ROTULO = { comum: 'Vale · 2027', raro: 'Vale raro · 2027', lendario: 'Vale lendário · 2027' };
+  function raridade(i) { return VALES[i][2] || 'comum'; }
   var CHAVE = 'julianaaraujo:prenda-2027';
   var CORES = ['#FFC400', '#F2EFEA', '#FF4D8D', '#00BFA6', '#00B4D8', '#FF6B35'];
   var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -256,7 +270,11 @@ h1 {
   function sortear() {
     var letras = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', c = '';
     for (var i = 0; i < 4; i++) c += letras[Math.floor(Math.random() * letras.length)];
-    return { i: Math.floor(Math.random() * VALES.length), c: 'NATAL27-' + c };
+    var total = 0, i;
+    for (i = 0; i < VALES.length; i++) total += PESO[raridade(i)];
+    var r = Math.random() * total;
+    for (i = 0; i < VALES.length - 1; i++) { r -= PESO[raridade(i)]; if (r < 0) break; }
+    return { i: i, c: 'NATAL27-' + c };
   }
   function obterVale() {
     try {
@@ -291,6 +309,8 @@ h1 {
   prenda.addEventListener('click', function () {
     if (prenda.classList.contains('aberta') || prenda.classList.contains('abanar')) return;
     var v = obterVale();
+    document.getElementById('vale-rotulo').textContent = ROTULO[raridade(v.i)];
+    document.getElementById('vale').setAttribute('data-raridade', raridade(v.i));
     document.getElementById('vale-titulo').textContent = VALES[v.i][0];
     document.getElementById('vale-texto').textContent = VALES[v.i][1];
     document.getElementById('vale-codigo').textContent = v.c;
