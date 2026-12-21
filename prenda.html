@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uma prenda para 2027 | Juliana Araújo</title>
+<meta name="description" content="Boas Festas! Uma pequena prenda para abrir agora e usar numa sessão de formação em 2027.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://julianaaraujo.pt/prenda.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="Uma prenda para 2027">
+<meta property="og:description" content="Boas Festas! Uma pequena prenda para abrir agora e usar numa sessão em 2027.">
+<meta property="og:url" content="https://julianaaraujo.pt/prenda.html">
+<meta property="og:image" content="https://julianaaraujo.pt/media/og-cartao.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css?v=20260915">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  background: radial-gradient(120% 80% at 50% 0%, #2B3AE8 0%, var(--cobalto) 45%, #141FA0 100%);
+  color: var(--creme);
+  font-family: var(--fonte-corpo);
+  font-size: 17px;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+/* neve */
+.neve { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.neve i {
+  position: absolute; top: -12px; left: var(--x);
+  width: var(--t); height: var(--t); border-radius: 50%;
+  background: var(--creme); opacity: var(--o);
+  animation: cair var(--d) linear var(--a) infinite;
+}
+@keyframes cair {
+  to { transform: translate3d(var(--v), 105vh, 0); }
+}
+
+main {
+  position: relative;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: clamp(36px, calc(6 * var(--fluido)), 64px) 20px 40px;
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.sobrancelha {
+  font-family: var(--fonte-etiqueta);
+  font-size: 13px;
+  letter-spacing: var(--ls-etiqueta);
+  text-transform: uppercase;
+  color: var(--creme-suave);
+}
+h1 {
+  font-family: var(--fonte-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-display);
+  font-size: clamp(40px, calc(9 * var(--fluido)), 64px);
+  line-height: 1;
+}
+.dica { color: var(--creme-suave); }
+
+/* a prenda */
+.palco { position: relative; width: 100%; display: flex; justify-content: center; min-height: 300px; align-items: flex-end; }
+.prenda {
+  position: relative;
+  width: 220px; height: 250px;
+  background: none; border: 0; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: respirar 2.6s ease-in-out infinite;
+}
+.prenda:focus-visible { outline: 3px solid var(--acento-amarelo); outline-offset: 10px; border-radius: 8px; }
+@keyframes respirar { 50% { transform: translateY(-6px) rotate(-1deg); } }
+
+.caixa {
+  position: absolute; left: 10px; right: 10px; bottom: 0; height: 160px;
+  background: var(--creme);
+  border-radius: 6px;
+  box-shadow: inset 0 -14px 0 rgba(10,10,10,0.07), 0 18px 30px rgba(0,0,0,0.28);
+}
+.tampa {
+  position: absolute; left: 0; right: 0; bottom: 150px; height: 46px;
+  background: var(--creme);
+  border-radius: 6px;
+  box-shadow: inset 0 -8px 0 rgba(10,10,10,0.08), 0 6px 10px rgba(0,0,0,0.18);
+  transform-origin: 30% 100%;
+}
+.caixa::before, .tampa::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 34px; margin-left: -17px;
+  background: var(--acento-amarelo);
+}
+.caixa::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 52px; height: 28px;
+  background: var(--acento-amarelo);
+}
+.laco { position: absolute; left: 50%; bottom: 40px; width: 0; height: 0; }
+.laco b {
+  position: absolute; bottom: 0; width: 58px; height: 40px;
+  border: 12px solid var(--acento-amarelo); border-radius: 50% 50% 46% 46%;
+}
+.laco b:first-child { right: 2px; transform: rotate(-24deg); transform-origin: right bottom; }
+.laco b:nth-child(2) { left: 2px; transform: rotate(24deg); transform-origin: left bottom; }
+.laco b:last-child {
+  left: -13px; width: 26px; height: 22px; bottom: -6px;
+  border: 0; border-radius: 8px; background: #E5AE00;
+}
+
+.prenda.abanar { animation: abanar .55s ease-in-out; }
+@keyframes abanar {
+  20% { transform: rotate(-6deg); } 40% { transform: rotate(5deg); }
+  60% { transform: rotate(-4deg); } 80% { transform: rotate(2deg); }
+}
+.prenda.aberta { animation: none; cursor: default; }
+.prenda.aberta .tampa { animation: voar .7s cubic-bezier(.2,.7,.3,1) forwards; }
+.prenda.aberta .caixa { animation: afundar .6s ease-in .35s forwards; }
+@keyframes voar { to { transform: translate(-60px, -190px) rotate(-38deg); opacity: 0; } }
+@keyframes afundar { to { transform: translateY(40px) scale(.9); opacity: 0; } }
+
+/* o vale */
+.vale {
+  position: relative;
+  width: 100%; max-width: 420px;
+  background: var(--creme); color: var(--preto);
+  border-radius: 14px;
+  padding: 26px 26px 22px;
+  text-align: left;
+  box-shadow: 0 24px 50px rgba(0,0,0,0.35);
+  outline: none;
+  animation: surgir .7s cubic-bezier(.2,.8,.25,1.15) both;
+  /* os dois recortes de bilhete */
+  -webkit-mask: radial-gradient(circle 13px at 0 var(--corte, 62%), transparent 98%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle 13px at 100% var(--corte, 62%), transparent 98%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 13px at 0 var(--corte, 62%), transparent 98%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle 13px at 100% var(--corte, 62%), transparent 98%, #000) right / 51% 100% no-repeat;
+}
+@keyframes surgir { from { transform: translateY(60px) scale(.7); opacity: 0; } }
+.vale .sobrancelha { color: var(--cobalto); }
+.vale h2 {
+  font-family: var(--fonte-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-display);
+  font-size: clamp(32px, calc(8 * var(--fluido)), 44px);
+  line-height: 1.02;
+  margin: 8px 0 10px;
+  color: var(--cobalto);
+}
+.vale .texto { font-size: 17px; }
+.vale hr { border: 0; border-top: 2px dashed var(--linha-preta); margin: 20px -26px 16px; }
+.vale .regras { font-size: 14px; color: var(--cinza-forte); }
+.vale .regras p + p { margin-top: 6px; }
+.vale .codigo {
+  margin-top: 14px;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  font-size: 13px; color: var(--cinza);
+}
+.vale .codigo strong { font-family: var(--fonte-mono); font-size: 15px; color: var(--preto); letter-spacing: .06em; }
+
+.depois { color: var(--creme-suave); font-size: 15px; max-width: 420px; }
+.assinatura { font-family: var(--fonte-etiqueta); letter-spacing: var(--ls-etiqueta); text-transform: uppercase; font-size: 13px; margin-top: 6px; }
+.assinatura a { color: var(--creme); }
+.recursos {
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: 10px 22px; border: 1.5px solid var(--linha-creme); border-radius: 999px;
+  color: var(--creme); text-decoration: none; font-weight: 500; font-size: 15px;
+}
+.recursos:hover, .recursos:focus-visible { background: rgba(242,239,234,0.12); border-color: var(--creme); }
+
+.confete { position: fixed; top: 0; left: 0; width: 9px; height: 14px; pointer-events: none; border-radius: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .neve, .confete { display: none; }
+  .prenda, .prenda.abanar { animation: none; }
+  .prenda.aberta .tampa, .prenda.aberta .caixa { animation-duration: .01s; animation-delay: 0s; }
+  .vale { animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="neve" aria-hidden="true"></div>
+
+<main>
+  <p class="sobrancelha">Boas Festas</p>
+  <h1>Uma prenda para 2027</h1>
+  <p class="dica" id="dica">Tocar na prenda para a abrir.</p>
+
+  <div class="palco">
+    <button class="prenda" id="prenda" type="button" aria-label="Abrir a prenda">
+      <span class="caixa"></span>
+      <span class="tampa"><span class="laco"><b></b><b></b><b></b></span></span>
+    </button>
+
+    <article class="vale" id="vale" tabindex="-1" aria-live="polite" hidden>
+      <p class="sobrancelha">Vale · 2027</p>
+      <h2 id="vale-titulo"></h2>
+      <p class="texto" id="vale-texto"></p>
+      <hr>
+      <div class="regras">
+        <p>Válido uma vez, numa sessão de formação com Juliana Araújo, durante 2027.</p>
+        <p>Para o usar, basta mostrar este vale (ou uma captura de ecrã) no início da sessão.</p>
+      </div>
+      <p class="codigo"><span>N.º do vale</span><strong id="vale-codigo"></strong></p>
+    </article>
+  </div>
+
+  <p class="depois" id="depois" hidden>Convém fazer já uma captura de ecrã. Neste aparelho, a prenda guarda sempre o mesmo vale.</p>
+  <a class="recursos" id="recursos" href="recursos.html#ferramentas" hidden>Conhecer as ferramentas de sala gratuitas</a>
+  <p class="depois">Votos de um Feliz Natal e de um 2027 cheio de boas aprendizagens.</p>
+  <p class="assinatura"><a href="https://julianaaraujo.pt/">Juliana Araújo</a> · Formadora</p>
+</main>
+
+<script>
+(function () {
+  // Os vales: só o que a formadora pode cumprir em qualquer turma, presencial ou a distância.
+  var VALES = [
+    ['DJ da pausa', 'A pessoa portadora deste vale escolhe a música que se ouve durante um intervalo da sessão.'],
+    ['Quebra-gelo à escolha', 'A pessoa portadora deste vale escolhe a dinâmica de abertura de uma sessão: o Bolinho da Sorte, Duas Verdades e Uma Mentira ou outra das que a formadora usa.'],
+    ['Primeira escolha', 'Num trabalho de grupo, a pessoa portadora deste vale é a primeira a escolher o tema, o papel ou a equipa.'],
+    ['Pista dourada', 'Durante um jogo ou desafio da sessão, a pessoa portadora deste vale pode pedir uma pista à formadora. Não se aplica a momentos de avaliação.'],
+    ['Passo a vez', 'Numa dinâmica de participação oral, a pessoa portadora deste vale pode passar a vez uma vez. Não se aplica a momentos de avaliação.'],
+    ['Mão na roleta', 'A pessoa portadora deste vale é quem gira a roleta da sessão, para sortear grupos, perguntas ou a ordem das apresentações.'],
+    ['Caso à escolha', 'A pessoa portadora deste vale propõe o exemplo ou a situação do dia a dia que a turma vai analisar num exercício.'],
+    ['Última palavra', 'A pessoa portadora deste vale escolhe a frase ou a pergunta com que a sessão termina.']
+  ];
+  var CHAVE = 'julianaaraujo:prenda-2027';
+  var CORES = ['#FFC400', '#F2EFEA', '#FF4D8D', '#00BFA6', '#00B4D8', '#FF6B35'];
+  var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // neve
+  var neve = document.querySelector('.neve');
+  for (var n = 0; n < 40; n++) {
+    var f = document.createElement('i');
+    var t = 2 + Math.random() * 5;
+    f.style.cssText = '--x:' + (Math.random() * 100) + '%;--t:' + t + 'px;--o:' + (0.25 + Math.random() * 0.5) +
+      ';--d:' + (7 + Math.random() * 9) + 's;--a:-' + (Math.random() * 16) + 's;--v:' + (Math.random() * 60 - 30) + 'px';
+    neve.appendChild(f);
+  }
+
+  function sortear() {
+    var letras = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', c = '';
+    for (var i = 0; i < 4; i++) c += letras[Math.floor(Math.random() * letras.length)];
+    return { i: Math.floor(Math.random() * VALES.length), c: 'NATAL27-' + c };
+  }
+  function obterVale() {
+    try {
+      var g = JSON.parse(localStorage.getItem(CHAVE));
+      if (g && VALES[g.i] && /^NATAL27-[A-Z0-9]{4}$/.test(g.c)) return g;
+    } catch (e) {}
+    var novo = sortear();
+    try { localStorage.setItem(CHAVE, JSON.stringify(novo)); } catch (e) {}
+    return novo;
+  }
+
+  function confetes(x, y) {
+    if (calmo || !document.body.animate) return;
+    for (var k = 0; k < 70; k++) {
+      var p = document.createElement('span');
+      p.className = 'confete';
+      p.style.background = CORES[k % CORES.length];
+      document.body.appendChild(p);
+      var ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
+      var vel = 180 + Math.random() * 260;
+      var dx = Math.cos(ang) * vel, dy = Math.sin(ang) * vel;
+      var rot = (Math.random() * 2 - 1) * 720;
+      p.animate([
+        { transform: 'translate(' + x + 'px,' + y + 'px) rotate(0deg)', opacity: 1 },
+        { transform: 'translate(' + (x + dx) + 'px,' + (y + dy) + 'px) rotate(' + rot / 2 + 'deg)', opacity: 1, offset: 0.45 },
+        { transform: 'translate(' + (x + dx * 1.3) + 'px,' + (y + dy + 420) + 'px) rotate(' + rot + 'deg)', opacity: 0 }
+      ], { duration: 1600 + Math.random() * 900, easing: 'cubic-bezier(.2,.6,.4,1)' }).onfinish = function () { this.effect.target.remove(); };
+    }
+  }
+
+  var prenda = document.getElementById('prenda');
+  prenda.addEventListener('click', function () {
+    if (prenda.classList.contains('aberta') || prenda.classList.contains('abanar')) return;
+    var v = obterVale();
+    document.getElementById('vale-titulo').textContent = VALES[v.i][0];
+    document.getElementById('vale-texto').textContent = VALES[v.i][1];
+    document.getElementById('vale-codigo').textContent = v.c;
+
+    prenda.classList.add('abanar');
+    setTimeout(function () {
+      prenda.classList.remove('abanar');
+      prenda.classList.add('aberta');
+      var r = prenda.getBoundingClientRect();
+      confetes(r.left + r.width / 2, r.top + 60);
+      setTimeout(function () {
+        prenda.hidden = true;
+        document.getElementById('dica').hidden = true;
+        document.getElementById('depois').hidden = false;
+        document.getElementById('recursos').hidden = false;
+        var vale = document.getElementById('vale');
+        vale.hidden = false;
+        vale.style.setProperty('--corte', vale.querySelector('hr').offsetTop + 'px');
+        vale.focus({ preventScroll: true });
+      }, calmo ? 0 : 750);
+    }, calmo ? 0 : 550);
+  });
+})();
+</script>
+</body>
+</html>
