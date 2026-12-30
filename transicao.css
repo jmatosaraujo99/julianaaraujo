@@ -1,0 +1,7 @@
+/* Passagem suave entre as páginas do site (30/12/2026).
+   Só acontece quando as duas páginas têm esta regra: está em todas as que carregam
+   tokens.css e, na página inicial, dentro do bundle e no <style> pré-JS.
+   Navegadores sem suporte (Firefox) mudam de página como antes. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
