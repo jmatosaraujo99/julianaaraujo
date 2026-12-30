@@ -141,3 +141,17 @@ body::after { right: -35vmax; bottom: -35vmax; animation: deriva-b 52s ease-in-o
 .topo-imagem::before { animation: respirar 9s ease-in-out infinite alternate; }
 @keyframes respirar { from { transform: scale(0.95); opacity: 0.85; } to { transform: scale(1.04); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { body::before, body::after, .topo-imagem::before { animation: none; } }
+/* Foto real de uma sessão junto a «Como decorre uma sessão» (30/12). No PC fica à direita dos passos. */
+.foto-sessao { margin: 0 0 clamp(24px, calc(3 * var(--fluido)), 40px); overflow: hidden; background: var(--painel); }
+.foto-sessao img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 40%; }
+@media (min-width: 900px) {
+  .com-foto { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-areas: "tit foto" "passos foto"; grid-template-rows: auto 1fr; column-gap: clamp(32px, calc(5 * var(--fluido)), 80px); }
+  .com-foto > h2 { grid-area: tit; }
+  .com-foto > .pilares { grid-area: passos; grid-template-columns: 1fr; align-content: start; gap: clamp(16px, calc(2 * var(--fluido)), 28px); }
+  .com-foto .pilares > div { display: grid; grid-template-columns: clamp(64px, calc(6.4 * var(--fluido)), 100px) 1fr; column-gap: clamp(18px, calc(2.4 * var(--fluido)), 32px); align-items: start; }
+  .com-foto .pilares > div::before { grid-row: span 2; margin: 0; }
+  .com-foto > .foto-sessao { grid-area: foto; margin: 0; align-self: start; }
+  .com-foto > .foto-sessao img { aspect-ratio: 1 / 1; }
+}
+/* Fotos reais a preto e branco (30/12, pedido dela). As imagens das ferramentas ficam a cores. */
+.foto-sessao img { filter: grayscale(1); }
