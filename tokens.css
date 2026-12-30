@@ -71,17 +71,10 @@
 
   /* --- Escala fluida ----------------------------------------------------- */
   /* O que cresce com o ecrã escreve-se calc(N * var(--fluido)), nunca Nvw.
-     Num ecrã normal vale exatamente 1vw. O @media abaixo encolhe-a. */
+     Vale 1vw, mas nunca mais do que 1,5 % da altura: num ecrã largo e baixo
+     (portáteis a 125 %, quadros interativos, TVs de sala) a letra não fica enorme.
+     Ao alto, 1vw é sempre o menor, por isso os telemóveis não mudam.
+     Antes de 30/12/2026 só valia para ecrãs táteis; a Juliana achou tudo grande no portátil. */
 
-  --fluido: 1vw;
-}
-
-/* Quadros interativos e TVs táteis de sala.
-   O navegador destes ecrãs anuncia poucos píxeis para um ecrã fisicamente
-   enorme e, como os tamanhos crescem com a largura, o site parecia ampliado.
-   Aqui a escala passa a acompanhar também a altura.
-   Só entra quando o toque é o ponteiro principal e o ecrã está deitado:
-   portáteis e computadores com rato ficam exatamente como estavam. */
-@media (pointer: coarse) and (orientation: landscape) and (max-height: 800px) {
-  :root { --fluido: min(1vw, 1.5vh); }
+  --fluido: min(1vw, 1.5vh);
 }
