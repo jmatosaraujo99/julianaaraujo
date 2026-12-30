@@ -31,9 +31,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Copo Cheio","applicationCategory":"EducationalApplication","operatingSystem":"Browser","description":"Atividade de feedback positivo para a sala, de uso livre: cada pessoa recebe, sem assinatura, o que os colegas veem de bom nela, e no fim lê tudo no telemóvel.","url":"https://julianaaraujo.pt/copo","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Juliana Araújo","url":"https://julianaaraujo.pt/","address":{"@type":"PostalAddress","addressLocality":"Barcelos","addressRegion":"Braga","addressCountry":"PT"}},"copyrightHolder":{"@type":"Person","name":"Juliana Araújo","url":"https://julianaaraujo.pt/","address":{"@type":"PostalAddress","addressLocality":"Barcelos","addressRegion":"Braga","addressCountry":"PT"}},"copyrightYear":2026,"inLanguage":"pt-PT"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://julianaaraujo.pt/"},{"@type":"ListItem","position":2,"name":"Recursos","item":"https://julianaaraujo.pt/recursos.html"},{"@type":"ListItem","position":3,"name":"Copo Cheio","item":"https://julianaaraujo.pt/copo-cheio.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quem participa precisa de conta ou de instalar alguma coisa?","acceptedAnswer":{"@type":"Answer","text":"Não. Entra pelo navegador do telemóvel, com o QR e o nome."}},{"@type":"Question","name":"As mensagens são mesmo anónimas?","acceptedAnswer":{"@type":"Answer","text":"Para os colegas, sim: ninguém sabe quem escreveu cada mensagem. Quem dá a sessão sabe, para poder retirar uma mensagem que magoe, e o ecrã de escrita diz isso a quem participa."}},{"@type":"Question","name":"E se alguém escrever uma coisa negativa?","acceptedAnswer":{"@type":"Answer","text":"Palavrões e insultos ficam sempre retidos, e as mensagens que soam negativas passam primeiro por quem dá a sessão antes de chegarem ao destino."}},{"@type":"Question","name":"Dá para turmas grandes?","acceptedAnswer":{"@type":"Answer","text":"Até 80 pessoas por sessão."}},{"@type":"Question","name":"Funciona em inglês?","acceptedAnswer":{"@type":"Answer","text":"Funciona. A sessão pode ser em português ou em inglês, e cada pessoa pode trocar a língua no seu telemóvel."}},{"@type":"Question","name":"Posso usar a atividade nas minhas sessões?","acceptedAnswer":{"@type":"Answer","text":"Podes. Abre julianaaraujo.pt/copo, carrega em «Sou formador» e cria a sessão, sem conta. Cada sessão apaga-se sozinha ao fim de 30 dias: se quiseres guardar as mensagens, descarrega antes o Excel."}}]}</script>
-<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="favicon.ico?v=2" sizes="any">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=3" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -150,11 +150,12 @@ body{margin:0;color:var(--ink);font-family:var(--fonte-corpo);
     header .area-bt { font-size: 0; gap: 0; min-width: 44px; justify-content: center; padding: 0; }
   }
 </style>
+<style>/* nome com o ponto cobalto, como na página inicial (30/12/2026) */html a.logo.logo{font-family:var(--fonte-etiqueta);font-weight:500;font-size:clamp(19px,calc(1.9 * var(--fluido)),24px);text-transform:none;letter-spacing:var(--ls-display-junto)}a.logo .logo-ponto{font-style:normal;color:var(--cobalto)}</style>
 </head>
 <body>
 
 <header class="cabeca-site">
-  <a class="logo" href="/">Juliana Araújo</a>
+  <a class="logo" href="/">Juliana Araújo<i class="logo-ponto" aria-hidden="true">.</i></a>
   <nav>
     <a href="/#sobre">Sobre mim</a>
     <a href="/#formacoes">Formações</a>
