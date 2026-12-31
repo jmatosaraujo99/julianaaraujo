@@ -134,8 +134,8 @@ footer a:hover { color: var(--creme); }
 /* Movimento de fundo (30/12): duas luzes cobalto muito ténues a deslizar devagar atrás de tudo,
    e o círculo da colagem a "respirar". O fundo preto está no html para estas camadas ficarem por cima dele. */
 body::before, body::after { content: ""; position: fixed; z-index: -1; width: 80vmax; height: 80vmax; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--cobalto) 13%, transparent), color-mix(in srgb, var(--cobalto) 5%, transparent) 55%, transparent); will-change: transform; }
-body::before { left: -30vmax; top: -25vmax; animation: deriva-a 40s ease-in-out infinite alternate; }
-body::after { right: -35vmax; bottom: -35vmax; animation: deriva-b 52s ease-in-out infinite alternate; }
+body::before { left: -30vmax; top: -25vmax; animation: deriva-a 24s ease-in-out infinite alternate; }
+body::after { right: -35vmax; bottom: -35vmax; animation: deriva-b 30s ease-in-out infinite alternate; }
 @keyframes deriva-a { to { transform: translate(30vmax, 26vmax) scale(1.12); } }
 @keyframes deriva-b { to { transform: translate(-28vmax, -30vmax) scale(0.9); } }
 .topo-imagem::before { animation: respirar 9s ease-in-out infinite alternate; }
@@ -155,3 +155,7 @@ body::after { right: -35vmax; bottom: -35vmax; animation: deriva-b 52s ease-in-o
 }
 /* Fotos reais a preto e branco (30/12, pedido dela). As imagens das ferramentas ficam a cores. */
 .foto-sessao img { filter: grayscale(1); }
+
+/* Luz que segue o cursor (30/12): a mesma da página inicial; o elemento é criado por luz.js */
+.ja-luz { position: fixed; left: 0; top: 0; z-index: 40; width: 360px; height: 360px; margin: -180px 0 0 -180px; pointer-events: none; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--cobalto) 11%, transparent), color-mix(in srgb, var(--cobalto) 6%, transparent) 40%, color-mix(in srgb, var(--cobalto) 2%, transparent) 70%, transparent); mix-blend-mode: screen; opacity: 0; transition: opacity 1.2s ease; will-change: transform; view-transition-name: ja-luz; }
+.ja-luz[data-acesa] { opacity: 1; }
