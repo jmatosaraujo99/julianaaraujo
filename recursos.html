@@ -33,465 +33,74 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&family=Space+Grotesk:wght@300;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css?v=20261230">
 <link rel="stylesheet" href="transicao.css">
+<link rel="stylesheet" href="formacao.css?v=20261231a">
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
+/* Recursos (31/12/2026): o estilo escuro das páginas de área vem de formacao.css; aqui só o que é desta página. */
+.topo h1 { max-width: 17ch; }
+.topo .intro + .intro { margin-top: 14px; }
+/* colagem do topo: três peças reais (dois toolkits e o Positive Switch), sem moldura */
+.topo-imagem img { inset: 3%; width: 94%; height: 94%; }
 
-  body {
-    background: var(--creme);
-    color: var(--preto);
-    font-family: var(--fonte-corpo);
-    font-size: 17px;
-    line-height: 1.6;
-  }
+/* atalhos para as duas partes da página */
+.atalhos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 620px; margin-top: clamp(28px, calc(4 * var(--fluido)), 44px); }
+.atalho { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-height: 96px; padding: clamp(14px, calc(1.6 * var(--fluido)), 22px); border: 1px solid var(--linha-creme); color: var(--creme); text-decoration: none; transition: background .2s ease, border-color .2s ease; }
+.atalho-azul { background: var(--cobalto); border-color: var(--cobalto); }
+.atalho:hover { background: var(--creme); border-color: var(--creme); color: var(--preto); }
+.atalho-quantos { font-family: var(--fonte-etiqueta); font-size: 12px; font-weight: 500; letter-spacing: var(--ls-etiqueta-16); text-transform: uppercase; opacity: .78; }
+.atalho-nome { display: flex; justify-content: space-between; gap: 10px; font-family: var(--fonte-etiqueta); font-size: clamp(17px, calc(1.4 * var(--fluido)), 21px); line-height: 1.2; }
 
-  a { color: var(--cobalto); }
+/* serviços: número em contorno, texto, e a página do toolkit como uma folha à direita */
+.servicos { list-style: none; border-top: 1px solid var(--fio); }
+.servico { display: grid; grid-template-columns: clamp(56px, calc(7 * var(--fluido)), 104px) minmax(0, 1fr) clamp(120px, calc(12 * var(--fluido)), 168px); grid-template-rows: auto auto 1fr; column-gap: clamp(18px, calc(3.4 * var(--fluido)), 56px); padding: clamp(26px, calc(3.6 * var(--fluido)), 44px) 0; border-bottom: 1px solid var(--fio); }
+.servico-num { grid-column: 1; grid-row: 1 / 4; font-family: var(--fonte-display); font-size: clamp(42px, calc(5 * var(--fluido)), 72px); line-height: .9; letter-spacing: var(--ls-display); color: transparent; -webkit-text-stroke: 1px var(--creme-suave); }
+.servico h3 { grid-column: 2; font-family: var(--fonte-etiqueta); font-weight: 400; font-size: clamp(22px, calc(2.2 * var(--fluido)), 32px); line-height: 1.1; letter-spacing: var(--ls-corpo); text-wrap: balance; }
+.servico-desc { grid-column: 2; max-width: 62ch; margin-top: 12px; font-size: clamp(16px, calc(1.2 * var(--fluido)), 19px); line-height: 1.55; color: var(--creme-suave); }
+.servico-meta { grid-column: 2; align-self: start; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px clamp(20px, calc(3 * var(--fluido)), 48px); margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--fio); }
+.servico-img { grid-column: 3; grid-row: 1 / 4; align-self: start; margin: 0; }
+.servico-img img { display: block; width: 100%; height: auto; box-shadow: 0 22px 40px -16px var(--preto); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.servico:hover .servico-img img { transform: rotate(-1.5deg) translateY(-4px); }
+.servico-img figcaption { margin-top: 10px; font-family: var(--fonte-etiqueta); font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: var(--ls-etiqueta-14); text-transform: uppercase; color: var(--cinza-sobre-preto); }
+.bloco > .cta { margin-top: clamp(28px, calc(4 * var(--fluido)), 44px); }
 
-  header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
-    padding: 20px clamp(18px, calc(6 * var(--fluido)), 96px);
-    border-bottom: 1px solid rgba(10, 10, 10, 0.12);
-  }
+/* ferramentas: cartões escuros com imagem; o cartão inteiro leva à ferramenta, com uma só ligação */
+.ferramentas { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.ferr { position: relative; display: flex; flex-direction: column; border: 1px solid var(--fio); background: var(--painel); transition: border-color .25s ease; }
+.ferr:hover { border-color: var(--creme-suave); }
+.ferr:focus-within { outline: 2px solid var(--cobalto); outline-offset: 2px; }
+.ferr-img { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: radial-gradient(closest-side, color-mix(in srgb, var(--cobalto) 42%, transparent), transparent); }
+.ferr-img img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 14px color-mix(in srgb, var(--preto) 70%, transparent)); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.ferr:hover .ferr-img img { transform: scale(1.06) rotate(-2deg); }
+.ferr-corpo { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 16px 18px 6px; }
+.acesso { padding: 3px 9px; border: 1px solid var(--linha-creme); font-family: var(--fonte-etiqueta); font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: var(--ls-etiqueta-14); text-transform: uppercase; color: var(--creme-suave); }
+.acesso.livre { background: var(--cobalto); border-color: var(--cobalto); color: var(--creme); }
+.ferr h3 { margin-top: 12px; font-family: var(--fonte-etiqueta); font-weight: 400; font-size: clamp(20px, calc(1.6 * var(--fluido)), 23px); line-height: 1.15; letter-spacing: var(--ls-corpo); text-wrap: balance; }
+.ferr p { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--creme-suave); }
+.ferr a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: auto; padding-top: 10px; font-family: var(--fonte-etiqueta); font-size: 12px; font-weight: 500; letter-spacing: var(--ls-etiqueta-16); text-transform: uppercase; text-decoration: none; color: var(--creme); }
+.ferr a:focus-visible { outline: none; }
+.ferr a::after { content: ""; position: absolute; inset: 0; }
+.ferr a span { transition: transform .25s ease; }
+.ferr:hover a span { transform: translateX(4px); }
 
-  header .logo {
-    font-family: var(--fonte-display);
-    font-size: 20px;
-    line-height: 1;
-    letter-spacing: var(--ls-display);
-    text-transform: uppercase;
-    color: var(--preto);
-    text-decoration: none;
-  }
-
-  header nav {
-    display: flex;
-    align-items: center;
-    gap: clamp(14px, calc(2 * var(--fluido)), 28px);
-    font-family: var(--fonte-etiqueta);
-    font-size: 12px;
-    letter-spacing: var(--ls-etiqueta-16);
-    text-transform: uppercase;
-  }
-
-  header nav a {
-    color: var(--preto);
-    text-decoration: none;
-  }
-
-  header nav a:hover { color: var(--cobalto); }
-
-  main {
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: clamp(56px, calc(8 * var(--fluido)), 120px) clamp(18px, calc(6 * var(--fluido)), 96px) clamp(80px, calc(10 * var(--fluido)), 140px);
-  }
-
-  .etiqueta {
-    font-family: var(--fonte-etiqueta);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: var(--ls-etiqueta-24);
-    text-transform: uppercase;
-    color: var(--cinza);
-    margin-bottom: clamp(20px, calc(3 * var(--fluido)), 34px);
-  }
-
-  h1 {
-    font-family: var(--fonte-etiqueta);
-    font-weight: 300;
-    font-size: clamp(32px, calc(4.6 * var(--fluido)), 68px);
-    line-height: 0.98;
-    letter-spacing: var(--ls-corpo);
-    text-transform: uppercase;
-    text-wrap: balance;
-    color: var(--preto);
-    max-width: 20ch;
-  }
-
-  .intro {
-    max-width: 62ch;
-    font-family: var(--fonte-corpo);
-    font-size: clamp(16px, calc(1.25 * var(--fluido)), 20px);
-    line-height: 1.6;
-    color: rgba(10, 10, 10, 0.72);
-    margin-top: clamp(20px, calc(3 * var(--fluido)), 28px);
-  }
-
-  .lista {
-    display: flex;
-    flex-direction: column;
-    margin-top: clamp(44px, calc(6 * var(--fluido)), 80px);
-  }
-
-  .item {
-    border-top: 1px solid rgba(10, 10, 10, 0.16);
-    padding: clamp(28px, calc(4 * var(--fluido)), 44px) 0;
-    display: flex;
-    flex-direction: column;
-    gap: clamp(18px, calc(2.5 * var(--fluido)), 26px);
-  }
-
-  .lista .item:last-child {
-    border-bottom: 1px solid rgba(10, 10, 10, 0.16);
-  }
-
-  .item-head {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: clamp(14px, calc(2.5 * var(--fluido)), 32px);
-    align-items: center;
-  }
-
-  .badge {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: clamp(40px, calc(4 * var(--fluido)), 56px);
-    height: clamp(40px, calc(4 * var(--fluido)), 56px);
-    color: var(--preto);
-    font-family: var(--fonte-etiqueta);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: var(--ls-etiqueta-14);
-  }
-
-  /* títulos de cartões como na página inicial: Space Grotesk fina, sem maiúsculas */
-  .item-title {
-    font-family: var(--fonte-etiqueta);
-    font-weight: 300;
-    font-size: clamp(21px, calc(1.875 * var(--fluido)), 27px);
-    line-height: 1.12;
-    letter-spacing: var(--ls-corpo);
-    text-wrap: balance;
-    color: var(--preto);
-  }
-
-  .item-desc {
-    font-family: var(--fonte-corpo);
-    font-size: clamp(16px, calc(1.2 * var(--fluido)), 19px);
-    line-height: 1.55;
-    color: rgba(10, 10, 10, 0.78);
-    max-width: 70ch;
-  }
-
-  .item-meta {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: clamp(20px, calc(3 * var(--fluido)), 48px);
-    border-top: 1px solid rgba(10, 10, 10, 0.12);
-    padding-top: clamp(18px, calc(2.5 * var(--fluido)), 26px);
-  }
-
-  .meta-label {
-    font-family: var(--fonte-etiqueta);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: var(--ls-etiqueta-22);
-    text-transform: uppercase;
-    color: var(--cinza);
-    margin-bottom: 10px;
-  }
-
-  .badge-1 { background: var(--acento-verde); }
-  .badge-2 { background: var(--acento-roxo); }
-  .badge-3 { background: var(--acento-laranja); }
-  .badge-4 { background: var(--acento-ciano); }
-  .badge-5 { background: var(--acento-amarelo); }
-
-  .meta-value {
-    font-family: var(--fonte-corpo);
-    font-size: clamp(16px, calc(1.2 * var(--fluido)), 19px);
-    line-height: 1.55;
-    color: var(--preto);
-  }
-
-  footer {
-    padding: clamp(40px, calc(5 * var(--fluido)), 64px) clamp(18px, calc(6 * var(--fluido)), 96px);
-    border-top: 1px solid rgba(10, 10, 10, 0.14);
-  }
-
-  footer .rodape-wrap {
-    max-width: 1440px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 24px;
-    font-family: var(--fonte-etiqueta);
-    font-size: 11px;
-    letter-spacing: var(--ls-etiqueta-16);
-    text-transform: uppercase;
-    color: var(--cinza);
-  }
-
-  footer a { color: var(--cinza); }
-  footer a:hover { color: var(--cobalto); }
-
-  /* Ferramenta gratuita — destaque no fim da lista de serviços */
-  .ferramenta {
-    margin-top: clamp(48px, calc(6 * var(--fluido)), 80px);
-    background: var(--cobalto);
-    padding: clamp(32px, calc(5 * var(--fluido)), 60px) clamp(24px, calc(4 * var(--fluido)), 56px);
-  }
-
-  .ferramenta-etiqueta {
-    font-family: var(--fonte-etiqueta);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: var(--ls-etiqueta-24);
-    text-transform: uppercase;
-    color: var(--creme-suave);
-    margin-bottom: 14px;
-  }
-
-  .ferramenta-titulo {
-    font-family: var(--fonte-etiqueta);
-    font-weight: 300;
-    font-size: clamp(20px, calc(1.67 * var(--fluido)), 24px);
-    line-height: 1.12;
-    letter-spacing: var(--ls-corpo);
-    text-wrap: balance;
-    color: var(--creme);
-    margin-bottom: 10px;
-  }
-
-  .ferramenta-texto {
-    max-width: 58ch;
-    font-size: 16px;
-    line-height: 1.55;
-    color: var(--creme-suave);
-    margin-bottom: 20px;
-  }
-
-  /* imagem do cartão: sempre 16:10, seja qual for o ficheiro */
-  .ferramenta-img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background: var(--linha-creme);
-    margin-bottom: 16px;
-  }
-
-  .ferramenta-img img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .5s cubic-bezier(.2, .7, .2, 1);
-  }
-
-  .ferramenta-item:hover .ferramenta-img img { transform: scale(1.04); }
-
-  /* etiqueta de acesso: cheia = uso livre; contorno = com condições */
-  .ferramenta-acesso {
-    padding: 3px 9px;
-    border: 1px solid var(--linha-creme);
-    color: var(--creme);
-    font-family: var(--fonte-etiqueta);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: var(--ls-etiqueta-14);
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-
-  .ferramenta-acesso.livre {
-    background: var(--creme);
-    border-color: var(--creme);
-    color: var(--cobalto);
-  }
-
-  .ferramenta-botao {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 44px;
-    padding: 13px 24px;
-    background: var(--creme);
-    color: var(--cobalto);
-    font-family: var(--fonte-etiqueta);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: var(--ls-etiqueta-16);
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: opacity .25s ease;
-  }
-
-  .ferramenta-botao:hover { opacity: .88; }
-  .ferramenta-botao:focus-visible { outline: 2px solid var(--creme); outline-offset: 3px; }
-  /* o cartão inteiro leva à ferramenta, com uma só ligação */
-  .ferramenta-botao::after { content: ""; position: absolute; inset: 0; }
-
-  .ferramenta-lista {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: clamp(32px, calc(3.4 * var(--fluido)), 48px) clamp(18px, calc(2 * var(--fluido)), 28px);
-  }
-
-  .ferramenta-item {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .ferramenta-item .ferramenta-botao { margin-top: auto; }
-
-  /* telemóvel: imagem pequena ao lado do nome, para a lista não ficar mais comprida */
-  @media (max-width: 599px) {
-    .ferramenta-lista { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .ferramenta-item {
-      display: grid;
-      grid-template-columns: 116px minmax(0, 1fr);
-      column-gap: 14px;
-      align-items: start;
-      padding: 24px 0;
-      border-top: 1px solid var(--linha-creme);
-    }
-    .ferramenta-item:first-child { border-top: 0; padding-top: 0; }
-    .ferramenta-item:last-child { padding-bottom: 0; }
-    /* a etiqueta fica por cima, a toda a largura, para caber numa linha */
-    .ferramenta-acesso { grid-column: 1 / -1; grid-row: 1; justify-self: start; margin-bottom: 12px; }
-    .ferramenta-img { grid-column: 1; grid-row: 2; margin-bottom: 0; }
-    .ferramenta-titulo { grid-column: 2; grid-row: 2; align-self: center; margin-bottom: 0; }
-    .ferramenta-texto, .ferramenta-item .ferramenta-botao { grid-column: 1 / -1; }
-    .ferramenta-texto { margin: 14px 0 16px; }
-    .ferramenta-item .ferramenta-botao { justify-self: start; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .ferramenta-img img { transition: none; }
-    .ferramenta-item:hover .ferramenta-img img { transform: none; }
-  }
-
-  /* atalhos para as duas partes da página */
-  .atalhos {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(10px, calc(1.4 * var(--fluido)), 20px);
-    max-width: 760px;
-    margin-top: clamp(28px, calc(4 * var(--fluido)), 44px);
-  }
-
-  .atalho {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 14px;
-    min-height: 96px;
-    padding: clamp(14px, calc(1.6 * var(--fluido)), 22px);
-    border: 1px solid var(--preto);
-    color: var(--preto);
-    text-decoration: none;
-    transition: background .2s ease, color .2s ease, border-color .2s ease;
-  }
-
-  .atalho-azul { background: var(--cobalto); border-color: var(--cobalto); color: var(--creme); }
-  .atalho:hover { background: var(--preto); border-color: var(--preto); color: var(--creme); }
-
-  .atalho-quantos {
-    font-family: var(--fonte-etiqueta);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: var(--ls-etiqueta-16);
-    text-transform: uppercase;
-    opacity: .72;
-  }
-
-  .atalho-nome {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    font-family: var(--fonte-etiqueta);
-    font-weight: 500;
-    font-size: clamp(17px, calc(1.7 * var(--fluido)), 24px);
-    line-height: 1.15;
-  }
-
-  #a-medida, #ferramentas { scroll-margin-top: 24px; }
-
-  /* topo: texto e atalhos à esquerda, imagem dos materiais à direita; no telemóvel a imagem fica entre o texto e os atalhos */
-  .topo {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "texto" "img" "atalhos";
-  }
-  .topo-texto { grid-area: texto; }
-  .topo-img { grid-area: img; margin: clamp(28px, calc(4 * var(--fluido)), 40px) auto 0; width: 100%; max-width: 440px; }
-  .topo-img img { display: block; width: 100%; height: auto; }
-  .topo .atalhos { grid-area: atalhos; }
-
-  @media (min-width: 900px) {
-    .topo {
-      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-      grid-template-areas: "texto img" "atalhos img";
-      column-gap: clamp(32px, calc(4 * var(--fluido)), 64px);
-      align-items: center;
-    }
-    .topo-img { margin: 0; max-width: none; }
-    /* a coluna do texto é mais estreita: o título desce um pouco para ficar nas mesmas três linhas */
-    .topo h1 { font-size: clamp(32px, calc(4 * var(--fluido)), 58px); }
-  }
-
-  /* uma página de toolkit em cada serviço: inteira ao lado do texto; no telemóvel só o topo da página */
-  .item-img { margin: 0; }
-  .item-img img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; box-shadow: 0 1px 3px rgba(10, 10, 10, 0.08), 0 16px 32px -14px rgba(10, 10, 10, 0.32); }
-  .item-img figcaption { margin-top: 10px; font-family: var(--fonte-etiqueta); font-size: 11px; font-weight: 500; letter-spacing: var(--ls-etiqueta-14); text-transform: uppercase; color: var(--cinza); }
-
-  @media (min-width: 900px) {
-    .item { display: grid; grid-template-columns: minmax(0, 1fr) clamp(160px, calc(14 * var(--fluido)), 200px); grid-template-rows: auto auto 1fr; column-gap: clamp(32px, calc(5 * var(--fluido)), 80px); }
-    .item > :not(.item-img) { grid-column: 1; }
-    .item-meta { align-self: start; }
-    .item-img { grid-column: 2; grid-row: 1 / 4; }
-    .item-img img { aspect-ratio: auto; }
-  }
-
-  /* «Falar comigo» no fim dos serviços: o mesmo botão azul cheio da página inicial */
-  .falar-wrap { margin-top: clamp(28px, calc(4 * var(--fluido)), 44px); }
-
-  .falar {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 19px 28px;
-    background: var(--cobalto);
-    color: var(--creme);
-    font-family: var(--fonte-etiqueta);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: var(--ls-etiqueta-20);
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: background .2s ease;
-  }
-
-  .falar:hover { background: var(--preto); }
-  .falar:focus-visible { outline: 2px solid var(--cobalto); outline-offset: 3px; }
-  /* botão da Área reservada, no canto do cabeçalho */
-  header .area-bt { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; margin-left: clamp(14px, calc(2 * var(--fluido)), 28px); border: 1px solid currentColor; color: inherit; font-family: var(--fonte-etiqueta); font-size: 12px; letter-spacing: var(--ls-etiqueta-16); text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background .2s ease, color .2s ease, border-color .2s ease; }
-  header .area-bt:hover { background: var(--cobalto); border-color: var(--cobalto); color: var(--creme); }
-  header .area-bt svg { flex: none; }
-  header nav { margin-left: auto; }
-  /* tablet e ecrãs muito estreitos: só o cadeado (o texto continua lá para os leitores de ecrã) */
-  @media (min-width: 641px) and (max-width: 900px) {
-    header .area-bt { font-size: 0; gap: 0; min-width: 44px; justify-content: center; padding: 0; }
-  }
-  @media (max-width: 640px) {
-    header .area-bt { order: 1; margin-left: 0; padding: 0 10px; gap: 6px; font-size: 10px; letter-spacing: var(--ls-etiqueta-14); }
-    header nav, header.cabeca-site nav { order: 2; margin-left: 0; width: 100%; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 11px; }
-    header nav a, header.cabeca-site nav a { font-size: 11px; }
-  }
-  @media (max-width: 340px) {
-    header .area-bt { font-size: 0; gap: 0; min-width: 44px; justify-content: center; padding: 0; }
-  }
+@media (max-width: 640px) {
+  .servico { grid-template-columns: 46px minmax(0, 1fr) 64px; grid-template-rows: auto; column-gap: 14px; align-items: center; }
+  .servico-num { grid-row: 1; font-size: 38px; }
+  .servico-img { grid-row: 1; }
+  .servico-img figcaption { display: none; }
+  .servico-desc, .servico-meta { grid-column: 1 / -1; }
+  .servico-desc { margin-top: 16px; }
+  .servico-meta { grid-template-columns: 1fr; gap: 14px; }
+  /* no telemóvel, duas colunas só com imagem, acesso e nome: a frase fica para a página da ferramenta */
+  .ferramentas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ferr-corpo { padding: 12px 12px 14px; }
+  .ferr h3 { margin-top: 10px; font-size: 18px; }
+  .ferr p:not(.acesso) { display: none; }
+  .acesso { padding: 3px 8px; letter-spacing: var(--ls-corpo); text-transform: none; }
+  .ferr a { min-height: 0; padding: 0; font-size: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .servico-img img, .ferr-img img, .ferr a span { transition: none; }
+}
 </style>
-<style>/* nome com o ponto cobalto, como na página inicial (30/12/2026) */html a.logo.logo{font-family:var(--fonte-etiqueta);font-weight:500;font-size:clamp(19px,calc(1.9 * var(--fluido)),24px);text-transform:none;letter-spacing:var(--ls-display-junto)}a.logo .logo-ponto{font-style:normal;color:var(--cobalto)}</style>
 </head>
 <body>
 
@@ -508,19 +117,12 @@
 
 <main>
   <div class="topo">
-  <div class="topo-texto">
-  <p class="etiqueta">Design de Recursos Pedagógicos</p>
-  <h1>Material que funciona<br>na sala, não só no papel</h1>
-
-  <p class="intro">Muitas organizações têm formadores competentes e referenciais bem definidos, e mesmo assim entregam formação com materiais improvisados na véspera. Não é falta de vontade: é falta de tempo e de estrutura.</p>
-  <p class="intro">É esse o trabalho que faço. Concebo programas de formação, manuais e recursos pedagógicos à medida para empresas, escolas e entidades formadoras — para que os formadores possam concentrar-se em facilitar.</p>
-  </div>
-
-  <figure class="topo-img">
-    <img src="media/recursos-topo.jpg" width="1120" height="1000" alt="Duas páginas do toolkit «Conceber recursos educativos» e o ecrã do Positive Switch, pousados sobre um círculo azul" fetchpriority="high">
-  </figure>
-
-  <nav class="atalhos" aria-label="Nesta página">
+    <div class="topo-texto">
+      <p class="migalhas"><a href="/">Início</a> / Recursos pedagógicos</p>
+      <h1>Material que funciona na sala, não só no papel</h1>
+      <p class="intro">Muitas organizações têm formadores competentes e referenciais bem definidos, e mesmo assim entregam formação com materiais improvisados na véspera. Não é falta de vontade: é falta de tempo e de estrutura.</p>
+      <p class="intro">É esse o trabalho que faço. Concebo programas de formação, manuais e recursos pedagógicos à medida para empresas, escolas e entidades formadoras — para que os formadores possam concentrar-se em facilitar.</p>
+      <nav class="atalhos" aria-label="Nesta página">
     <a class="atalho" href="#a-medida">
       <span class="atalho-quantos">5 serviços</span>
       <span class="atalho-nome">Recursos à medida <span aria-hidden="true">&darr;</span></span>
@@ -530,203 +132,195 @@
       <span class="atalho-nome">Ferramentas de sala <span aria-hidden="true">&darr;</span></span>
     </a>
   </nav>
+    </div>
+    <figure class="topo-imagem" aria-hidden="true"><img src="media/recursos-colagem.webp" width="960" height="893" alt="" decoding="async" fetchpriority="high"></figure>
   </div>
 
-  <div class="lista" id="a-medida">
-    <div class="item">
-      <div class="item-head">
-        <span class="badge badge-1">01</span>
-        <span class="item-title">Desenho de programas de formação</span>
+  <section class="bloco" id="a-medida">
+    <h2>Recursos à medida</h2>
+    <ol class="servicos">
+    <li class="servico">
+      <span class="servico-num" aria-hidden="true">01</span>
+      <h3>Desenho de programas de formação</h3>
+      <figure class="servico-img"><img src="media/servico-programas.jpg" width="640" height="905" alt="Primeira página do toolkit, com o título «A IA responde sempre. Nem sempre tem razão.» e os quatro passos explicados com um caso" loading="lazy" decoding="async"><figcaption>Toolkit · Pensamento crítico na IA</figcaption></figure>
+      <p class="servico-desc">Do referencial ao plano de sessão. Estrutura de módulos, distribuição de horas, sequência pedagógica, atividades, instrumentos de avaliação e grelhas de observação.</p>
+      <div class="servico-meta">
+        <div><p class="meta-label">Entrego</p><p class="meta-value">Programa completo, planificação no modelo da entidade, planos de sessão e instrumentos de avaliação.</p></div>
+        <div><p class="meta-label">Indicado para</p><p class="meta-value">Entidades formadoras certificadas, centros de formação, departamentos de formação.</p></div>
       </div>
-      <figure class="item-img"><img src="media/servico-programas.jpg" width="640" height="905" alt="Primeira página do toolkit, com o título «A IA responde sempre. Nem sempre tem razão.» e os quatro passos explicados com um caso" loading="lazy" decoding="async"><figcaption>Toolkit · Pensamento crítico na IA</figcaption></figure>
-      <p class="item-desc">Do referencial ao plano de sessão. Estrutura de módulos, distribuição de horas, sequência pedagógica, atividades, instrumentos de avaliação e grelhas de observação.</p>
-      <div class="item-meta">
-        <div>
-          <p class="meta-label">Entrego</p>
-          <p class="meta-value">Programa completo, planificação no modelo da entidade, planos de sessão e instrumentos de avaliação.</p>
-        </div>
-        <div>
-          <p class="meta-label">Indicado para</p>
-          <p class="meta-value">Entidades formadoras certificadas, centros de formação, departamentos de formação.</p>
-        </div>
+    </li>
+    <li class="servico">
+      <span class="servico-num" aria-hidden="true">02</span>
+      <h3>Manuais e materiais de apoio</h3>
+      <figure class="servico-img"><img src="media/servico-manuais.jpg" width="640" height="905" alt="Primeira página do toolkit, com o título «O conflito não se ganha. Transforma-se num acordo.» e os quatro passos explicados com um caso" loading="lazy" decoding="async"><figcaption>Toolkit · Gestão de conflitos</figcaption></figure>
+      <p class="servico-desc">Manuais do formando e guias do formador, escritos para serem usados e não arquivados. Adaptados ao nível de literacia real do público a que se destinam.</p>
+      <div class="servico-meta">
+        <div><p class="meta-label">Entrego</p><p class="meta-value">Manual em formato editável, guia de facilitação e materiais de sessão.</p></div>
+        <div><p class="meta-label">Indicado para</p><p class="meta-value">Formação certificada, formação em contexto empresarial, programas de longa duração.</p></div>
+      </div>
+    </li>
+    <li class="servico">
+      <span class="servico-num" aria-hidden="true">03</span>
+      <h3>Kits de atividades e dinâmicas</h3>
+      <figure class="servico-img"><img src="media/servico-kits.jpg" width="640" height="905" alt="Página de prática do toolkit, com sete exercícios curtos, dúvidas comuns e um treino de frases" loading="lazy" decoding="async"><figcaption>Toolkit · Gestão de conflitos</figcaption></figure>
+      <p class="servico-desc">Atividades experienciais desenhadas de raiz ou adaptadas, com todos os materiais necessários: cartas, fichas, grelhas de registo e guiões de debrief.</p>
+      <div class="servico-meta">
+        <div><p class="meta-label">Entrego</p><p class="meta-value">Materiais prontos a imprimir, instruções de facilitação e perguntas de debrief.</p></div>
+        <div><p class="meta-label">Indicado para</p><p class="meta-value">Formadores, facilitadores, equipas de recursos humanos.</p></div>
+      </div>
+    </li>
+    <li class="servico">
+      <span class="servico-num" aria-hidden="true">04</span>
+      <h3>Conteúdos para e-learning</h3>
+      <figure class="servico-img"><img src="media/servico-elearning.jpg" width="640" height="905" alt="Página de prática do toolkit, com um exercício por dia durante sete dias, erros comuns e um compromisso a preencher antes de sair da sala" loading="lazy" decoding="async"><figcaption>Toolkit · Pensamento crítico na IA</figcaption></figure>
+      <p class="servico-desc">Desenho instrucional para formação à distância: estrutura do percurso, guiões de conteúdo, materiais de apoio e atividades para plataformas LMS.</p>
+      <div class="servico-meta">
+        <div><p class="meta-label">Entrego</p><p class="meta-value">Estrutura do curso, guiões, materiais e recomendações de implementação.</p></div>
+        <div><p class="meta-label">Indicado para</p><p class="meta-value">Unidades de e-learning, gabinetes de inovação pedagógica, instituições de ensino superior.</p></div>
+      </div>
+    </li>
+    <li class="servico">
+      <span class="servico-num" aria-hidden="true">05</span>
+      <h3>Formação de formadores e supervisão</h3>
+      <figure class="servico-img"><img src="media/servico-formadores.jpg" width="640" height="905" alt="Página de prática do toolkit para formadores, com exercícios, dúvidas comuns e erros comuns na conceção de recursos" loading="lazy" decoding="async"><figcaption>Toolkit · Conceber recursos educativos</figcaption></figure>
+      <p class="servico-desc">Capacitação de equipas de formadores internos e acompanhamento de quem está a começar. Inclui observação de sessões e devolução estruturada.</p>
+      <div class="servico-meta">
+        <div><p class="meta-label">Indicado para</p><p class="meta-value">Organizações com formadores internos, entidades formadoras, escolas.</p></div>
+      </div>
+    </li>
+    </ol>
+    <a class="cta" href="/#contactos">Falar comigo</a>
+  </section>
+
+  <section class="bloco" id="ferramentas">
+    <h2>Ferramentas de sala</h2>
+    <div class="ferramentas">
+    <div class="ferr">
+      <span class="ferr-img"><img src="media/ferramenta-bolinho.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <div class="ferr-corpo">
+        <p class="acesso livre">Uso livre</p>
+        <h3>Bolinho da Sorte</h3>
+        <p>Um quebra-gelo para projetar: cada pessoa abre um bolinho da sorte e responde à pergunta que vem lá dentro.</p>
+        <a href="bolinho-da-sorte.html">Abrir o Bolinho <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
-
-    <div class="item">
-      <div class="item-head">
-        <span class="badge badge-2">02</span>
-        <span class="item-title">Manuais e materiais de apoio</span>
-      </div>
-      <figure class="item-img"><img src="media/servico-manuais.jpg" width="640" height="905" alt="Primeira página do toolkit, com o título «O conflito não se ganha. Transforma-se num acordo.» e os quatro passos explicados com um caso" loading="lazy" decoding="async"><figcaption>Toolkit · Gestão de conflitos</figcaption></figure>
-      <p class="item-desc">Manuais do formando e guias do formador, escritos para serem usados e não arquivados. Adaptados ao nível de literacia real do público a que se destinam.</p>
-      <div class="item-meta">
-        <div>
-          <p class="meta-label">Entrego</p>
-          <p class="meta-value">Manual em formato editável, guia de facilitação e materiais de sessão.</p>
-        </div>
-        <div>
-          <p class="meta-label">Indicado para</p>
-          <p class="meta-value">Formação certificada, formação em contexto empresarial, programas de longa duração.</p>
-        </div>
+    <div class="ferr">
+      <span class="ferr-img"><img src="media/ferramenta-conversas.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <div class="ferr-corpo">
+        <p class="acesso livre">Uso livre</p>
+        <h3>Conversas que Contam</h3>
+        <p>Histórias de conflito em que a sala decide o que dizer.</p>
+        <a href="conversas-que-contam.html">Abrir as Conversas que Contam <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
-
-    <div class="item">
-      <div class="item-head">
-        <span class="badge badge-3">03</span>
-        <span class="item-title">Kits de atividades e dinâmicas</span>
-      </div>
-      <figure class="item-img"><img src="media/servico-kits.jpg" width="640" height="905" alt="Página de prática do toolkit, com sete exercícios curtos, dúvidas comuns e um treino de frases" loading="lazy" decoding="async"><figcaption>Toolkit · Gestão de conflitos</figcaption></figure>
-      <p class="item-desc">Atividades experienciais desenhadas de raiz ou adaptadas, com todos os materiais necessários: cartas, fichas, grelhas de registo e guiões de debrief.</p>
-      <div class="item-meta">
-        <div>
-          <p class="meta-label">Entrego</p>
-          <p class="meta-value">Materiais prontos a imprimir, instruções de facilitação e perguntas de debrief.</p>
-        </div>
-        <div>
-          <p class="meta-label">Indicado para</p>
-          <p class="meta-value">Formadores, facilitadores, equipas de recursos humanos.</p>
-        </div>
+    <div class="ferr">
+      <span class="ferr-img"><img src="media/ferramenta-copo.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <div class="ferr-corpo">
+        <p class="acesso livre">Uso livre</p>
+        <h3>Copo Cheio</h3>
+        <p>Elogios sem IVA: cada pessoa tem uma garrafa, uma árvore ou um vaso, conforme a época, e os colegas deixam lá dentro, sem assinar, o que veem de bom nela.</p>
+        <a href="copo-cheio.html">Abrir o Copo Cheio <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
-
-    <div class="item">
-      <div class="item-head">
-        <span class="badge badge-4">04</span>
-        <span class="item-title">Conteúdos para e-learning</span>
-      </div>
-      <figure class="item-img"><img src="media/servico-elearning.jpg" width="640" height="905" alt="Página de prática do toolkit, com um exercício por dia durante sete dias, erros comuns e um compromisso a preencher antes de sair da sala" loading="lazy" decoding="async"><figcaption>Toolkit · Pensamento crítico na IA</figcaption></figure>
-      <p class="item-desc">Desenho instrucional para formação à distância: estrutura do percurso, guiões de conteúdo, materiais de apoio e atividades para plataformas LMS.</p>
-      <div class="item-meta">
-        <div>
-          <p class="meta-label">Entrego</p>
-          <p class="meta-value">Estrutura do curso, guiões, materiais e recomendações de implementação.</p>
-        </div>
-        <div>
-          <p class="meta-label">Indicado para</p>
-          <p class="meta-value">Unidades de e-learning, gabinetes de inovação pedagógica, instituições de ensino superior.</p>
-        </div>
+    <div class="ferr">
+      <span class="ferr-img"><img src="media/ferramenta-dados.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <div class="ferr-corpo">
+        <p class="acesso livre">Uso livre</p>
+        <h3>Dados de Storytelling</h3>
+        <p>Dados com objetos desenhados, para destravar quem tem de falar de si.</p>
+        <a href="dados-storytelling.html">Abrir os dados <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
-
-    <div class="item">
-      <div class="item-head">
-        <span class="badge badge-5">05</span>
-        <span class="item-title">Formação de formadores e supervisão</span>
-      </div>
-      <figure class="item-img"><img src="media/servico-formadores.jpg" width="640" height="905" alt="Página de prática do toolkit para formadores, com exercícios, dúvidas comuns e erros comuns na conceção de recursos" loading="lazy" decoding="async"><figcaption>Toolkit · Conceber recursos educativos</figcaption></figure>
-      <p class="item-desc">Capacitação de equipas de formadores internos e acompanhamento de quem está a começar. Inclui observação de sessões e devolução estruturada.</p>
-      <div class="item-meta">
-        <div>
-          <p class="meta-label">Indicado para</p>
-          <p class="meta-value">Organizações com formadores internos, entidades formadoras, escolas.</p>
-        </div>
+    <div class="ferr">
+      <span class="ferr-img"><img src="media/ferramenta-lado.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <div class="ferr-corpo">
+        <p class="acesso livre">Uso livre</p>
+        <h3>De que lado estás?</h3>
+        <p>Uma afirmação no ecrã e cada pessoa escolhe um lado da sala: concordo ou discordo, mito ou facto, eu já ou eu nunca.</p>
+        <a href="de-que-lado.html">Abrir o jogo <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
-  </div>
-  <p class="falar-wrap"><a class="falar" href="/#contactos">Falar comigo</a></p>
-
-  <section class="ferramenta" id="ferramentas">
-    <p class="ferramenta-etiqueta">Ferramentas de sala</p>
-    <div class="ferramenta-lista">
-      <div class="ferramenta-item">
-        <span class="ferramenta-img"><img src="media/ferramenta-bolinho.jpg" width="445" height="278" alt="Bolinhos da sorte de várias cores num prato" loading="lazy" decoding="async"></span>
-        <p class="ferramenta-acesso livre">Uso livre</p>
-        <h2 class="ferramenta-titulo">Bolinho da Sorte</h2>
-        <p class="ferramenta-texto">Um quebra-gelo para projetar: cada pessoa abre um bolinho da sorte e responde à pergunta que vem lá dentro.</p>
-        <a class="ferramenta-botao" href="bolinho-da-sorte.html">Abrir o Bolinho <span aria-hidden="true">&rarr;</span></a>
+    <div class="ferr">
+      <span class="ferr-img"><img src="media/ferramenta-desenha.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <div class="ferr-corpo">
+        <p class="acesso">Só nas minhas sessões</p>
+        <h3>Desenha e Adivinha</h3>
+        <p>Um desenha, a sala adivinha. Cada pessoa entra pelo telemóvel, só quem desenha vê a palavra, e os palpites escritos dão pontos às equipas.</p>
+        <a href="desenha-e-adivinha.html">Conhecer o jogo <span aria-hidden="true">&rarr;</span></a>
       </div>
-      <div class="ferramenta-item">
-        <span class="ferramenta-img"><img src="media/ferramenta-conversas.jpg" width="608" height="380" alt="Grelha de histórias das Conversas que Contam, cada uma com um ícone e um tema" loading="lazy" decoding="async"></span>
-        <p class="ferramenta-acesso livre">Uso livre</p>
-        <h2 class="ferramenta-titulo">Conversas que Contam</h2>
-        <p class="ferramenta-texto">Histórias de conflito em que a sala decide o que dizer.</p>
-        <a class="ferramenta-botao" href="conversas-que-contam.html">Abrir as Conversas que Contam <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="ferr">
+      <span class="ferr-img"><img src="media/ferramenta-duas.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <div class="ferr-corpo">
+        <p class="acesso">No NEXus</p>
+        <h3>Duas Verdades e Uma Mentira</h3>
+        <p>Cada pessoa escreve no telemóvel duas verdades e uma mentira sobre si, e a sala tenta descobrir qual é. Tem detetor de mentiras, pódio e prémios.</p>
+        <a href="https://nexus.julianaaraujo.pt/formador.html#/modelo/duas-verdades">Abrir no NEXus <span aria-hidden="true">&rarr;</span></a>
       </div>
-      <div class="ferramenta-item">
-        <span class="ferramenta-img"><img src="media/ferramenta-copo.jpg" width="640" height="400" alt="Árvore de outono com folhas a cair, do Copo Cheio" loading="lazy" decoding="async"></span>
-        <p class="ferramenta-acesso livre">Uso livre</p>
-        <h2 class="ferramenta-titulo">Copo Cheio</h2>
-        <p class="ferramenta-texto">Elogios sem IVA: cada pessoa tem uma garrafa, uma árvore ou um vaso, conforme a época, e os colegas deixam lá dentro, sem assinar, o que veem de bom nela.</p>
-        <a class="ferramenta-botao" href="copo-cheio.html">Abrir o Copo Cheio <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="ferr">
+      <span class="ferr-img"><img src="media/ferramenta-impostor.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <div class="ferr-corpo">
+        <p class="acesso livre">Uso livre</p>
+        <h3>Impostor entre nós</h3>
+        <p>Tarefas secretas para jogar em grupo: cada pessoa recebe três no telemóvel, há impostores escondidos e no fim vota-se.</p>
+        <a href="impostor.html">Abrir o jogo <span aria-hidden="true">&rarr;</span></a>
       </div>
-      <div class="ferramenta-item">
-        <span class="ferramenta-img"><img src="media/ferramenta-dados.jpg" width="720" height="450" alt="Dois dados com desenhos: uma espada e uma bola de bilhar" loading="lazy" decoding="async"></span>
-        <p class="ferramenta-acesso livre">Uso livre</p>
-        <h2 class="ferramenta-titulo">Dados de Storytelling</h2>
-        <p class="ferramenta-texto">Dados com objetos desenhados, para destravar quem tem de falar de si.</p>
-        <a class="ferramenta-botao" href="dados-storytelling.html">Abrir os dados <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="ferr">
+      <span class="ferr-img"><img src="media/ferramenta-navio.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <div class="ferr-corpo">
+        <p class="acesso">Só nas minhas sessões</p>
+        <h3>O Navio Fantasma</h3>
+        <p>Um escape room de comunicação. Três tripulações presas num navio, sem se verem, só escapam se descreverem e escutarem bem.</p>
+        <a href="navio-fantasma.html">Conhecer o Navio <span aria-hidden="true">&rarr;</span></a>
       </div>
-      <div class="ferramenta-item">
-        <span class="ferramenta-img"><img src="media/ferramenta-lado.jpg" width="720" height="450" alt="Ecrã do jogo com uma afirmação ao centro, «Concordo» à esquerda e «Discordo» à direita" loading="lazy" decoding="async"></span>
-        <p class="ferramenta-acesso livre">Uso livre</p>
-        <h2 class="ferramenta-titulo">De que lado estás?</h2>
-        <p class="ferramenta-texto">Uma afirmação no ecrã e cada pessoa escolhe um lado da sala: concordo ou discordo, mito ou facto, eu já ou eu nunca.</p>
-        <a class="ferramenta-botao" href="de-que-lado.html">Abrir o jogo <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="ferr">
+      <span class="ferr-img"><img src="media/ferramenta-nexus.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <div class="ferr-corpo">
+        <p class="acesso">Licença · 29,99&nbsp;€</p>
+        <h3>NEXus</h3>
+        <p>Votações, quizzes, nuvens de palavras e perguntas da sala, ao vivo.</p>
+        <a href="nexus-licenca.html">Abrir o NEXus <span aria-hidden="true">&rarr;</span></a>
       </div>
-      <div class="ferramenta-item">
-        <span class="ferramenta-img"><img src="media/ferramenta-desenha.jpg" width="720" height="450" alt="Ecrã inicial do Desenha e Adivinha, com os botões Criar sala e Entrar numa sala" loading="lazy" decoding="async"></span>
-        <p class="ferramenta-acesso">Só nas minhas sessões</p>
-        <h2 class="ferramenta-titulo">Desenha e Adivinha</h2>
-        <p class="ferramenta-texto">Um desenha, a sala adivinha. Cada pessoa entra pelo telemóvel, só quem desenha vê a palavra, e os palpites escritos dão pontos às equipas.</p>
-        <a class="ferramenta-botao" href="desenha-e-adivinha.html">Conhecer o jogo <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="ferr">
+      <span class="ferr-img"><img src="media/ferramenta-palavras.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <div class="ferr-corpo">
+        <p class="acesso">Só nas minhas sessões</p>
+        <h3>Palavras em Forma</h3>
+        <p>Uma palavra para a equipa adivinhar e cinco que quem explica não pode dizer.</p>
+        <a href="palavras-em-forma.html">Conhecer o jogo <span aria-hidden="true">&rarr;</span></a>
       </div>
-      <div class="ferramenta-item">
-        <span class="ferramenta-img"><img src="media/ferramenta-duas.jpg" width="720" height="450" alt="Ecrã do jogo com três frases: duas marcadas como verdade e uma como mentira" loading="lazy" decoding="async"></span>
-        <p class="ferramenta-acesso">No NEXus</p>
-        <h2 class="ferramenta-titulo">Duas Verdades e Uma Mentira</h2>
-        <p class="ferramenta-texto">Cada pessoa escreve no telemóvel duas verdades e uma mentira sobre si, e a sala tenta descobrir qual é. Tem detetor de mentiras, pódio e prémios.</p>
-        <a class="ferramenta-botao" href="https://nexus.julianaaraujo.pt/formador.html#/modelo/duas-verdades">Abrir no NEXus <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="ferr">
+      <span class="ferr-img"><img src="media/ferramenta-positive.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <div class="ferr-corpo">
+        <p class="acesso livre">Uso livre</p>
+        <h3>Positive Switch</h3>
+        <p>Um treino de comunicação positiva para projetar.</p>
+        <a href="positive-switch.html">Abrir o Positive Switch <span aria-hidden="true">&rarr;</span></a>
       </div>
-      <div class="ferramenta-item">
-        <span class="ferramenta-img"><img src="media/ferramenta-impostor.jpg" width="720" height="450" alt="Ecrã inicial do jogo Impostor entre nós: cinco pessoas à volta de uma mesa, uma delas com uma máscara" loading="lazy" decoding="async"></span>
-        <p class="ferramenta-acesso livre">Uso livre</p>
-        <h2 class="ferramenta-titulo">Impostor entre nós</h2>
-        <p class="ferramenta-texto">Tarefas secretas para jogar em grupo: cada pessoa recebe três no telemóvel, há impostores escondidos e no fim vota-se.</p>
-        <a class="ferramenta-botao" href="impostor.html">Abrir o jogo <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="ferr">
+      <span class="ferr-img"><img src="media/ferramenta-roleta.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <div class="ferr-corpo">
+        <p class="acesso livre">Uso livre</p>
+        <h3>Roleta</h3>
+        <p>Um recurso para sortear na sala: nomes, perguntas, temas ou tarefas.</p>
+        <a href="roleta.html">Abrir a roleta <span aria-hidden="true">&rarr;</span></a>
       </div>
-      <div class="ferramenta-item">
-        <span class="ferramenta-img"><img src="media/ferramenta-navio.jpg" width="539" height="337" alt="Navio fantasma num mar de tempestade" loading="lazy" decoding="async"></span>
-        <p class="ferramenta-acesso">Só nas minhas sessões</p>
-        <h2 class="ferramenta-titulo">O Navio Fantasma</h2>
-        <p class="ferramenta-texto">Um escape room de comunicação. Três tripulações presas num navio, sem se verem, só escapam se descreverem e escutarem bem.</p>
-        <a class="ferramenta-botao" href="navio-fantasma.html">Conhecer o Navio <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="ferr">
+      <span class="ferr-img"><img src="media/ferramenta-temporizador.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <div class="ferr-corpo">
+        <p class="acesso livre">Uso livre</p>
+        <h3>O Temporizador</h3>
+        <p>Contagem decrescente para projetar, com música de pressão, de contagem final ou calma. Também fica pequeno, por cima do PowerPoint.</p>
+        <a href="temporizador.html">Abrir o temporizador <span aria-hidden="true">&rarr;</span></a>
       </div>
-      <div class="ferramenta-item">
-        <span class="ferramenta-img"><img src="media/ferramenta-nexus.jpg" width="720" height="450" alt="Nuvem de palavras no ecrã do NEXus" loading="lazy" decoding="async"></span>
-        <p class="ferramenta-acesso">Licença · 29,99 €</p>
-        <h2 class="ferramenta-titulo">NEXus</h2>
-        <p class="ferramenta-texto">Votações, quizzes, nuvens de palavras e perguntas da sala, ao vivo.</p>
-        <a class="ferramenta-botao" href="nexus-licenca.html">Abrir o NEXus <span aria-hidden="true">&rarr;</span></a>
-      </div>
-      <div class="ferramenta-item">
-        <span class="ferramenta-img"><img src="media/ferramenta-palavras.jpg" width="720" height="450" alt="Carta do jogo com a palavra «Brainstorming» e cinco palavras proibidas" loading="lazy" decoding="async"></span>
-        <p class="ferramenta-acesso">Só nas minhas sessões</p>
-        <h2 class="ferramenta-titulo">Palavras em Forma</h2>
-        <p class="ferramenta-texto">Uma palavra para a equipa adivinhar e cinco que quem explica não pode dizer.</p>
-        <a class="ferramenta-botao" href="palavras-em-forma.html">Conhecer o jogo <span aria-hidden="true">&rarr;</span></a>
-      </div>
-      <div class="ferramenta-item">
-        <span class="ferramenta-img"><img src="media/ferramenta-positive.jpg" width="720" height="450" alt="Frase «Se não comes a sopa, não há sobremesa» e o desafio de a dizer pela positiva" loading="lazy" decoding="async"></span>
-        <p class="ferramenta-acesso livre">Uso livre</p>
-        <h2 class="ferramenta-titulo">Positive Switch</h2>
-        <p class="ferramenta-texto">Um treino de comunicação positiva para projetar.</p>
-        <a class="ferramenta-botao" href="positive-switch.html">Abrir o Positive Switch <span aria-hidden="true">&rarr;</span></a>
-      </div>
-      <div class="ferramenta-item">
-        <span class="ferramenta-img"><img src="media/ferramenta-roleta.jpg" width="720" height="450" alt="Roleta colorida com oito nomes" loading="lazy" decoding="async"></span>
-        <p class="ferramenta-acesso livre">Uso livre</p>
-        <h2 class="ferramenta-titulo">Roleta</h2>
-        <p class="ferramenta-texto">Um recurso para sortear na sala: nomes, perguntas, temas ou tarefas.</p>
-        <a class="ferramenta-botao" href="roleta.html">Abrir a roleta <span aria-hidden="true">&rarr;</span></a>
-      </div>
-      <div class="ferramenta-item">
-        <span class="ferramenta-img"><img src="media/ferramenta-temporizador.jpg" width="720" height="450" alt="Os últimos segundos da contagem: um número enorme e um setor coral que varre o ecrã preto" loading="lazy" decoding="async"></span>
-        <p class="ferramenta-acesso livre">Uso livre</p>
-        <h2 class="ferramenta-titulo">O Temporizador</h2>
-        <p class="ferramenta-texto">Contagem decrescente para projetar, com música de pressão, de contagem final ou calma. Também fica pequeno, por cima do PowerPoint.</p>
-        <a class="ferramenta-botao" href="temporizador.html">Abrir o temporizador <span aria-hidden="true">&rarr;</span></a>
-      </div>
+    </div>
     </div>
   </section>
 </main>
@@ -738,5 +332,6 @@
   </div>
 </footer>
 
+<script src="luz.js" defer></script>
 </body>
 </html>

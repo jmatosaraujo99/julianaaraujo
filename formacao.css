@@ -109,12 +109,12 @@ h1 { max-width: 15ch; font-family: var(--fonte-etiqueta); font-weight: 300; font
 /* — Atividades e outras áreas: cartões com imagem — */
 .relacionadas { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-top: clamp(16px, calc(2.4 * var(--fluido)), 24px); }
 a.rel { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--fio); background: var(--painel); color: var(--creme); text-decoration: none; transition: border-color .25s ease; }
-a.rel img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+a.rel img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; background: radial-gradient(closest-side, color-mix(in srgb, var(--cobalto) 45%, transparent), transparent); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
 a.rel span { display: block; padding: 14px 16px 16px; font-family: var(--fonte-etiqueta); font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: var(--ls-etiqueta-16); text-transform: uppercase; }
 a.rel:hover { border-color: var(--creme-suave); }
 a.rel:hover img { transform: scale(1.04); }
 /* nas áreas a imagem é uma colagem recortada: fica inteira, sobre uma luz cobalto */
-a.rel.area img { object-fit: contain; padding: 14px; background: radial-gradient(closest-side, color-mix(in srgb, var(--cobalto) 45%, transparent), transparent); }
+a.rel.area img { padding: 14px; }
 
 /* — Rodapé — */
 footer { padding: clamp(40px, calc(5 * var(--fluido)), 64px) var(--lado); border-top: 1px solid var(--fio); }
