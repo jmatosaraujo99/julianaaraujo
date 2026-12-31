@@ -1,0 +1,81 @@
+/* Páginas das ferramentas (Bolinho da Sorte, Copo Cheio, Palavras em Forma, Desenha e Adivinha,
+   Navio Fantasma), no estilo escuro das páginas de área (31/12/2026). Carrega depois de formacao.css,
+   que dá o cabeçalho, o rodapé, o topo com a imagem recortada, as luzes de fundo e a luz do cursor.
+   Só tokens de tokens.css. */
+
+/* — Topo: botões, acesso e entrada na área reservada — */
+.topo .acesso { display: inline-block; margin-top: clamp(20px, calc(2.6 * var(--fluido)), 28px); padding: 6px 12px; border: 1px solid var(--linha-creme); font-family: var(--fonte-etiqueta); font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: var(--ls-etiqueta-14); text-transform: uppercase; color: var(--creme-suave); }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(26px, calc(3.5 * var(--fluido)), 40px); }
+.acoes .cta { margin-top: 0; }
+.acesso + .acoes { margin-top: 20px; }
+.cta-linha { background: none; border: 1px solid var(--linha-creme); padding: 18px 27px; }
+.cta-linha:hover { background: var(--creme); border-color: var(--creme); color: var(--preto); }
+.entrar-conta { margin-top: 18px; font-family: var(--fonte-etiqueta); font-size: 12px; font-weight: 500; letter-spacing: var(--ls-etiqueta-16); text-transform: uppercase; }
+.entrar-conta a { display: inline-flex; align-items: center; min-height: 44px; color: var(--creme-suave); text-decoration: none; }
+.entrar-conta a span { border-bottom: 1px solid var(--linha-creme); }
+.entrar-conta a:hover { color: var(--creme); }
+
+/* — Texto de apoio: uma coluna de leitura, alinhada com o topo — */
+.apoio { margin-top: clamp(56px, calc(7 * var(--fluido)), 104px); padding-top: clamp(28px, calc(4 * var(--fluido)), 44px); border-top: 1px solid var(--fio); }
+.apoio-wrap { max-width: 72ch; }
+.apoio h2 { margin: clamp(40px, calc(5 * var(--fluido)), 64px) 0 16px; font-family: var(--fonte-etiqueta); font-weight: 400; font-size: clamp(25px, calc(2.8 * var(--fluido)), 38px); line-height: 1.1; letter-spacing: var(--ls-corpo); text-wrap: balance; color: var(--creme); }
+.apoio h2:first-child { margin-top: 0; }
+.apoio p, .apoio li { font-size: 17px; line-height: 1.7; color: var(--creme-suave); }
+.apoio p { margin: 0 0 14px; }
+.apoio ol, .apoio ul { margin: 0 0 16px; padding-left: 1.35em; }
+.apoio li { margin-bottom: 9px; }
+.apoio li::marker { color: var(--areia); }
+.apoio b { font-weight: 600; color: var(--creme); }
+.apoio kbd { padding: 2px 6px; border: 1px solid var(--linha-creme); border-bottom-width: 2px; border-radius: 4px; font: 600 13px/1 var(--fonte-etiqueta); color: var(--creme); }
+.apoio a { color: var(--creme); text-decoration: underline; text-decoration-color: var(--cobalto); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.apoio a:hover { text-decoration-color: var(--creme); }
+.apoio .nota { max-width: none; margin: 0 0 14px; font-size: 15px; color: var(--cinza-sobre-preto); }
+.apoio .faq { margin-top: 6px; }
+.apoio .faq details { border-top: 1px solid var(--fio); }
+.apoio .faq details:last-of-type { border-bottom: 1px solid var(--fio); }
+.apoio .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 44px; padding: 15px 0; list-style: none; cursor: pointer; font-family: var(--fonte-etiqueta); font-size: 17px; font-weight: 500; line-height: 1.4; color: var(--creme); }
+.apoio .faq summary::-webkit-details-marker { display: none; }
+.apoio .faq summary h3 { display: inline; margin: 0; font: inherit; color: inherit; }
+.apoio .faq summary::after { content: "+"; flex: none; font-family: var(--fonte-corpo); font-size: 26px; font-weight: 300; line-height: 1; color: var(--creme-suave); transition: transform .25s ease; }
+.apoio .faq details[open] summary::after { transform: rotate(45deg); }
+.apoio .faq summary:hover { color: var(--creme-suave); }
+.apoio .faq summary:focus-visible { outline: 2px solid var(--cobalto); outline-offset: 2px; }
+.apoio .faq details p { margin: 0 0 18px; padding-right: 42px; }
+.apoio-cta { margin-top: clamp(40px, calc(5 * var(--fluido)), 64px); padding-top: clamp(26px, calc(3 * var(--fluido)), 36px); border-top: 1px solid var(--fio); }
+.galeria { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 22px 0; }
+.galeria img { display: block; width: 100%; height: auto; border: 1px solid var(--fio); }
+.galeria figcaption { margin-top: 10px; font-family: var(--fonte-etiqueta); font-size: 12px; font-weight: 500; letter-spacing: var(--ls-etiqueta-16); text-transform: uppercase; color: var(--cinza-sobre-preto); }
+@media (max-width: 520px) { .galeria { grid-template-columns: 1fr; } }
+
+/* — Bolinho da Sorte: a ferramenta vive na própria página, num palco que ocupa o resto do ecrã
+   (para a projeção caber sem rolar). Por isso o topo fica curto e sem imagem a partir de 641px.
+   No telemóvel o palco não cabe: aparece a imagem e um botão que abre o Bolinho em ecrã inteiro. — */
+main.com-palco { padding-top: clamp(22px, calc(3 * var(--fluido)), 40px); }
+.so-tel { display: none; }
+@media (min-width: 641px) {
+  .topo-curto { grid-template-columns: 1fr; }
+  .topo-curto .topo-imagem { display: none; }
+  .topo-curto .migalhas { margin-bottom: 12px; }
+  .topo-curto h1 { max-width: none; font-size: clamp(34px, calc(3.6 * var(--fluido)), 54px); }
+  .topo-curto .intro { max-width: 72ch; margin-top: 10px; font-size: 17px; }
+}
+.palco-bolinho { position: relative; overflow: hidden; margin-top: clamp(18px, calc(2.4 * var(--fluido)), 28px); height: clamp(460px, calc(100vh - 250px), 860px); height: clamp(460px, calc(100svh - 250px), 860px); border: 1px solid var(--fio); background: var(--preto); }
+.palco-bolinho iframe { display: block; width: 100%; height: 100%; border: 0; }
+.palco-rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 14px; font-family: var(--fonte-etiqueta); font-size: 12px; font-weight: 500; letter-spacing: var(--ls-etiqueta-16); text-transform: uppercase; color: var(--cinza-sobre-preto); }
+.palco-rodape a { color: var(--creme-suave); }
+@media (max-width: 640px) {
+  .palco-bolinho, .palco-rodape { display: none; }
+  .so-tel { display: inline-flex; }
+  p.so-tel { display: block; }
+}
+
+/* — Navio Fantasma: o cartaz com a frase e a imagem, e os números da atividade — */
+.cartaz { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, calc(4 * var(--fluido)), 64px); margin-top: clamp(56px, calc(7 * var(--fluido)), 104px); padding-top: clamp(28px, calc(4 * var(--fluido)), 44px); border-top: 1px solid var(--fio); }
+.cartaz-frase { max-width: 18ch; margin-top: 4px; font-family: var(--fonte-etiqueta); font-weight: 300; font-size: clamp(30px, calc(3.6 * var(--fluido)), 52px); line-height: 1.04; letter-spacing: var(--ls-corpo); text-wrap: balance; color: var(--creme); }
+.cartaz-sub { max-width: 52ch; margin-top: 18px; font-size: 17px; line-height: 1.65; color: var(--creme-suave); }
+.cartaz-imagem img { display: block; width: 100%; height: auto; border: 1px solid var(--fio); }
+.cartaz-dados { margin-top: clamp(28px, calc(4 * var(--fluido)), 48px); }
+.cartaz-dados dt { font-family: var(--fonte-display); font-size: clamp(30px, calc(3 * var(--fluido)), 42px); line-height: 1; letter-spacing: var(--ls-display); text-transform: uppercase; color: var(--creme); }
+.cartaz-dados dd { margin-top: 10px; font-size: 16px; line-height: 1.5; color: var(--creme-suave); }
+@media (max-width: 760px) { .cartaz { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .topo .acesso { font-size: 13px; letter-spacing: var(--ls-corpo); text-transform: none; } }
