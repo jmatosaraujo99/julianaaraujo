@@ -81,6 +81,16 @@
 .ferr a::after { content: ""; position: absolute; inset: 0; }
 .ferr a span { transition: transform .25s ease; }
 .ferr:hover a span { transform: translateX(4px); }
+/* vídeo de demonstração: botão por cima da imagem (acima da ligação que cobre o cartão) e uma janela partilhada */
+.ferr-video { position: absolute; top: 10px; right: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border: 1px solid var(--fio); border-radius: 999px; background: color-mix(in srgb, var(--preto) 78%, transparent); color: var(--creme); font-family: var(--fonte-etiqueta); font-size: 12px; font-weight: 500; letter-spacing: var(--ls-etiqueta-16); text-transform: uppercase; cursor: pointer; transition: border-color .25s ease, background-color .25s ease; }
+.ferr-video:hover { border-color: var(--creme-suave); background: var(--cobalto); color: var(--creme); }
+.ferr-video svg { width: 18px; height: 18px; flex: none; }
+.demo { width: min(960px, calc(100vw - 24px)); max-width: none; margin: auto; padding: 0; border: 1px solid var(--fio); background: var(--preto); color: var(--creme); }
+.demo::backdrop { background: color-mix(in srgb, var(--preto) 82%, transparent); }
+.demo-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 6px 6px 18px; }
+.demo-topo h2 { font-family: var(--fonte-etiqueta); font-size: 15px; font-weight: 500; letter-spacing: var(--ls-corpo); }
+.demo-fechar { min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--creme); font-size: 26px; line-height: 1; cursor: pointer; }
+.demo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--preto); }
 
 @media (max-width: 640px) {
   .servico { grid-template-columns: 46px minmax(0, 1fr) 64px; grid-template-rows: auto; column-gap: 14px; align-items: center; }
@@ -97,6 +107,8 @@
   .ferr p:not(.acesso) { display: none; }
   .acesso { padding: 3px 8px; letter-spacing: var(--ls-corpo); text-transform: none; }
   .ferr a { min-height: 0; padding: 0; font-size: 0; }
+  .ferr-video { top: 6px; right: 6px; width: 44px; padding: 0; justify-content: center; }
+  .ferr-video span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .servico-img img, .ferr-img img, .ferr a span { transition: none; }
@@ -296,6 +308,7 @@
     <div class="ferramentas">
     <div class="ferr">
       <span class="ferr-img"><img src="media/ferramenta-bolinho.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <button type="button" class="ferr-video" data-video="media/demo-bolinho.mp4" data-poster="media/demo-bolinho.jpg" data-titulo="Bolinho da Sorte · como funciona" aria-label="Ver o vídeo do Bolinho da Sorte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Como funciona</span></button>
       <div class="ferr-corpo">
         <p class="acesso livre">Uso livre</p>
         <h3>Bolinho da Sorte</h3>
@@ -305,6 +318,7 @@
     </div>
     <div class="ferr">
       <span class="ferr-img"><img src="media/ferramenta-conversas.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <button type="button" class="ferr-video" data-video="media/demo-conversas.mp4" data-poster="media/demo-conversas.jpg" data-titulo="Conversas que Contam · como funciona" aria-label="Ver o vídeo de Conversas que Contam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Como funciona</span></button>
       <div class="ferr-corpo">
         <p class="acesso livre">Uso livre</p>
         <h3>Conversas que Contam</h3>
@@ -314,6 +328,7 @@
     </div>
     <div class="ferr">
       <span class="ferr-img"><img src="media/ferramenta-copo.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <button type="button" class="ferr-video" data-video="media/demo-copo.mp4" data-poster="media/demo-copo.jpg" data-titulo="Copo Cheio · como funciona" aria-label="Ver o vídeo do Copo Cheio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Como funciona</span></button>
       <div class="ferr-corpo">
         <p class="acesso livre">Uso livre</p>
         <h3>Copo Cheio</h3>
@@ -323,6 +338,7 @@
     </div>
     <div class="ferr">
       <span class="ferr-img"><img src="media/ferramenta-dados.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <button type="button" class="ferr-video" data-video="media/demo-dados.mp4" data-poster="media/demo-dados.jpg" data-titulo="Dados de Storytelling · como funciona" aria-label="Ver o vídeo dos Dados de Storytelling"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Como funciona</span></button>
       <div class="ferr-corpo">
         <p class="acesso livre">Uso livre</p>
         <h3>Dados de Storytelling</h3>
@@ -332,6 +348,7 @@
     </div>
     <div class="ferr">
       <span class="ferr-img"><img src="media/ferramenta-lado.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <button type="button" class="ferr-video" data-video="media/demo-de-que-lado.mp4" data-poster="media/demo-de-que-lado.jpg" data-titulo="De que lado estás? · como funciona" aria-label="Ver o vídeo do jogo De que lado estás?"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Como funciona</span></button>
       <div class="ferr-corpo">
         <p class="acesso livre">Uso livre</p>
         <h3>De que lado estás?</h3>
@@ -341,6 +358,7 @@
     </div>
     <div class="ferr">
       <span class="ferr-img"><img src="media/ferramenta-desenha.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <button type="button" class="ferr-video" data-video="media/demo-desenha.mp4" data-poster="media/demo-desenha.jpg" data-titulo="Desenha e Adivinha · como funciona" aria-label="Ver o vídeo do jogo Desenha e Adivinha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Como funciona</span></button>
       <div class="ferr-corpo">
         <p class="acesso">Só nas minhas sessões</p>
         <h3>Desenha e Adivinha</h3>
@@ -350,6 +368,7 @@
     </div>
     <div class="ferr">
       <span class="ferr-img"><img src="media/ferramenta-duas.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <button type="button" class="ferr-video" data-video="media/demo-duas-verdades.mp4" data-poster="media/demo-duas-verdades.jpg" data-titulo="Duas Verdades e Uma Mentira · como funciona" aria-label="Ver o vídeo do jogo Duas Verdades e Uma Mentira"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Como funciona</span></button>
       <div class="ferr-corpo">
         <p class="acesso">No NEXus</p>
         <h3>Duas Verdades e Uma Mentira</h3>
@@ -359,6 +378,7 @@
     </div>
     <div class="ferr">
       <span class="ferr-img"><img src="media/ferramenta-impostor.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <button type="button" class="ferr-video" data-video="media/demo-impostor.mp4" data-poster="media/demo-impostor.jpg" data-titulo="Impostor entre nós · como funciona" aria-label="Ver o vídeo do jogo Impostor entre nós"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Como funciona</span></button>
       <div class="ferr-corpo">
         <p class="acesso livre">Uso livre</p>
         <h3>Impostor entre nós</h3>
@@ -368,6 +388,7 @@
     </div>
     <div class="ferr">
       <span class="ferr-img"><img src="media/ferramenta-navio.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <button type="button" class="ferr-video" data-video="media/demo-navio.mp4" data-poster="media/demo-navio.jpg" data-titulo="O Navio Fantasma · como funciona" aria-label="Ver o vídeo do Navio Fantasma"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Como funciona</span></button>
       <div class="ferr-corpo">
         <p class="acesso">Só nas minhas sessões</p>
         <h3>O Navio Fantasma</h3>
@@ -377,6 +398,7 @@
     </div>
     <div class="ferr">
       <span class="ferr-img"><img src="media/ferramenta-nexus.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <button type="button" class="ferr-video" data-video="media/demo-nexus.mp4" data-poster="media/demo-nexus.jpg" data-titulo="NEXus · como funciona" aria-label="Ver o vídeo do NEXus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Como funciona</span></button>
       <div class="ferr-corpo">
         <p class="acesso">Licença · 29,99&nbsp;€</p>
         <h3>NEXus</h3>
@@ -386,6 +408,7 @@
     </div>
     <div class="ferr">
       <span class="ferr-img"><img src="media/ferramenta-palavras.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <button type="button" class="ferr-video" data-video="media/demo-palavras.mp4" data-poster="media/demo-palavras.jpg" data-titulo="Palavras em Forma · como funciona" aria-label="Ver o vídeo do jogo Palavras em Forma"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Como funciona</span></button>
       <div class="ferr-corpo">
         <p class="acesso">Só nas minhas sessões</p>
         <h3>Palavras em Forma</h3>
@@ -395,6 +418,7 @@
     </div>
     <div class="ferr">
       <span class="ferr-img"><img src="media/ferramenta-positive.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <button type="button" class="ferr-video" data-video="media/demo-positive-switch.mp4" data-poster="media/demo-positive-switch.jpg" data-titulo="Positive Switch · como funciona" aria-label="Ver o vídeo do Positive Switch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Como funciona</span></button>
       <div class="ferr-corpo">
         <p class="acesso livre">Uso livre</p>
         <h3>Positive Switch</h3>
@@ -404,6 +428,7 @@
     </div>
     <div class="ferr">
       <span class="ferr-img"><img src="media/ferramenta-roleta.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <button type="button" class="ferr-video" data-video="media/demo-roleta.mp4" data-poster="media/demo-roleta.jpg" data-titulo="Roleta · como funciona" aria-label="Ver o vídeo da Roleta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Como funciona</span></button>
       <div class="ferr-corpo">
         <p class="acesso livre">Uso livre</p>
         <h3>Roleta</h3>
@@ -421,6 +446,24 @@
   </div>
 </footer>
 
+<dialog class="demo" id="demo" aria-labelledby="demo-titulo">
+  <div class="demo-topo"><h2 id="demo-titulo"></h2><button type="button" class="demo-fechar" id="demo-fechar" aria-label="Fechar o vídeo">&times;</button></div>
+  <video id="demo-video" controls muted playsinline loop preload="none"></video>
+</dialog>
+<script>
+/* Vídeos de demonstração: uma só janela; o vídeo só se descarrega quando alguém o pede */
+(() => {
+  const d = document.getElementById('demo'), v = document.getElementById('demo-video');
+  document.querySelectorAll('.ferr-video').forEach(b => b.addEventListener('click', () => {
+    document.getElementById('demo-titulo').textContent = b.dataset.titulo;
+    v.poster = b.dataset.poster; v.src = b.dataset.video;
+    d.showModal(); v.play().catch(() => {});
+  }));
+  document.getElementById('demo-fechar').addEventListener('click', () => d.close());
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });   // clicar fora do vídeo fecha
+  d.addEventListener('close', () => { v.pause(); v.removeAttribute('src'); v.load(); });
+})();
+</script>
 <script src="luz.js" defer></script>
 </body>
 </html>
