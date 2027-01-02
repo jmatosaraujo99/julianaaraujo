@@ -23,11 +23,18 @@ header nav a:hover { color: var(--creme); }
 header .area-bt { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; margin-left: clamp(14px, calc(2 * var(--fluido)), 28px); border: 1px solid var(--linha-creme); color: var(--creme); font-family: var(--fonte-etiqueta); font-size: 12px; font-weight: 500; letter-spacing: var(--ls-etiqueta-16); text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background .2s ease, border-color .2s ease; }
 header .area-bt:hover { background: var(--cobalto); border-color: var(--cobalto); }
 header .area-bt svg { flex: none; }
+/* fundo claro ou escuro: o botão é de tema.js, as cores estão em tokens.css */
+header .tema-bt { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; margin-left: clamp(14px, calc(2 * var(--fluido)), 28px); padding: 0; background: none; border: 1px solid var(--linha-creme); color: var(--creme); cursor: pointer; }
+header .tema-bt:hover { border-color: var(--creme); }
+header .tema-bt + .area-bt { margin-left: 8px; }
 /* tablet e ecrãs muito estreitos: só o cadeado (o texto continua lá para os leitores de ecrã) */
 @media (min-width: 641px) and (max-width: 900px) {
   header .area-bt { font-size: 0; gap: 0; min-width: 44px; justify-content: center; padding: 0; }
 }
 @media (max-width: 640px) {
+  header .tema-bt { order: 1; margin-left: auto; }
+  /* com o botão do fundo, a Área reservada fica só com o cadeado (o texto continua para os leitores de ecrã, e no rodapé) */
+  header .tema-bt + .area-bt { font-size: 0; gap: 0; min-width: 44px; justify-content: center; padding: 0; }
   header .area-bt { order: 1; margin-left: 0; padding: 0 10px; gap: 6px; font-size: 12px; letter-spacing: var(--ls-etiqueta-14); }
   header nav { order: 2; margin-left: 0; width: 100%; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 }
@@ -158,4 +165,5 @@ body::after { right: -35vmax; bottom: -35vmax; animation: deriva-b 30s ease-in-o
 
 /* Luz que segue o cursor (30/12): a mesma da página inicial; o elemento é criado por luz.js */
 .ja-luz { position: fixed; left: 0; top: 0; z-index: 40; width: 360px; height: 360px; margin: -180px 0 0 -180px; pointer-events: none; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--cobalto) 11%, transparent), color-mix(in srgb, var(--cobalto) 6%, transparent) 40%, color-mix(in srgb, var(--cobalto) 2%, transparent) 70%, transparent); mix-blend-mode: screen; opacity: 0; transition: opacity 1.2s ease; will-change: transform; view-transition-name: ja-luz; }
+html[data-tema="claro"] .ja-luz { mix-blend-mode: multiply; }   /* em "screen" a luz não se vê sobre o creme */
 .ja-luz[data-acesa] { opacity: 1; }

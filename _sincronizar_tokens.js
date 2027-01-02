@@ -117,8 +117,25 @@ const medias = [];
   if (total !== medias.length) morrer('há um @media em tokens.css que não é da forma @media (…) { :root { … } }');
 }
 
+// O fundo claro (02/01/2027): blocos  :root[data-tema="…"] … { … }  vão junto, tal como estão.
+// Qualquer outra regra em tokens.css aborta, para não ficar esquecida fora do bundle.
+const temas = [];
+{
+  const re = /(:root\[data-tema="[a-z]+"\][^{]*)\{([^}]*)\}/g;
+  let m;
+  while ((m = re.exec(resto))) {
+    const decl = declaracoes(m[2]);
+    for (const n of decl.keys()) {
+      if (!tokens.has(n)) morrer('o fundo claro redefine ' + n + ', que não existe no :root');
+    }
+    temas.push(m[1].trim().replace(/\s+/g, ' ') + '{' + [...decl].map(([n, v]) => n + ':' + v).join(';') + '}');
+  }
+  const sobra = resto.replace(/@media([^{]+)\{\s*:root\s*\{([^}]*)\}\s*\}/g, '').replace(re, '').trim();
+  if (sobra) morrer('tokens.css tem uma regra que o script não sabe copiar: ' + sobra.slice(0, 60));
+}
+
 const compacto = ':root{' + [...tokens].map(([n, v]) => n + ':' + v).join(';') + '}';
-const bloco = INICIO + NL + compacto + NL + medias.map(x => x + NL).join('') + FIM;
+const bloco = INICIO + NL + compacto + NL + medias.map(x => x + NL).join('') + temas.map(x => x + NL).join('') + FIM;
 
 // ---------- abrir o bundle ----------
 const html = fs.readFileSync('index.html', 'utf8');
@@ -131,7 +148,7 @@ const tpl = JSON.parse(html.slice(tS, tE));
 const jaIni = tpl.indexOf(INICIO);
 const jaFim = tpl.indexOf(FIM);
 
-console.log('em tokens.css: ' + tokens.size + ' tokens, ' + medias.length + ' @media');
+console.log('em tokens.css: ' + tokens.size + ' tokens, ' + medias.length + ' @media, ' + temas.length + ' blocos do fundo claro');
 if (jaIni >= 0 && jaFim > jaIni) {
   const iguais = tpl.slice(jaIni, jaFim + FIM.length) === bloco;
   console.log('bundle igual a tokens.css: ' + iguais);

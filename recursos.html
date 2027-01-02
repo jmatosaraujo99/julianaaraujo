@@ -31,9 +31,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&family=Space+Grotesk:wght@300;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tokens.css?v=20261230">
+<link rel="stylesheet" href="tokens.css?v=20270102">
+<script src="tema.js?v=20270102"></script>
 <link rel="stylesheet" href="transicao.css">
-<link rel="stylesheet" href="formacao.css?v=20261231a">
+<link rel="stylesheet" href="formacao.css?v=20270102">
 <style>
 /* Recursos (31/12/2026): o estilo escuro das páginas de área vem de formacao.css; aqui só o que é desta página. */
 .topo h1 { max-width: 17ch; }
@@ -100,6 +101,36 @@
 @media (prefers-reduced-motion: reduce) {
   .servico-img img, .ferr-img img, .ferr a span { transition: none; }
 }
+/* raspadinha: uma pergunta do Bolinho tapada por uma folha cobalto (canvas) que se raspa com o rato ou o dedo */
+.raspa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); grid-template-areas: "texto cartao" "acoes cartao"; column-gap: clamp(20px, calc(4 * var(--fluido)), 64px); row-gap: 20px; margin-bottom: clamp(28px, calc(4 * var(--fluido)), 48px); padding: clamp(18px, calc(2.4 * var(--fluido)), 32px); border: 1px solid var(--fio); background: var(--painel); }
+.raspa h3 { font-family: var(--fonte-etiqueta); font-weight: 400; font-size: clamp(22px, calc(2.2 * var(--fluido)), 32px); line-height: 1.1; letter-spacing: var(--ls-corpo); text-wrap: balance; }
+.raspa-texto > p:not(.meta-label) { max-width: 44ch; margin-top: 12px; font-size: 16px; line-height: 1.55; color: var(--creme-suave); }
+.raspa-texto { grid-area: texto; align-self: end; }
+.raspa-acoes { grid-area: acoes; align-self: start; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+.raspa-bt { min-height: 44px; padding: 0 20px; border: 1px solid var(--linha-creme); background: none; color: var(--creme); font-family: var(--fonte-etiqueta); font-size: 12px; font-weight: 500; letter-spacing: var(--ls-etiqueta-16); text-transform: uppercase; cursor: pointer; }
+.raspa-bt:hover { background: var(--creme); border-color: var(--creme); color: var(--preto); }
+.raspa-bt:focus-visible, .raspa-link:focus-visible { outline: 2px solid var(--cobalto); outline-offset: 2px; }
+.raspa-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-family: var(--fonte-etiqueta); font-size: 12px; font-weight: 500; letter-spacing: var(--ls-etiqueta-16); text-transform: uppercase; color: var(--creme); text-decoration: none; }
+.raspa-link span { transition: transform .25s ease; }
+.raspa-link:hover span { transform: translateX(4px); }
+.raspa-cartao { grid-area: cartao; position: relative; min-height: clamp(180px, calc(17 * var(--fluido)), 240px); border: 1px solid var(--fio); background: var(--preto); }
+.raspa-premio { display: flex; flex-direction: column; justify-content: center; height: 100%; min-height: inherit; padding: clamp(20px, calc(2.6 * var(--fluido)), 36px); }
+.raspa-premio .meta-label { margin-bottom: 12px; }
+.raspa-premio.tem-premio { flex-direction: row; align-items: center; gap: 18px; }
+.raspa-premio-txt { flex: 1; min-width: 0; }
+.raspa-premio-nome { font-family: var(--fonte-etiqueta); font-weight: 400; font-size: clamp(21px, calc(2 * var(--fluido)), 27px); line-height: 1.15; letter-spacing: var(--ls-corpo); color: var(--creme); }
+.raspa-premio-desc { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--creme-suave); }
+.raspa-premio-bt { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; padding: 0 18px; background: var(--cobalto); color: var(--creme); font-family: var(--fonte-etiqueta); font-size: 12px; font-weight: 500; letter-spacing: var(--ls-etiqueta-16); text-transform: uppercase; text-decoration: none; }
+.raspa-premio-bt:hover { background: var(--creme); color: var(--preto); }
+.raspa-premio-img { flex: none; width: 38%; max-width: 190px; height: auto; object-fit: contain; }
+@media (max-width: 640px) { .raspa-premio-img, .raspa-premio-desc { display: none; } .raspa-premio-bt { padding: 0 14px; white-space: nowrap; } }
+.raspa-pergunta { font-family: var(--fonte-etiqueta); font-weight: 300; font-size: clamp(22px, calc(2.2 * var(--fluido)), 31px); line-height: 1.2; letter-spacing: var(--ls-corpo); text-wrap: balance; color: var(--creme); }
+.raspa-folha { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.raspa-folha.feito { opacity: 0; pointer-events: none; transition: opacity .6s ease; }
+@media (max-width: 760px) { .raspa { grid-template-columns: 1fr; grid-template-areas: "texto" "cartao" "acoes"; } }
+/* no telemóvel o cartão não ocupa a largura toda: ao lado fica espaço para deslizar a página com o dedo */
+@media (max-width: 640px) { .raspa-cartao { width: 86%; } .raspa-pergunta { font-size: 21px; } }
+@media (prefers-reduced-motion: reduce) { .raspa-folha.feito, .raspa-link span { transition: none; } }
 </style>
 </head>
 <body>
@@ -112,6 +143,7 @@
     <a href="recursos.html">Recursos</a>
     <a href="/#contactos">Contactos</a>
   </nav>
+  <button type="button" class="tema-bt" data-tema-bt aria-label="Mudar para fundo claro" title="Mudar para fundo claro"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
   <a class="area-bt" href="https://area-reservada.jmatosaraujo99.workers.dev/" rel="nofollow"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Área reservada</a>
 </header>
 
@@ -128,7 +160,7 @@
       <span class="atalho-nome">Recursos à medida <span aria-hidden="true">&darr;</span></span>
     </a>
     <a class="atalho atalho-azul" href="#ferramentas">
-      <span class="atalho-quantos">14 ferramentas</span>
+      <span class="atalho-quantos">13 ferramentas</span>
       <span class="atalho-nome">Ferramentas de sala <span aria-hidden="true">&darr;</span></span>
     </a>
   </nav>
@@ -194,6 +226,97 @@
 
   <section class="bloco" id="ferramentas">
     <h2>Ferramentas de sala</h2>
+    <div class="raspa">
+      <div class="raspa-texto">
+        <p class="meta-label">Experimenta aqui</p>
+        <h3>Raspa e vê o que te calha</h3>
+        <p>Pode sair uma pergunta do Bolinho da Sorte para abrir a sessão, ou um recurso que não está em mais lado nenhum do site.</p>
+      </div>
+      <div class="raspa-cartao">
+        <div class="raspa-premio" id="raspa-premio" aria-live="polite">
+          <p class="meta-label">Apresentação</p>
+          <p class="raspa-pergunta">Que talento escondido tens?</p>
+        </div>
+        <canvas class="raspa-folha" id="raspa-folha" aria-hidden="true"></canvas>
+      </div>
+      <div class="raspa-acoes">
+        <button type="button" class="raspa-bt" id="raspa-bt">Revelar sem raspar</button>
+        <a class="raspa-link" href="bolinho-da-sorte.html">Abrir o Bolinho <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+    <script>
+    /* Raspadinha: sai, à sorte, uma pergunta do Bolinho (de bolinho-perguntas.json, gerado por _perguntas_bolinho.js),
+       o Temporizador (que só se encontra por aqui) ou os fundos de ecrã. A pergunta de origem fica no HTML para o Google,
+       os leitores de ecrã e quem não tem JavaScript; a folha é só um canvas por cima. */
+    (() => {
+      const cv = document.getElementById('raspa-folha'), ctx = cv.getContext('2d', { willReadFrequently: true });
+      const bt = document.getElementById('raspa-bt'), caixa = document.getElementById('raspa-premio');
+      const tok = n => getComputedStyle(cv).getPropertyValue(n).trim();   // do canvas: no fundo claro fica com as cores de origem
+      const PREMIOS = [
+        { nome: 'O Temporizador', texto: 'A contagem decrescente que uso nas sessões, com música. Também fica pequena, por cima do PowerPoint.',
+          img: 'media/ferramenta-temporizador.png', href: 'temporizador.html', bt: 'Abrir o Temporizador' },
+        { nome: 'Fundos de ecrã para a sala', texto: 'Seis fundos para projetar enquanto o grupo chega ou no intervalo, em claro e em escuro.',
+          img: 'media/raspa-fundos.jpg', href: 'media/fundos-de-ecra-juliana-araujo.zip', bt: 'Descarregar · 5,6 MB', baixar: true },
+      ];
+      let lista = null, raspou = false, feito = false, ultimo = null, passos = 0, saiu = null;
+      function folha() {
+        const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1, w = cv.width = Math.round(r.width * d), h = cv.height = Math.round(r.height * d);
+        ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+        ctx.fillStyle = tok('--cobalto'); ctx.fillRect(0, 0, w, h);
+        const brilho = ctx.createLinearGradient(0, 0, w, h);
+        brilho.addColorStop(.2, tok('--cobalto')); brilho.addColorStop(.5, tok('--creme')); brilho.addColorStop(.8, tok('--cobalto'));
+        ctx.globalAlpha = .16; ctx.fillStyle = brilho; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = tok('--creme'); ctx.globalAlpha = .08;
+        for (let i = 0; i < w * h / 180; i++) ctx.fillRect(Math.random() * w, Math.random() * h, d, d);
+        ctx.globalAlpha = .45; ctx.strokeStyle = tok('--creme'); ctx.lineWidth = d; ctx.setLineDash([6 * d, 5 * d]);
+        ctx.strokeRect(12 * d + .5, 12 * d + .5, w - 24 * d - 1, h - 24 * d - 1); ctx.setLineDash([]);
+        ctx.globalAlpha = .92; ctx.fillStyle = tok('--creme'); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = `500 ${15 * d}px "Space Grotesk", sans-serif`;
+        if ('letterSpacing' in ctx) ctx.letterSpacing = `${3 * d}px`;
+        ctx.fillText('RASPA AQUI', w / 2, h / 2);
+        ctx.globalAlpha = 1; ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = 40 * d;
+      }
+      const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+      function sortear() {   // um terço de hipóteses para cada: pergunta, Temporizador, fundos; nunca o mesmo prémio duas vezes seguidas
+        let n; do n = Math.floor(Math.random() * 3); while (n > 0 && saiu === n);
+        saiu = n; caixa.replaceChildren(); caixa.classList.toggle('tem-premio', n > 0);
+        if (n === 0) {
+          if (!lista) return caixa.append(el('p', 'meta-label', 'Apresentação'), el('p', 'raspa-pergunta', 'Que talento escondido tens?'));
+          const q = lista[Math.floor(Math.random() * lista.length)];
+          return caixa.append(el('p', 'meta-label', q[0]), el('p', 'raspa-pergunta', q[1]));
+        }
+        const pr = PREMIOS[n - 1], img = el('img', 'raspa-premio-img'), a = el('a', 'raspa-premio-bt', pr.bt), txt = el('div', 'raspa-premio-txt');
+        img.src = pr.img; img.alt = ''; a.href = pr.href; a.tabIndex = -1; if (pr.baixar) a.setAttribute('download', '');
+        txt.append(el('p', 'meta-label', 'Ganhaste'), el('p', 'raspa-premio-nome', pr.nome), el('p', 'raspa-premio-desc', pr.texto), a);
+        caixa.append(txt, img);
+      }
+      function revelar() { feito = true; cv.classList.add('feito'); bt.textContent = 'Raspar outra vez'; caixa.querySelectorAll('a').forEach(a => a.removeAttribute('tabindex')); }
+      function outra() { cv.classList.remove('feito'); folha(); feito = raspou = false; sortear(); bt.textContent = 'Revelar sem raspar'; }
+      function ponto(e) { const r = cv.getBoundingClientRect(), d = cv.width / r.width; return [(e.clientX - r.left) * d, (e.clientY - r.top) * d]; }
+      function raspado() {   // fração já raspada, por amostragem de um em cada 97 píxeis
+        const a = ctx.getImageData(0, 0, cv.width, cv.height).data; let vazios = 0, n = 0;
+        for (let i = 3; i < a.length; i += 4 * 97) { n++; if (a[i] < 40) vazios++; }
+        return vazios / n;
+      }
+      cv.addEventListener('pointerdown', e => {
+        if (feito) return; cv.setPointerCapture(e.pointerId); raspou = true; ultimo = ponto(e);
+        ctx.globalCompositeOperation = 'destination-out'; ctx.beginPath(); ctx.arc(ultimo[0], ultimo[1], ctx.lineWidth / 2, 0, 7); ctx.fill();
+      });
+      cv.addEventListener('pointermove', e => {
+        if (!ultimo || feito) return; const p = ponto(e);
+        ctx.beginPath(); ctx.moveTo(ultimo[0], ultimo[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); ultimo = p;
+        if (++passos % 12 === 0 && raspado() > .5) revelar();
+      });
+      const largar = () => { if (ultimo && !feito && raspado() > .5) revelar(); ultimo = null; };
+      cv.addEventListener('pointerup', largar); cv.addEventListener('pointercancel', largar);
+      bt.addEventListener('click', () => feito ? outra() : revelar());
+      let largura = 0;
+      new ResizeObserver(() => { const w = cv.getBoundingClientRect().width; if (!feito && w !== largura) { largura = w; folha(); raspou = false; } }).observe(cv);
+      document.fonts && document.fonts.ready.then(() => { if (!raspou && !feito) folha(); });
+      sortear();
+      fetch('bolinho-perguntas.json').then(r => r.json()).then(l => { lista = l; if (!raspou && !feito && saiu === 0) { saiu = null; do sortear(); while (saiu !== 0); } }).catch(() => {});
+    })();
+    </script>
     <div class="ferramentas">
     <div class="ferr">
       <span class="ferr-img"><img src="media/ferramenta-bolinho.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
@@ -311,16 +434,6 @@
         <p>Um recurso para sortear na sala: nomes, perguntas, temas ou tarefas.</p>
         <a href="roleta.html">Abrir a roleta <span aria-hidden="true">&rarr;</span></a>
       </div>
-    </div>
-    <div class="ferr">
-      <span class="ferr-img"><img src="media/ferramenta-temporizador.png" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
-      <div class="ferr-corpo">
-        <p class="acesso livre">Uso livre</p>
-        <h3>O Temporizador</h3>
-        <p>Contagem decrescente para projetar, com música de pressão, de contagem final ou calma. Também fica pequeno, por cima do PowerPoint.</p>
-        <a href="temporizador.html">Abrir o temporizador <span aria-hidden="true">&rarr;</span></a>
-      </div>
-    </div>
     </div>
   </section>
 </main>
